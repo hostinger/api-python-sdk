@@ -1093,6 +1093,7 @@ Class | Method | HTTP request | Description
  - [WordPressV1ContentGenerateImagesRequest](docs/WordPressV1ContentGenerateImagesRequest.md)
  - [WordPressV1ContentGeneratedImageResource](docs/WordPressV1ContentGeneratedImageResource.md)
  - [WordPressV1ContentGeneratedImagesResource](docs/WordPressV1ContentGeneratedImagesResource.md)
+ - [WordPressV1ContentGeneratedPostResource](docs/WordPressV1ContentGeneratedPostResource.md)
  - [WordPressV1ContentGenerationResource](docs/WordPressV1ContentGenerationResource.md)
  - [WordPressV1ContentGenerationResourceResult](docs/WordPressV1ContentGenerationResourceResult.md)
  - [WordPressV1HostingerPluginsAiOptionStatusResource](docs/WordPressV1HostingerPluginsAiOptionStatusResource.md)

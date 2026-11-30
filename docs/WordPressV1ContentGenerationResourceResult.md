@@ -1,6 +1,6 @@
 # WordPressV1ContentGenerationResourceResult
 
-Generated content, `null` until the status is `completed`. For `image-generation` it is the generated images object; for `website-generation` it is the generated website document.
+Generated content, `null` until the status is `completed`. For `image-generation` it is the generated images object; for `post-generation` it is the generated post; for `website-generation` it is the generated website document.
 
 ## Properties
 
@@ -8,6 +8,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **images** | [**List[WordPressV1ContentGeneratedImageResource]**](WordPressV1ContentGeneratedImageResource.md) | Generated images, each available at a temporary URL | 
 **expires_at** | **datetime** | Time after which the image URLs stop working. Download the images before then. | 
+**title** | **str** | Post title | 
+**content** | **str** | Post content as HTML | 
+**category** | **str** | Post category, &#x60;null&#x60; when none was generated | 
+**seo_keywords** | **List[str]** | SEO keywords for the post, &#x60;null&#x60; when none were generated | 
+**meta_description** | **str** | SEO meta description for the post, &#x60;null&#x60; when none was generated | 
+**tags** | **List[str]** | WordPress tags for the post, &#x60;null&#x60; when none were generated | 
 
 ## Example
 

@@ -706,6 +706,7 @@ Class | Method | HTTP request | Description
  - [EcommerceV1OrderOrderMetadataResource](docs/EcommerceV1OrderOrderMetadataResource.md)
  - [EcommerceV1OrderOrderResource](docs/EcommerceV1OrderOrderResource.md)
  - [EcommerceV1OrderOrderResponseResource](docs/EcommerceV1OrderOrderResponseResource.md)
+ - [EcommerceV1OrderOrderShippingMethodResource](docs/EcommerceV1OrderOrderShippingMethodResource.md)
  - [EcommerceV1PaymentEnableManualPaymentRequest](docs/EcommerceV1PaymentEnableManualPaymentRequest.md)
  - [EcommerceV1PaymentManualPaymentResource](docs/EcommerceV1PaymentManualPaymentResource.md)
  - [EcommerceV1PaymentManualPaymentResourcePaymentMethod](docs/EcommerceV1PaymentManualPaymentResourcePaymentMethod.md)

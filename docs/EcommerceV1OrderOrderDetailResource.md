@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **billing_address** | [**EcommerceV1OrderOrderDetailResourceBillingAddress**](EcommerceV1OrderOrderDetailResourceBillingAddress.md) |  | [optional] 
 **items** | [**List[EcommerceV1OrderOrderDetailResourceItemsInner]**](EcommerceV1OrderOrderDetailResourceItemsInner.md) | The order line items. | [optional] 
 **fulfillments** | [**List[EcommerceV1OrderOrderDetailResourceFulfillmentsInner]**](EcommerceV1OrderOrderDetailResourceFulfillmentsInner.md) | The order fulfilments with tracking. | [optional] 
+**shipping_methods** | [**List[EcommerceV1OrderOrderShippingMethodResource]**](EcommerceV1OrderOrderShippingMethodResource.md) | The shipping methods selected for the order, oldest first. Empty when the order has none. | [optional] 
 
 ## Example
 

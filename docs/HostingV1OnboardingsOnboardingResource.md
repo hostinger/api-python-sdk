@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **status** | **str** | &#x60;running&#x60; while the website is still being set up, &#x60;completed&#x60; once the setup has finished, &#x60;failed&#x60; when it stopped before finishing or has not reported progress for over an hour. | 
 **created_at** | **datetime** | When the setup was requested. | 
 **updated_at** | **datetime** | When the setup last reported progress. | 
+**error** | [**HostingV1OnboardingsOnboardingErrorResource**](HostingV1OnboardingsOnboardingErrorResource.md) |  | [optional] 
 
 ## Example
 

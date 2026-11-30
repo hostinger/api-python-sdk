@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **created_at** | **datetime** |  | [optional] 
 **expires_at** | **datetime** |  | [optional] 
 **verification** | [**DomainsV1DomainDomainVerificationResource**](DomainsV1DomainDomainVerificationResource.md) |  | [optional] 
+**folders** | [**List[DomainsV1DomainDomainFolderResource]**](DomainsV1DomainDomainFolderResource.md) | Array of [&#x60;Domains.V1.Domain.DomainFolderResource&#x60;](#model/domainsv1domaindomainfolderresource) | [optional] 
 
 ## Example
 

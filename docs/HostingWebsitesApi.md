@@ -7,6 +7,8 @@ Method | HTTP request | Description
 [**create_website_v1**](HostingWebsitesApi.md#create_website_v1) | **POST** /api/hosting/v1/websites | Create website
 [**delete_website_v1**](HostingWebsitesApi.md#delete_website_v1) | **DELETE** /api/hosting/v1/websites/{domain} | Delete website
 [**deploy_static_site_archive_v1**](HostingWebsitesApi.md#deploy_static_site_archive_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/deploy | Deploy static site archive
+[**generate_website_images_v1**](HostingWebsitesApi.md#generate_website_images_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate | Generate website images
+[**get_website_image_generation_result_v1**](HostingWebsitesApi.md#get_website_image_generation_result_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} | Get website image generation result
 [**list_website_setups_v1**](HostingWebsitesApi.md#list_website_setups_v1) | **GET** /api/hosting/v1/onboardings | List website setups
 [**list_websites_v1**](HostingWebsitesApi.md#list_websites_v1) | **GET** /api/hosting/v1/websites | List websites
 [**start_website_setup_v1**](HostingWebsitesApi.md#start_website_setup_v1) | **POST** /api/hosting/v1/orders/{order_id}/onboardings | Start website setup
@@ -276,6 +278,201 @@ Name | Type | Description  | Notes
 **200** | Success response |  -  |
 **422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **generate_website_images_v1**
+> HostingV1ContentGenerationResource generate_website_images_v1(username, domain, hosting_v1_content_generate_images_request)
+
+Generate website images
+
+Start generating one or more images from a prompt and an image type with the Hostinger
+AI image generator, for any website of the hosting account, whatever its type. WordPress
+does not need to be installed on the website. Use it to get original images for a website
+you are building.
+
+The generation runs asynchronously: the response is returned right away with
+`status: in-progress` and a `generation_id`. Poll
+GET /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id}
+every few seconds until `status` is `completed` or `failed`.
+
+A completed generation returns temporary image URLs together with the time they expire;
+download the images before then. Images are returned at exactly the requested size.
+Logos are transparent images cropped to the mark and ignore the requested size. The
+result gives the real `width` and `height` of each image.
+
+Only one image generation can run per website at a time. A request sent while one is
+running returns 409 and starts nothing. The 409 does not include the ID of the running
+generation: if you have its `generation_id`, keep polling it; if you do not, wait for it
+to finish (up to a few minutes) and then send the request again. Do not retry a 409 right
+away. To get several images of the same kind, set `num_of_images` instead of sending
+several requests.
+
+Starting a generation is limited to 10 requests per minute; above that the endpoint
+returns 429. Polling the result does not count towards this limit.
+
+Provide the hosting account username and the website domain in the path. Both can be
+obtained from GET /api/hosting/v1/websites (the `username` and `domain` fields). A domain
+that is not a website of that account returns 404.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_v1_content_generate_images_request import HostingV1ContentGenerateImagesRequest
+from hostinger_api.models.hosting_v1_content_generation_resource import HostingV1ContentGenerationResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HostingWebsitesApi(api_client)
+    username = 'u123456789' # str | 
+    domain = 'mydomain.tld' # str | Domain name
+    hosting_v1_content_generate_images_request = hostinger_api.HostingV1ContentGenerateImagesRequest() # HostingV1ContentGenerateImagesRequest | 
+
+    try:
+        # Generate website images
+        api_response = api_instance.generate_website_images_v1(username, domain, hosting_v1_content_generate_images_request)
+        print("The response of HostingWebsitesApi->generate_website_images_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostingWebsitesApi->generate_website_images_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**|  | 
+ **domain** | **str**| Domain name | 
+ **hosting_v1_content_generate_images_request** | [**HostingV1ContentGenerateImagesRequest**](HostingV1ContentGenerateImagesRequest.md)|  | 
+
+### Return type
+
+[**HostingV1ContentGenerationResource**](HostingV1ContentGenerationResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
+**429** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_website_image_generation_result_v1**
+> HostingV1ContentGenerationResource get_website_image_generation_result_v1(username, domain, generation_id)
+
+Get website image generation result
+
+Get the state and result of an AI image generation started for a website of the hosting
+account with
+POST /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate.
+It works for any website of the account, with or without WordPress.
+
+While the generation is still running only `status: in-progress` is returned and `result`
+is `null`; poll every few seconds. Once `completed`, `result` holds temporary image URLs
+together with the time they expire, so download the images before then. Each image comes
+with its real `width` and `height`; only a logo's differ from the requested size. A `failed`
+generation has no `result`; start a new one. Unknown or expired generation IDs return
+404: a result is kept for about 10 minutes after the generation finishes. Polling is not
+subject to the 10 requests per minute limit of starting a generation.
+
+Use the same hosting account username and website domain the generation was started
+with.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_v1_content_generation_resource import HostingV1ContentGenerationResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HostingWebsitesApi(api_client)
+    username = 'u123456789' # str | 
+    domain = 'mydomain.tld' # str | Domain name
+    generation_id = '9d4f8a1e-2b3c-4d5e-8f6a-7b8c9d0e1f2a' # str | Generation ID returned when the generation was started
+
+    try:
+        # Get website image generation result
+        api_response = api_instance.get_website_image_generation_result_v1(username, domain, generation_id)
+        print("The response of HostingWebsitesApi->get_website_image_generation_result_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostingWebsitesApi->get_website_image_generation_result_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**|  | 
+ **domain** | **str**| Domain name | 
+ **generation_id** | **str**| Generation ID returned when the generation was started | 
+
+### Return type
+
+[**HostingV1ContentGenerationResource**](HostingV1ContentGenerationResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

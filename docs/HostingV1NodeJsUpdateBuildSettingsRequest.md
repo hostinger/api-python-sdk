@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **build_script** | **str** | The package.json script that builds the application | [optional] 
 **entry_file** | **str** | The main entry point file for the application (required for express, fastify, nest, nuxt and hono app types) | [optional] 
 **package_manager** | **str** | Package manager used to install dependencies | [optional] 
+**runtime** | **str** | JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the stored value (node for new settings). | [optional] 
 
 ## Example
 

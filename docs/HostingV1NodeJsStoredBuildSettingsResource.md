@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **build_script** | **str** | The package.json script that builds the application | 
 **entry_file** | **str** | The main entry point file for the application | 
 **package_manager** | **str** | Package manager used to install dependencies | 
+**runtime** | **str** | JavaScript runtime that runs the application, applied on the next build | [optional] 
 
 ## Example
 

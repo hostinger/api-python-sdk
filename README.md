@@ -488,6 +488,7 @@ Class | Method | HTTP request | Description
 *VPSSnapshotsApi* | [**get_snapshot_v1**](docs/VPSSnapshotsApi.md#get_snapshot_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot | Get snapshot
 *VPSSnapshotsApi* | [**restore_snapshot_v1**](docs/VPSSnapshotsApi.md#restore_snapshot_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot/restore | Restore snapshot
 *VPSVirtualMachineApi* | [**get_metrics_v1**](docs/VPSVirtualMachineApi.md#get_metrics_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/metrics | Get metrics
+*VPSVirtualMachineApi* | [**get_metrics_v2**](docs/VPSVirtualMachineApi.md#get_metrics_v2) | **GET** /api/vps/v2/virtual-machines/{virtualMachineId}/metrics | Get metrics
 *VPSVirtualMachineApi* | [**get_virtual_machine_details_v1**](docs/VPSVirtualMachineApi.md#get_virtual_machine_details_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId} | Get virtual machine details
 *VPSVirtualMachineApi* | [**get_virtual_machines_v1**](docs/VPSVirtualMachineApi.md#get_virtual_machines_v1) | **GET** /api/vps/v1/virtual-machines | Get virtual machines
 *VPSVirtualMachineApi* | [**purchase_new_virtual_machine_v1**](docs/VPSVirtualMachineApi.md#purchase_new_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines | Purchase new virtual machine
@@ -1107,6 +1108,14 @@ Class | Method | HTTP request | Description
  - [VPSV1VirtualMachineSetupRequest](docs/VPSV1VirtualMachineSetupRequest.md)
  - [VPSV1VirtualMachineSetupRequestPublicKey](docs/VPSV1VirtualMachineSetupRequestPublicKey.md)
  - [VPSV1VirtualMachineVirtualMachineResource](docs/VPSV1VirtualMachineVirtualMachineResource.md)
+ - [VPSV2MetricsUsageMetricsResource](docs/VPSV2MetricsUsageMetricsResource.md)
+ - [VPSV2MetricsUsageMetricsResourcePointsInner](docs/VPSV2MetricsUsageMetricsResourcePointsInner.md)
+ - [VPSV2MetricsUsageMetricsResourcePointsInnerBandwidth](docs/VPSV2MetricsUsageMetricsResourcePointsInnerBandwidth.md)
+ - [VPSV2MetricsUsageMetricsResourcePointsInnerCpuUsage](docs/VPSV2MetricsUsageMetricsResourcePointsInnerCpuUsage.md)
+ - [VPSV2MetricsUsageMetricsResourcePointsInnerCpuUsageThrottled](docs/VPSV2MetricsUsageMetricsResourcePointsInnerCpuUsageThrottled.md)
+ - [VPSV2MetricsUsageMetricsResourcePointsInnerDisk](docs/VPSV2MetricsUsageMetricsResourcePointsInnerDisk.md)
+ - [VPSV2MetricsUsageMetricsResourcePointsInnerMemory](docs/VPSV2MetricsUsageMetricsResourcePointsInnerMemory.md)
+ - [VPSV2VirtualMachineMetricGetRequest](docs/VPSV2VirtualMachineMetricGetRequest.md)
  - [WordPressV1CommonVulnerabilityResource](docs/WordPressV1CommonVulnerabilityResource.md)
  - [WordPressV1ContentGenerateImagesRequest](docs/WordPressV1ContentGenerateImagesRequest.md)
  - [WordPressV1ContentGeneratedImageResource](docs/WordPressV1ContentGeneratedImageResource.md)

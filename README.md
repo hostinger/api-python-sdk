@@ -131,6 +131,8 @@ Class | Method | HTTP request | Description
 *BillingPaymentMethodsApi* | [**delete_payment_method_v1**](docs/BillingPaymentMethodsApi.md#delete_payment_method_v1) | **DELETE** /api/billing/v1/payment-methods/{paymentMethodId} | Delete payment method
 *BillingPaymentMethodsApi* | [**get_payment_method_list_v1**](docs/BillingPaymentMethodsApi.md#get_payment_method_list_v1) | **GET** /api/billing/v1/payment-methods | Get payment method list
 *BillingPaymentMethodsApi* | [**set_default_payment_method_v1**](docs/BillingPaymentMethodsApi.md#set_default_payment_method_v1) | **POST** /api/billing/v1/payment-methods/{paymentMethodId} | Set default payment method
+*BillingPromotionsApi* | [**claim_promotion_v1**](docs/BillingPromotionsApi.md#claim_promotion_v1) | **POST** /api/billing/v1/promotions/{promotionCode}/claim | Claim promotion
+*BillingPromotionsApi* | [**get_claimable_promotion_list_v1**](docs/BillingPromotionsApi.md#get_claimable_promotion_list_v1) | **GET** /api/billing/v1/promotions | Get claimable promotion list
 *BillingSubscriptionsApi* | [**disable_auto_renewal_v1**](docs/BillingSubscriptionsApi.md#disable_auto_renewal_v1) | **DELETE** /api/billing/v1/subscriptions/{subscriptionId}/auto-renewal/disable | Disable auto-renewal
 *BillingSubscriptionsApi* | [**enable_auto_renewal_v1**](docs/BillingSubscriptionsApi.md#enable_auto_renewal_v1) | **PATCH** /api/billing/v1/subscriptions/{subscriptionId}/auto-renewal/enable | Enable auto-renewal
 *BillingSubscriptionsApi* | [**get_subscription_list_v1**](docs/BillingSubscriptionsApi.md#get_subscription_list_v1) | **GET** /api/billing/v1/subscriptions | Get subscription list
@@ -635,9 +637,12 @@ Class | Method | HTTP request | Description
  - [BillingV1OrderPurchaseRequestItemsInner](docs/BillingV1OrderPurchaseRequestItemsInner.md)
  - [BillingV1OrderVirtualMachineOrderResource](docs/BillingV1OrderVirtualMachineOrderResource.md)
  - [BillingV1PaymentMethodPaymentMethodResource](docs/BillingV1PaymentMethodPaymentMethodResource.md)
+ - [BillingV1PromotionPromotionItemResource](docs/BillingV1PromotionPromotionItemResource.md)
+ - [BillingV1PromotionPromotionResource](docs/BillingV1PromotionPromotionResource.md)
  - [BillingV1SubscriptionCancelRequest](docs/BillingV1SubscriptionCancelRequest.md)
  - [BillingV1SubscriptionRenewalRenewRequest](docs/BillingV1SubscriptionRenewalRenewRequest.md)
  - [BillingV1SubscriptionSubscriptionResource](docs/BillingV1SubscriptionSubscriptionResource.md)
+ - [BillingV1SubscriptionTrialSubscriptionResource](docs/BillingV1SubscriptionTrialSubscriptionResource.md)
  - [CommonSchemaPaginationMetaSchema](docs/CommonSchemaPaginationMetaSchema.md)
  - [CommonSuccessEmptyResource](docs/CommonSuccessEmptyResource.md)
  - [DNSV1PropagationAuthoritativeAnswerResource](docs/DNSV1PropagationAuthoritativeAnswerResource.md)

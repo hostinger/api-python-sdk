@@ -19,6 +19,7 @@ from hostinger_api.api.agent_readiness_scans_api import AgentReadinessScansApi
 from hostinger_api.api.billing_catalog_api import BillingCatalogApi
 from hostinger_api.api.billing_orders_api import BillingOrdersApi
 from hostinger_api.api.billing_payment_methods_api import BillingPaymentMethodsApi
+from hostinger_api.api.billing_promotions_api import BillingPromotionsApi
 from hostinger_api.api.billing_subscriptions_api import BillingSubscriptionsApi
 from hostinger_api.api.dns_propagation_api import DNSPropagationApi
 from hostinger_api.api.dns_snapshot_api import DNSSnapshotApi

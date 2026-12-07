@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **subscribers_limit** | **int** |  | [optional] 
 **emails_monthly_limit** | **int** |  | [optional] 
 **ai_messages_additional** | **int** |  | [optional] 
+**profiles_limit** | **int** | Maximum number of profiles the plan can hold. | [optional] 
 
 ## Example
 

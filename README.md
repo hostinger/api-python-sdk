@@ -404,6 +404,7 @@ Class | Method | HTTP request | Description
 *ReachIntegrationsApi* | [**list_connected_websites_v1**](docs/ReachIntegrationsApi.md#list_connected_websites_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/websites | List connected websites
 *ReachIntegrationsApi* | [**list_ecommerce_stores_v1**](docs/ReachIntegrationsApi.md#list_ecommerce_stores_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/ecommerce/stores | List Ecommerce stores
 *ReachProfilesApi* | [**connect_sending_domain_v1**](docs/ReachProfilesApi.md#connect_sending_domain_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/domains | Connect sending domain
+*ReachProfilesApi* | [**create_profile_v1**](docs/ReachProfilesApi.md#create_profile_v1) | **POST** /api/reach/v1/profiles | Create profile
 *ReachProfilesApi* | [**delete_sending_domain_v1**](docs/ReachProfilesApi.md#delete_sending_domain_v1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/domains | Delete sending domain
 *ReachProfilesApi* | [**get_connected_sending_domain_v1**](docs/ReachProfilesApi.md#get_connected_sending_domain_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains | Get connected sending domain
 *ReachProfilesApi* | [**get_profile_domain_dns_status_v1**](docs/ReachProfilesApi.md#get_profile_domain_dns_status_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/dns-status | Get profile domain DNS status
@@ -411,6 +412,7 @@ Class | Method | HTTP request | Description
 *ReachProfilesApi* | [**get_remaining_plan_limits_v1**](docs/ReachProfilesApi.md#get_remaining_plan_limits_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/limits | Get remaining plan limits
 *ReachProfilesApi* | [**list_plan_feature_access_v1**](docs/ReachProfilesApi.md#list_plan_feature_access_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/features | List plan feature access
 *ReachProfilesApi* | [**list_profiles_v1**](docs/ReachProfilesApi.md#list_profiles_v1) | **GET** /api/reach/v1/profiles | List Profiles
+*ReachProfilesApi* | [**rename_profile_v1**](docs/ReachProfilesApi.md#rename_profile_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid} | Rename profile
 *ReachProfilesApi* | [**update_profile_settings_v1**](docs/ReachProfilesApi.md#update_profile_settings_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/settings | Update profile settings
 *ReachSegmentsApi* | [**count_profile_segment_contacts_v1**](docs/ReachSegmentsApi.md#count_profile_segment_contacts_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/count | Count profile segment contacts
 *ReachSegmentsApi* | [**create_a_new_contact_segment_v1**](docs/ReachSegmentsApi.md#create_a_new_contact_segment_v1) | **POST** /api/reach/v1/segmentation/segments | Create a new contact segment
@@ -1035,6 +1037,8 @@ Class | Method | HTTP request | Description
  - [ReachV1FormsStoreRequest](docs/ReachV1FormsStoreRequest.md)
  - [ReachV1FormsUpdateRequest](docs/ReachV1FormsUpdateRequest.md)
  - [ReachV1FormsUpdateTemplateRequest](docs/ReachV1FormsUpdateTemplateRequest.md)
+ - [ReachV1ProfilesCreateRequest](docs/ReachV1ProfilesCreateRequest.md)
+ - [ReachV1ProfilesCreatedProfileResource](docs/ReachV1ProfilesCreatedProfileResource.md)
  - [ReachV1ProfilesDomainsConnectRequest](docs/ReachV1ProfilesDomainsConnectRequest.md)
  - [ReachV1ProfilesDomainsDisconnectRequest](docs/ReachV1ProfilesDomainsDisconnectRequest.md)
  - [ReachV1ProfilesDomainsDnsRecordStatus](docs/ReachV1ProfilesDomainsDnsRecordStatus.md)
@@ -1051,6 +1055,7 @@ Class | Method | HTTP request | Description
  - [ReachV1ProfilesProfileResourceProfilesInner](docs/ReachV1ProfilesProfileResourceProfilesInner.md)
  - [ReachV1ProfilesSettingsSettingsResource](docs/ReachV1ProfilesSettingsSettingsResource.md)
  - [ReachV1ProfilesSettingsUpdateRequest](docs/ReachV1ProfilesSettingsUpdateRequest.md)
+ - [ReachV1ProfilesUpdateRequest](docs/ReachV1ProfilesUpdateRequest.md)
  - [ReachV1StoresConnectionResource](docs/ReachV1StoresConnectionResource.md)
  - [ReachV1StoresConnectionResourceStore](docs/ReachV1StoresConnectionResourceStore.md)
  - [ReachV1StoresStoreResource](docs/ReachV1StoresStoreResource.md)

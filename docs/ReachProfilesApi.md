@@ -5,6 +5,7 @@ All URIs are relative to *https://developers.hostinger.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**connect_sending_domain_v1**](ReachProfilesApi.md#connect_sending_domain_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/domains | Connect sending domain
+[**create_profile_v1**](ReachProfilesApi.md#create_profile_v1) | **POST** /api/reach/v1/profiles | Create profile
 [**delete_sending_domain_v1**](ReachProfilesApi.md#delete_sending_domain_v1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/domains | Delete sending domain
 [**get_connected_sending_domain_v1**](ReachProfilesApi.md#get_connected_sending_domain_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains | Get connected sending domain
 [**get_profile_domain_dns_status_v1**](ReachProfilesApi.md#get_profile_domain_dns_status_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/domains/dns-status | Get profile domain DNS status
@@ -12,6 +13,7 @@ Method | HTTP request | Description
 [**get_remaining_plan_limits_v1**](ReachProfilesApi.md#get_remaining_plan_limits_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/limits | Get remaining plan limits
 [**list_plan_feature_access_v1**](ReachProfilesApi.md#list_plan_feature_access_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/features | List plan feature access
 [**list_profiles_v1**](ReachProfilesApi.md#list_profiles_v1) | **GET** /api/reach/v1/profiles | List Profiles
+[**rename_profile_v1**](ReachProfilesApi.md#rename_profile_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid} | Rename profile
 [**update_profile_settings_v1**](ReachProfilesApi.md#update_profile_settings_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/settings | Update profile settings
 
 
@@ -25,8 +27,10 @@ Connect a sending domain to the profile so emails can be sent from addresses on 
 Connecting does not make the domain ready to send: check the DNS status endpoint next for
 records that are still missing. A domain the account owns or has already verified connects
 immediately. Any other domain starts a TXT ownership verification and returns `409`;
-complete the verification in Reach, then retry. Returns `422` when the profile or another
-profile already has the domain, the domain is blocked, or its ownership cannot be verified.
+complete the verification in Reach, then retry. Returns `409`
+(`CONNECTED_TO_ANOTHER_PROFILE`) when another of the customer's profiles has the domain - to
+move it, delete it from that profile first. Returns `422` when this profile already has a
+domain, another customer has it, the domain is blocked, or its ownership cannot be verified.
 An already connected domain is never replaced.
 
 On success the sender address of draft and scheduled campaigns, and of published automation
@@ -97,6 +101,90 @@ Name | Type | Description  | Notes
 **401** | Unauthenticated response |  -  |
 **409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
 **422** | Validation error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **create_profile_v1**
+> ReachV1ProfilesCreatedProfileResource create_profile_v1(reach_v1_profiles_create_request)
+
+Create profile
+
+Create a new empty profile (workspace) on one of the customer's Reach plans.
+
+Take `resource_id` from a plan in the list profiles endpoint. A plan holds at most
+`limits.profiles_limit` profiles, and the profiles on one plan share its sending limits. Use
+this when the customer wants a separate workspace, or when every existing profile is already
+used by another site, store or sending domain. Returns the new profile's `uuid`, which the
+other Reach endpoints take as `profileUuid`.
+
+Fails with forbidden when the plan is not active or the API token is limited to one profile,
+with not found when the plan is not the customer's, and with `422` when the plan already has
+the maximum number of profiles. The new profile has no contacts, sending domain, connected
+site or store - connect them with the connect endpoints. Profiles cannot be deleted through
+the API.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.reach_v1_profiles_create_request import ReachV1ProfilesCreateRequest
+from hostinger_api.models.reach_v1_profiles_created_profile_resource import ReachV1ProfilesCreatedProfileResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ReachProfilesApi(api_client)
+    reach_v1_profiles_create_request = hostinger_api.ReachV1ProfilesCreateRequest() # ReachV1ProfilesCreateRequest | 
+
+    try:
+        # Create profile
+        api_response = api_instance.create_profile_v1(reach_v1_profiles_create_request)
+        print("The response of ReachProfilesApi->create_profile_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ReachProfilesApi->create_profile_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **reach_v1_profiles_create_request** | [**ReachV1ProfilesCreateRequest**](ReachV1ProfilesCreateRequest.md)|  | 
+
+### Return type
+
+[**ReachV1ProfilesCreatedProfileResource**](ReachV1ProfilesCreatedProfileResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -567,6 +655,9 @@ List Profiles
 
 This endpoint returns all profiles available to the client, including their basic information.
 
+Profiles are grouped by plan. To add a profile to a plan, use the create profile endpoint with
+the plan's `resource_id`; to rename one, use the rename profile endpoint.
+
 ### Example
 
 * Bearer Authentication (apiToken):
@@ -621,6 +712,85 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Success response |  -  |
+**401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **rename_profile_v1**
+> CommonSuccessEmptyResource rename_profile_v1(profile_uuid, reach_v1_profiles_update_request)
+
+Rename profile
+
+Rename a profile (workspace).
+
+Take `profileUuid` from the list profiles endpoint. The name is only a label shown to the
+customer: it does not change the profile's sending domain, brand details, connected sites,
+store or contacts. To change the brand details use the update profile settings endpoint.
+Fails with not found when the profile is not the customer's.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.common_success_empty_resource import CommonSuccessEmptyResource
+from hostinger_api.models.reach_v1_profiles_update_request import ReachV1ProfilesUpdateRequest
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ReachProfilesApi(api_client)
+    profile_uuid = '550e8400-e09b-41d4-a716-400055000000' # str | Profile uuid parameter
+    reach_v1_profiles_update_request = hostinger_api.ReachV1ProfilesUpdateRequest() # ReachV1ProfilesUpdateRequest | 
+
+    try:
+        # Rename profile
+        api_response = api_instance.rename_profile_v1(profile_uuid, reach_v1_profiles_update_request)
+        print("The response of ReachProfilesApi->rename_profile_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ReachProfilesApi->rename_profile_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **profile_uuid** | **str**| Profile uuid parameter | 
+ **reach_v1_profiles_update_request** | [**ReachV1ProfilesUpdateRequest**](ReachV1ProfilesUpdateRequest.md)|  | 
+
+### Return type
+
+[**CommonSuccessEmptyResource**](CommonSuccessEmptyResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success empty response |  -  |
+**422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
 **500** | Error response |  -  |
 

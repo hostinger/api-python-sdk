@@ -84,7 +84,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **toggle_maintenance_mode_v1**
-> CommonSuccessEmptyResource toggle_maintenance_mode_v1(username, software, word_press_v1_maintenance_toggle_maintenance_request)
+> HostingV1JobsAcceptedJobResource toggle_maintenance_mode_v1(username, software, word_press_v1_maintenance_toggle_maintenance_request)
 
 Toggle maintenance mode
 
@@ -94,13 +94,20 @@ based on the `enabled` flag.
 Provide the WordPress installation (software) identifier in the path. It can
 be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 
+This operation is asynchronous: the 202 response means the change is queued, not
+finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+seconds until `status` is `succeeded`, or `failed` with the reason in `error.message`.
+
+Returns 409 with a `job_id` while a maintenance mode change of the same installation
+is already queued or running. Poll that job until it finishes, then retry the request.
+
 ### Example
 
 * Bearer Authentication (apiToken):
 
 ```python
 import hostinger_api
-from hostinger_api.models.common_success_empty_resource import CommonSuccessEmptyResource
+from hostinger_api.models.hosting_v1_jobs_accepted_job_resource import HostingV1JobsAcceptedJobResource
 from hostinger_api.models.word_press_v1_maintenance_toggle_maintenance_request import WordPressV1MaintenanceToggleMaintenanceRequest
 from hostinger_api.rest import ApiException
 from pprint import pprint
@@ -141,7 +148,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CommonSuccessEmptyResource**](CommonSuccessEmptyResource.md)
+[**HostingV1JobsAcceptedJobResource**](HostingV1JobsAcceptedJobResource.md)
 
 ### Authorization
 
@@ -156,9 +163,10 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Success empty response |  -  |
+**202** | Accepted response |  -  |
 **422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
+**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

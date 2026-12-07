@@ -283,6 +283,7 @@ Class | Method | HTTP request | Description
 *HostingGitApi* | [**list_website_git_repositories_v1**](docs/HostingGitApi.md#list_website_git_repositories_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/repositories | List website Git repositories
 *HostingGitApi* | [**update_git_auto_deployment_settings_v1**](docs/HostingGitApi.md#update_git_auto_deployment_settings_v1) | **PUT** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings | Update Git auto-deployment settings
 *HostingHeadlessApi* | [**submit_headless_build_report_v1**](docs/HostingHeadlessApi.md#submit_headless_build_report_v1) | **POST** /api/hosting/v1/headless/agent-reports | Submit headless build report
+*HostingJobsApi* | [**get_job_status_v1**](docs/HostingJobsApi.md#get_job_status_v1) | **GET** /api/hosting/v1/jobs/{job_id} | Get job status
 *HostingNodeJSApi* | [**analyse_failed_node_js_build_v1**](docs/HostingNodeJSApi.md#analyse_failed_node_js_build_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/builds/{uuid}/analysis | Analyse failed Node.js build
 *HostingNodeJSApi* | [**clear_node_js_runtime_logs_v1**](docs/HostingNodeJSApi.md#clear_node_js_runtime_logs_v1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/runtime-logs | Clear Node.js runtime logs
 *HostingNodeJSApi* | [**get_node_js_build_details_v1**](docs/HostingNodeJSApi.md#get_node_js_build_details_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/builds/{uuid} | Get Node.js build details
@@ -862,6 +863,9 @@ Class | Method | HTTP request | Description
  - [HostingV1HeadlessStoreAgentReportRequestInfo](docs/HostingV1HeadlessStoreAgentReportRequestInfo.md)
  - [HostingV1HeadlessStoreAgentReportRequestRun](docs/HostingV1HeadlessStoreAgentReportRequestRun.md)
  - [HostingV1HeadlessStoreAgentReportRequestTiming](docs/HostingV1HeadlessStoreAgentReportRequestTiming.md)
+ - [HostingV1JobsAcceptedJobResource](docs/HostingV1JobsAcceptedJobResource.md)
+ - [HostingV1JobsJobResource](docs/HostingV1JobsJobResource.md)
+ - [HostingV1JobsJobResourceError](docs/HostingV1JobsJobResourceError.md)
  - [HostingV1NodeJsBuildAnalysisResource](docs/HostingV1NodeJsBuildAnalysisResource.md)
  - [HostingV1NodeJsBuildLogsResource](docs/HostingV1NodeJsBuildLogsResource.md)
  - [HostingV1NodeJsBuildOptionsResource](docs/HostingV1NodeJsBuildOptionsResource.md)
@@ -915,6 +919,7 @@ Class | Method | HTTP request | Description
  - [InlineObject1](docs/InlineObject1.md)
  - [InlineObject2](docs/InlineObject2.md)
  - [InlineObject2Errors](docs/InlineObject2Errors.md)
+ - [InlineObject3](docs/InlineObject3.md)
  - [MailListAPITokensV1200Response](docs/MailListAPITokensV1200Response.md)
  - [MailListAccessLogsV1200Response](docs/MailListAccessLogsV1200Response.md)
  - [MailListActionLogsV1200Response](docs/MailListActionLogsV1200Response.md)

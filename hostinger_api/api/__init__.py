@@ -62,6 +62,7 @@ from hostinger_api.api.hosting_php_api import HostingPHPApi
 from hostinger_api.api.hosting_pocket_base_api import HostingPocketBaseApi
 from hostinger_api.api.hosting_redirects_api import HostingRedirectsApi
 from hostinger_api.api.hosting_ssl_api import HostingSSLApi
+from hostinger_api.api.hosting_service_notices_api import HostingServiceNoticesApi
 from hostinger_api.api.hosting_websites_api import HostingWebsitesApi
 from hostinger_api.api.mail_api_tokens_api import MailAPITokensApi
 from hostinger_api.api.mail_aliases_api import MailAliasesApi

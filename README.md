@@ -330,6 +330,7 @@ Class | Method | HTTP request | Description
 *HostingSSLApi* | [**install_sslv1**](docs/HostingSSLApi.md#install_sslv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/ssl/setup | Install SSL
 *HostingSSLApi* | [**toggle_https_redirect_v1**](docs/HostingSSLApi.md#toggle_https_redirect_v1) | **PATCH** /api/hosting/v1/accounts/{username}/websites/{domain}/ssl/https-redirect/toggle | Toggle HTTPS redirect
 *HostingSSLApi* | [**uninstall_sslv1**](docs/HostingSSLApi.md#uninstall_sslv1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/ssl | Uninstall SSL
+*HostingServiceNoticesApi* | [**list_service_notices_v1**](docs/HostingServiceNoticesApi.md#list_service_notices_v1) | **GET** /api/hosting/v1/service-notices | List service notices
 *HostingWebsitesApi* | [**create_website_v1**](docs/HostingWebsitesApi.md#create_website_v1) | **POST** /api/hosting/v1/websites | Create website
 *HostingWebsitesApi* | [**delete_website_v1**](docs/HostingWebsitesApi.md#delete_website_v1) | **DELETE** /api/hosting/v1/websites/{domain} | Delete website
 *HostingWebsitesApi* | [**deploy_static_site_archive_v1**](docs/HostingWebsitesApi.md#deploy_static_site_archive_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/deploy | Deploy static site archive
@@ -848,6 +849,7 @@ Class | Method | HTTP request | Description
  - [HostingListAccountDatabasesV1200Response](docs/HostingListAccountDatabasesV1200Response.md)
  - [HostingListNodeJSBuildsV1200Response](docs/HostingListNodeJSBuildsV1200Response.md)
  - [HostingListOrdersV1200Response](docs/HostingListOrdersV1200Response.md)
+ - [HostingListServiceNoticesV1200Response](docs/HostingListServiceNoticesV1200Response.md)
  - [HostingListWebsiteRedirectsV1200Response](docs/HostingListWebsiteRedirectsV1200Response.md)
  - [HostingListWebsitesV1200Response](docs/HostingListWebsitesV1200Response.md)
  - [HostingV1CacheCacheStatusResource](docs/HostingV1CacheCacheStatusResource.md)
@@ -949,6 +951,7 @@ Class | Method | HTTP request | Description
  - [HostingV1RedirectsCreateRedirectRequest](docs/HostingV1RedirectsCreateRedirectRequest.md)
  - [HostingV1RedirectsDeleteRedirectRequest](docs/HostingV1RedirectsDeleteRedirectRequest.md)
  - [HostingV1RedirectsRedirectResource](docs/HostingV1RedirectsRedirectResource.md)
+ - [HostingV1ServiceNoticesServiceNoticeResource](docs/HostingV1ServiceNoticesServiceNoticeResource.md)
  - [HostingV1SslSslStatusResource](docs/HostingV1SslSslStatusResource.md)
  - [HostingV1SslToggleHttpsRedirectRequest](docs/HostingV1SslToggleHttpsRedirectRequest.md)
  - [HostingV1WebsitesCreateWebsiteRequest](docs/HostingV1WebsitesCreateWebsiteRequest.md)

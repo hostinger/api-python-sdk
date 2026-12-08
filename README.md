@@ -378,8 +378,12 @@ Class | Method | HTTP request | Description
 *MailWebhooksApi* | [**regenerate_webhook_secret_v1**](docs/MailWebhooksApi.md#regenerate_webhook_secret_v1) | **POST** /api/mail/v1/webhooks/{webhookId}/regenerate-secret | Regenerate webhook secret
 *MailWebhooksApi* | [**test_webhook_v1**](docs/MailWebhooksApi.md#test_webhook_v1) | **POST** /api/mail/v1/webhooks/{webhookId}/test | Test webhook
 *MailWebhooksApi* | [**update_webhook_v1**](docs/MailWebhooksApi.md#update_webhook_v1) | **PATCH** /api/mail/v1/webhooks/{webhookId} | Update webhook
+*ManagedAppsActionsApi* | [**get_action_v1**](docs/ManagedAppsActionsApi.md#get_action_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions/{actionId} | Get action
+*ManagedAppsActionsApi* | [**list_actions_v1**](docs/ManagedAppsActionsApi.md#list_actions_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions | List actions
 *ManagedAppsApplicationsApi* | [**get_application_settings_v1**](docs/ManagedAppsApplicationsApi.md#get_application_settings_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Get application settings
 *ManagedAppsApplicationsApi* | [**list_applications_v1**](docs/ManagedAppsApplicationsApi.md#list_applications_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications | List applications
+*ManagedAppsCatalogApi* | [**get_catalog_app_v1**](docs/ManagedAppsCatalogApi.md#get_catalog_app_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} | Get catalog app
+*ManagedAppsCatalogApi* | [**list_catalog_apps_v1**](docs/ManagedAppsCatalogApi.md#list_catalog_apps_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog | List catalog apps
 *ManagedAppsDataCentersApi* | [**list_data_centers_v1**](docs/ManagedAppsDataCentersApi.md#list_data_centers_v1) | **GET** /api/managed-apps/v1/data-centers | List data centers
 *ManagedAppsVirtualMachinesApi* | [**get_virtual_machine_metrics_v1**](docs/ManagedAppsVirtualMachinesApi.md#get_virtual_machine_metrics_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics
 *ManagedAppsVirtualMachinesApi* | [**get_virtual_machine_v1**](docs/ManagedAppsVirtualMachinesApi.md#get_virtual_machine_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine
@@ -1018,9 +1022,15 @@ Class | Method | HTTP request | Description
  - [MailV1WebhooksWebhookResource](docs/MailV1WebhooksWebhookResource.md)
  - [MailV1WebhooksWebhookSecretResource](docs/MailV1WebhooksWebhookSecretResource.md)
  - [MailV1WebhooksWebhookTestResultResource](docs/MailV1WebhooksWebhookTestResultResource.md)
+ - [ManagedAppsListActionsV1200Response](docs/ManagedAppsListActionsV1200Response.md)
+ - [ManagedAppsV1ActionActionResource](docs/ManagedAppsV1ActionActionResource.md)
  - [ManagedAppsV1ApplicationApplicationResource](docs/ManagedAppsV1ApplicationApplicationResource.md)
  - [ManagedAppsV1ApplicationApplicationSettingsResource](docs/ManagedAppsV1ApplicationApplicationSettingsResource.md)
+ - [ManagedAppsV1CatalogCatalogApplicationDetailsResource](docs/ManagedAppsV1CatalogCatalogApplicationDetailsResource.md)
+ - [ManagedAppsV1CatalogCatalogApplicationResource](docs/ManagedAppsV1CatalogCatalogApplicationResource.md)
  - [ManagedAppsV1CatalogCatalogApplicationSummaryResource](docs/ManagedAppsV1CatalogCatalogApplicationSummaryResource.md)
+ - [ManagedAppsV1CatalogChannelResource](docs/ManagedAppsV1CatalogChannelResource.md)
+ - [ManagedAppsV1CatalogVariableResource](docs/ManagedAppsV1CatalogVariableResource.md)
  - [ManagedAppsV1DataCenterDataCenterResource](docs/ManagedAppsV1DataCenterDataCenterResource.md)
  - [ManagedAppsV1MetricsMetricsPointResource](docs/ManagedAppsV1MetricsMetricsPointResource.md)
  - [ManagedAppsV1MetricsMetricsResource](docs/ManagedAppsV1MetricsMetricsResource.md)

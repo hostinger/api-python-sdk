@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**create_website_v1**](HostingWebsitesApi.md#create_website_v1) | **POST** /api/hosting/v1/websites | Create website
 [**delete_website_v1**](HostingWebsitesApi.md#delete_website_v1) | **DELETE** /api/hosting/v1/websites/{domain} | Delete website
 [**deploy_static_site_archive_v1**](HostingWebsitesApi.md#deploy_static_site_archive_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/deploy | Deploy static site archive
+[**deploy_static_site_archive_v2**](HostingWebsitesApi.md#deploy_static_site_archive_v2) | **POST** /api/hosting/v2/accounts/{username}/websites/{domain}/deploy | Deploy static site archive
 [**generate_website_images_v1**](HostingWebsitesApi.md#generate_website_images_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate | Generate website images
 [**get_website_image_generation_result_v1**](HostingWebsitesApi.md#get_website_image_generation_result_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} | Get website image generation result
 [**list_website_setups_v1**](HostingWebsitesApi.md#list_website_setups_v1) | **GET** /api/hosting/v1/onboardings | List website setups
@@ -200,6 +201,8 @@ Name | Type | Description  | Notes
 
 Deploy static site archive
 
+Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/deploy` instead.
+
 Deploy a static application from an archive file.
 
 WARNING: this overwrites the website's existing contents and cannot be undone —
@@ -278,6 +281,102 @@ Name | Type | Description  | Notes
 **200** | Success response |  -  |
 **422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deploy_static_site_archive_v2**
+> HostingV1JobsAcceptedJobResource deploy_static_site_archive_v2(username, domain, hosting_v1_websites_deploy_archive_request)
+
+Deploy static site archive
+
+Deploy a static application from an archive file.
+
+WARNING: this overwrites the website's existing contents and cannot be undone —
+verify this is intended before calling this endpoint.
+
+This endpoint allows you to deploy a static application from an archive
+file that has been uploaded to the website's directory.
+
+This only works for static sites (pre-built HTML/CSS/JS with no build step). For
+Node.js applications, use `Create NodeJS build from archive` instead, or
+`Start Node.js build` if the archive is already uploaded. For WordPress sites,
+use `Import WordPress website`.
+
+This operation is asynchronous: the 202 response means the deploy is queued, not
+finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+seconds until `status` is `succeeded`, or `failed` with the reason in
+`error.message`.
+
+Returns 409 with a `job_id` while a deploy to the same website is already queued
+or running. Poll that job until it finishes, then retry the request.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_v1_jobs_accepted_job_resource import HostingV1JobsAcceptedJobResource
+from hostinger_api.models.hosting_v1_websites_deploy_archive_request import HostingV1WebsitesDeployArchiveRequest
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HostingWebsitesApi(api_client)
+    username = 'u123456789' # str | 
+    domain = 'mydomain.tld' # str | Domain name
+    hosting_v1_websites_deploy_archive_request = hostinger_api.HostingV1WebsitesDeployArchiveRequest() # HostingV1WebsitesDeployArchiveRequest | 
+
+    try:
+        # Deploy static site archive
+        api_response = api_instance.deploy_static_site_archive_v2(username, domain, hosting_v1_websites_deploy_archive_request)
+        print("The response of HostingWebsitesApi->deploy_static_site_archive_v2:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostingWebsitesApi->deploy_static_site_archive_v2: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**|  | 
+ **domain** | **str**| Domain name | 
+ **hosting_v1_websites_deploy_archive_request** | [**HostingV1WebsitesDeployArchiveRequest**](HostingV1WebsitesDeployArchiveRequest.md)|  | 
+
+### Return type
+
+[**HostingV1JobsAcceptedJobResource**](HostingV1JobsAcceptedJobResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

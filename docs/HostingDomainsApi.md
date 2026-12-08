@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**create_website_subdomain_v1**](HostingDomainsApi.md#create_website_subdomain_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/subdomains | Create website subdomain
 [**delete_website_parked_domain_v1**](HostingDomainsApi.md#delete_website_parked_domain_v1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/parked-domains/{parkedDomain} | Delete website parked domain
 [**delete_website_subdomain_v1**](HostingDomainsApi.md#delete_website_subdomain_v1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/subdomains/{subdomain} | Delete website subdomain
+[**delete_website_subdomain_v2**](HostingDomainsApi.md#delete_website_subdomain_v2) | **DELETE** /api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain} | Delete website subdomain
 [**generate_a_free_subdomain_v1**](HostingDomainsApi.md#generate_a_free_subdomain_v1) | **POST** /api/hosting/v1/domains/free-subdomains | Generate a free subdomain
 [**list_website_parked_domains_v1**](HostingDomainsApi.md#list_website_parked_domains_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/parked-domains | List website parked domains
 [**list_website_subdomains_v1**](HostingDomainsApi.md#list_website_subdomains_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/subdomains | List website subdomains
@@ -253,6 +254,8 @@ Name | Type | Description  | Notes
 
 Delete website subdomain
 
+Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/websites/{domain}/subdomains/{subdomain}` instead.
+
 Delete an existing subdomain from the selected website.
 
 Use this endpoint to remove subdomains that are no longer needed.
@@ -320,6 +323,94 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Success empty response |  -  |
 **401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **delete_website_subdomain_v2**
+> HostingV1JobsAcceptedJobResource delete_website_subdomain_v2(username, domain, subdomain)
+
+Delete website subdomain
+
+Delete an existing subdomain from the selected website.
+
+Use this endpoint to remove subdomains that are no longer needed.
+
+This operation is asynchronous: the 202 response means the deletion is queued, not
+finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+seconds until `status` is `succeeded`, or `failed` with the reason in
+`error.message`.
+
+Returns 409 with a `job_id` while a deletion of the same subdomain is already
+queued or running. Poll that job until it finishes, then retry the request.
+
+Deleting a subdomain that does not exist also ends as `succeeded`. Check
+List website subdomains first if the name may be wrong.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_v1_jobs_accepted_job_resource import HostingV1JobsAcceptedJobResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HostingDomainsApi(api_client)
+    username = 'u123456789' # str | 
+    domain = 'mydomain.tld' # str | Domain name
+    subdomain = 'blog' # str | 
+
+    try:
+        # Delete website subdomain
+        api_response = api_instance.delete_website_subdomain_v2(username, domain, subdomain)
+        print("The response of HostingDomainsApi->delete_website_subdomain_v2:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostingDomainsApi->delete_website_subdomain_v2: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**|  | 
+ **domain** | **str**| Domain name | 
+ **subdomain** | **str**|  | 
+
+### Return type
+
+[**HostingV1JobsAcceptedJobResource**](HostingV1JobsAcceptedJobResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**401** | Unauthenticated response |  -  |
+**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

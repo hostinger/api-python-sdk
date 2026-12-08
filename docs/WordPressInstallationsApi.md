@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**check_if_word_press_installations_are_valid_v1**](WordPressInstallationsApi.md#check_if_word_press_installations_are_valid_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/installations/check-is-valid | Check if WordPress installations are valid
 [**delete_word_press_installation_v1**](WordPressInstallationsApi.md#delete_word_press_installation_v1) | **DELETE** /api/hosting/v1/accounts/{username}/wordpress/{software} | Delete WordPress installation
+[**delete_word_press_installation_v2**](WordPressInstallationsApi.md#delete_word_press_installation_v2) | **DELETE** /api/hosting/v2/accounts/{username}/wordpress/{software} | Delete WordPress installation
 [**detect_word_press_installations_v1**](WordPressInstallationsApi.md#detect_word_press_installations_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/installations/detect | Detect WordPress installations
 [**get_installation_jwt_token_v1**](WordPressInstallationsApi.md#get_installation_jwt_token_v1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/jwt-token | Get installation JWT token
 [**import_word_press_website_v1**](WordPressInstallationsApi.md#import_word_press_website_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/import | Import WordPress website
@@ -101,6 +102,8 @@ Name | Type | Description  | Notes
 
 Delete WordPress installation
 
+Deprecated: use `DELETE /api/hosting/v2/accounts/{username}/wordpress/{software}` instead.
+
 Delete the specified WordPress installation, with optional file and database
 removal. This removes all associated components including plugins, themes,
 staging websites and any other related data.
@@ -173,6 +176,99 @@ Name | Type | Description  | Notes
 **200** | Success empty response |  -  |
 **422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **delete_word_press_installation_v2**
+> HostingV1JobsAcceptedJobResource delete_word_press_installation_v2(username, software, word_press_v1_installations_delete_installation_request)
+
+Delete WordPress installation
+
+Delete the specified WordPress installation, with optional file and database
+removal. This removes all associated components including plugins, themes,
+staging websites and any other related data.
+
+Provide the WordPress installation (software) identifier in the path. It can
+be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+
+This operation is asynchronous: the 202 response means the deletion is queued, not
+finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+seconds until `status` is `succeeded`, or `failed` with the reason in
+`error.message`.
+
+Returns 409 with a `job_id` while a deletion of the same installation is already
+queued or running. Poll that job until it finishes, then retry the request.
+
+The deletion job fails if another change to the installation, such as a core
+update, is still running. Wait for that job to finish, then retry the deletion.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_v1_jobs_accepted_job_resource import HostingV1JobsAcceptedJobResource
+from hostinger_api.models.word_press_v1_installations_delete_installation_request import WordPressV1InstallationsDeleteInstallationRequest
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.WordPressInstallationsApi(api_client)
+    username = 'u123456789' # str | 
+    software = '1232456789' # str | WordPress installation (software) identifier
+    word_press_v1_installations_delete_installation_request = hostinger_api.WordPressV1InstallationsDeleteInstallationRequest() # WordPressV1InstallationsDeleteInstallationRequest | 
+
+    try:
+        # Delete WordPress installation
+        api_response = api_instance.delete_word_press_installation_v2(username, software, word_press_v1_installations_delete_installation_request)
+        print("The response of WordPressInstallationsApi->delete_word_press_installation_v2:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling WordPressInstallationsApi->delete_word_press_installation_v2: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**|  | 
+ **software** | **str**| WordPress installation (software) identifier | 
+ **word_press_v1_installations_delete_installation_request** | [**WordPressV1InstallationsDeleteInstallationRequest**](WordPressV1InstallationsDeleteInstallationRequest.md)|  | 
+
+### Return type
+
+[**HostingV1JobsAcceptedJobResource**](HostingV1JobsAcceptedJobResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

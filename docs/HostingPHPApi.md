@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**update_php_extensions_v1**](HostingPHPApi.md#update_php_extensions_v1) | **PATCH** /api/hosting/v1/accounts/{username}/websites/{domain}/php/extensions | Update PHP extensions
 [**update_php_options_v1**](HostingPHPApi.md#update_php_options_v1) | **PATCH** /api/hosting/v1/accounts/{username}/websites/{domain}/php/options | Update PHP options
 [**update_php_version_v1**](HostingPHPApi.md#update_php_version_v1) | **PATCH** /api/hosting/v1/accounts/{username}/websites/{domain}/php/version | Update PHP version
+[**update_php_version_v2**](HostingPHPApi.md#update_php_version_v2) | **PATCH** /api/hosting/v2/accounts/{username}/websites/{domain}/php/version | Update PHP version
 
 
 # **get_php_details_v1**
@@ -399,6 +400,8 @@ Name | Type | Description  | Notes
 
 Update PHP version
 
+Deprecated: use `PATCH /api/hosting/v2/accounts/{username}/websites/{domain}/php/version` instead.
+
 Changes the PHP version of the website.
 
 Use the Get PHP details endpoint to see the versions available for the website.
@@ -468,6 +471,94 @@ Name | Type | Description  | Notes
 **200** | Success empty response |  -  |
 **422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_php_version_v2**
+> HostingV1JobsAcceptedJobResource update_php_version_v2(username, domain, hosting_v1_php_update_php_version_request)
+
+Update PHP version
+
+Changes the PHP version of the website.
+
+Use the Get PHP details endpoint to see the versions available for the website.
+
+This operation is asynchronous: the 202 response means the change is queued, not
+finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+seconds until `status` is `succeeded`, or `failed` with the reason in
+`error.message`.
+
+Returns 409 with a `job_id` while a PHP version change of the same website is
+already queued or running. Poll that job until it finishes, then retry the
+request.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_v1_jobs_accepted_job_resource import HostingV1JobsAcceptedJobResource
+from hostinger_api.models.hosting_v1_php_update_php_version_request import HostingV1PhpUpdatePhpVersionRequest
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HostingPHPApi(api_client)
+    username = 'u123456789' # str | 
+    domain = 'mydomain.tld' # str | Domain name
+    hosting_v1_php_update_php_version_request = hostinger_api.HostingV1PhpUpdatePhpVersionRequest() # HostingV1PhpUpdatePhpVersionRequest | 
+
+    try:
+        # Update PHP version
+        api_response = api_instance.update_php_version_v2(username, domain, hosting_v1_php_update_php_version_request)
+        print("The response of HostingPHPApi->update_php_version_v2:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostingPHPApi->update_php_version_v2: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**|  | 
+ **domain** | **str**| Domain name | 
+ **hosting_v1_php_update_php_version_request** | [**HostingV1PhpUpdatePhpVersionRequest**](HostingV1PhpUpdatePhpVersionRequest.md)|  | 
+
+### Return type
+
+[**HostingV1JobsAcceptedJobResource**](HostingV1JobsAcceptedJobResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

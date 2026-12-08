@@ -6,10 +6,12 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**activate_word_press_theme_v1**](WordPressThemesApi.md#activate_word_press_theme_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/activate | Activate WordPress theme
 [**deploy_word_press_theme_v1**](WordPressThemesApi.md#deploy_word_press_theme_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/wordpress/themes/deploy | Deploy WordPress theme
+[**deploy_word_press_theme_v2**](WordPressThemesApi.md#deploy_word_press_theme_v2) | **POST** /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy | Deploy WordPress theme
 [**install_word_press_theme_v1**](WordPressThemesApi.md#install_word_press_theme_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/install | Install WordPress theme
 [**list_installed_word_press_themes_v1**](WordPressThemesApi.md#list_installed_word_press_themes_v1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/themes | List installed WordPress themes
 [**list_word_press_themes_v1**](WordPressThemesApi.md#list_word_press_themes_v1) | **GET** /api/hosting/v1/wordpress/themes | List WordPress themes
 [**uninstall_word_press_themes_v1**](WordPressThemesApi.md#uninstall_word_press_themes_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/uninstall | Uninstall WordPress themes
+[**uninstall_word_press_themes_v2**](WordPressThemesApi.md#uninstall_word_press_themes_v2) | **POST** /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall | Uninstall WordPress themes
 [**update_word_press_themes_v1**](WordPressThemesApi.md#update_word_press_themes_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/themes/update | Update WordPress themes
 
 
@@ -100,6 +102,8 @@ Name | Type | Description  | Notes
 
 Deploy WordPress theme
 
+Deprecated: use `POST /api/hosting/v2/accounts/{username}/websites/{domain}/wordpress/themes/deploy` instead.
+
 Deploy a WordPress theme from an already uploaded directory.
 
 This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
@@ -170,6 +174,95 @@ Name | Type | Description  | Notes
 **200** | Success response |  -  |
 **422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **deploy_word_press_theme_v2**
+> HostingV1JobsAcceptedJobResource deploy_word_press_theme_v2(username, domain, word_press_v1_themes_deploy_theme_request)
+
+Deploy WordPress theme
+
+Deploy a WordPress theme from an already uploaded directory.
+
+This endpoint allows you to deploy a WordPress theme that has been uploaded to the website's directory.
+The theme can be optionally activated after deployment.
+
+This operation is asynchronous: the 202 response means the deploy is queued, not
+finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
+seconds until `status` is `succeeded`, or `failed` with the reason in
+`error.message`.
+
+Returns 409 with a `job_id` while a deploy of the same theme to the same website
+is already queued or running. Poll that job until it finishes, then retry the
+request.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_v1_jobs_accepted_job_resource import HostingV1JobsAcceptedJobResource
+from hostinger_api.models.word_press_v1_themes_deploy_theme_request import WordPressV1ThemesDeployThemeRequest
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.WordPressThemesApi(api_client)
+    username = 'u123456789' # str | 
+    domain = 'mydomain.tld' # str | Domain name
+    word_press_v1_themes_deploy_theme_request = hostinger_api.WordPressV1ThemesDeployThemeRequest() # WordPressV1ThemesDeployThemeRequest | 
+
+    try:
+        # Deploy WordPress theme
+        api_response = api_instance.deploy_word_press_theme_v2(username, domain, word_press_v1_themes_deploy_theme_request)
+        print("The response of WordPressThemesApi->deploy_word_press_theme_v2:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling WordPressThemesApi->deploy_word_press_theme_v2: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**|  | 
+ **domain** | **str**| Domain name | 
+ **word_press_v1_themes_deploy_theme_request** | [**WordPressV1ThemesDeployThemeRequest**](WordPressV1ThemesDeployThemeRequest.md)|  | 
+
+### Return type
+
+[**HostingV1JobsAcceptedJobResource**](HostingV1JobsAcceptedJobResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -418,6 +511,8 @@ Name | Type | Description  | Notes
 
 Uninstall WordPress themes
 
+Deprecated: use `POST /api/hosting/v2/accounts/{username}/wordpress/{software}/themes/uninstall` instead.
+
 Uninstall one or more themes from a WordPress installation.
 
 Provide the WordPress installation (software) identifier in the path. It can
@@ -491,6 +586,95 @@ Name | Type | Description  | Notes
 **200** | Success empty response |  -  |
 **422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **uninstall_word_press_themes_v2**
+> HostingV1JobsAcceptedJobResource uninstall_word_press_themes_v2(username, software, word_press_v1_themes_uninstall_themes_request)
+
+Uninstall WordPress themes
+
+Uninstall one or more themes from a WordPress installation.
+
+Provide the WordPress installation (software) identifier in the path. It can
+be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
+
+This operation is asynchronous: the 202 response means the uninstall is queued,
+not finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every
+few seconds until `status` is `succeeded`, or `failed` with the reason in
+`error.message`.
+
+Returns 409 with a `job_id` while an uninstall of the same set of themes on the
+same installation is already queued or running. Poll that job until it finishes,
+then retry the request.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_v1_jobs_accepted_job_resource import HostingV1JobsAcceptedJobResource
+from hostinger_api.models.word_press_v1_themes_uninstall_themes_request import WordPressV1ThemesUninstallThemesRequest
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.WordPressThemesApi(api_client)
+    username = 'u123456789' # str | 
+    software = '1232456789' # str | WordPress installation (software) identifier
+    word_press_v1_themes_uninstall_themes_request = hostinger_api.WordPressV1ThemesUninstallThemesRequest() # WordPressV1ThemesUninstallThemesRequest | 
+
+    try:
+        # Uninstall WordPress themes
+        api_response = api_instance.uninstall_word_press_themes_v2(username, software, word_press_v1_themes_uninstall_themes_request)
+        print("The response of WordPressThemesApi->uninstall_word_press_themes_v2:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling WordPressThemesApi->uninstall_word_press_themes_v2: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**|  | 
+ **software** | **str**| WordPress installation (software) identifier | 
+ **word_press_v1_themes_uninstall_themes_request** | [**WordPressV1ThemesUninstallThemesRequest**](WordPressV1ThemesUninstallThemesRequest.md)|  | 
+
+### Return type
+
+[**HostingV1JobsAcceptedJobResource**](HostingV1JobsAcceptedJobResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

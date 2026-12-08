@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **build_script** | **str** | The npm script to run to build the application | 
 **entry_file** | **str** | The main entry point file for the application | 
 **package_manager** | **str** | Package manager | 
+**runtime** | **str** | JavaScript runtime detected for the application | [optional] 
 **available_scripts** | **List[str]** | The scripts configured in the package.json file | 
 
 ## Example

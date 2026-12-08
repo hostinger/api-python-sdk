@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **root_directory** | **str** | Application root directory | 
 **output_directory** | **str** | Build output directory | 
 **build_script** | **str** | The npm script to run to build the application | 
-**entry_file** | **str** | The main entry point file for the application | 
+**entry_file** | **str** | The main entry point file for the application. It can be JavaScript (&#x60;.js&#x60;, &#x60;.mjs&#x60;, &#x60;.cjs&#x60;) or TypeScript (&#x60;.ts&#x60;, &#x60;.mts&#x60;, &#x60;.tsx&#x60;). A TypeScript entry file needs the &#x60;bun&#x60; runtime, because Node.js can&#39;t reliably run TypeScript. | 
 **package_manager** | **str** | Package manager | 
 **runtime** | **str** | JavaScript runtime detected for the application | [optional] 
 **available_scripts** | **List[str]** | The scripts configured in the package.json file | 

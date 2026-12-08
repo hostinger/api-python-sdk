@@ -10,9 +10,9 @@ Name | Type | Description | Notes
 **root_directory** | **str** | Application root directory (where package.json is located) relative to public_html. Omit it, or send \&quot;.\&quot;, for public_html itself. | [optional] 
 **output_directory** | **str** | Build output directory relative to the root directory | [optional] 
 **build_script** | **str** | The package.json script that builds the application | [optional] 
-**entry_file** | **str** | The main entry point file for the application (required for express, fastify, nest, nuxt and hono app types) | [optional] 
+**entry_file** | **str** | The main entry point file for the application (required for express, fastify, nest, nuxt and hono app types). It can be JavaScript (&#x60;.js&#x60;, &#x60;.mjs&#x60;, &#x60;.cjs&#x60;) or TypeScript (&#x60;.ts&#x60;, &#x60;.mts&#x60;, &#x60;.tsx&#x60;). A TypeScript entry file needs the &#x60;bun&#x60; runtime, because Node.js can&#39;t reliably run TypeScript. | [optional] 
 **package_manager** | **str** | Package manager used to install dependencies | [optional] 
-**runtime** | **str** | JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the stored value (node for new settings). | [optional] 
+**runtime** | **str** | JavaScript runtime that runs the application. Install and build steps still use Node.js. Omit it to keep the stored value (node for new settings). Use bun for a TypeScript entry file. | [optional] 
 
 ## Example
 

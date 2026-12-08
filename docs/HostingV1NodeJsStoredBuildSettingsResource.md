@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **root_directory** | **str** | Application root directory (where package.json is located) relative to public_html; null means public_html itself | 
 **output_directory** | **str** | Build output directory relative to the root directory | 
 **build_script** | **str** | The package.json script that builds the application | 
-**entry_file** | **str** | The main entry point file for the application | 
+**entry_file** | **str** | The main entry point file for the application. It can be JavaScript (&#x60;.js&#x60;, &#x60;.mjs&#x60;, &#x60;.cjs&#x60;) or TypeScript (&#x60;.ts&#x60;, &#x60;.mts&#x60;, &#x60;.tsx&#x60;). A TypeScript entry file needs the &#x60;bun&#x60; runtime, because Node.js can&#39;t reliably run TypeScript. | 
 **package_manager** | **str** | Package manager used to install dependencies | 
 **runtime** | **str** | JavaScript runtime that runs the application, applied on the next build | [optional] 
 

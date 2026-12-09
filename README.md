@@ -86,6 +86,8 @@ Class | Method | HTTP request | Description
 *AIRouterAPIKeysApi* | [**create_ai_router_api_key_v1**](docs/AIRouterAPIKeysApi.md#create_ai_router_api_key_v1) | **POST** /api/ai-router/v1/keys | Create AI Router API key
 *AIRouterAPIKeysApi* | [**delete_ai_router_api_key_v1**](docs/AIRouterAPIKeysApi.md#delete_ai_router_api_key_v1) | **DELETE** /api/ai-router/v1/keys/{keyId} | Delete AI Router API key
 *AIRouterAPIKeysApi* | [**get_ai_router_api_keys_v1**](docs/AIRouterAPIKeysApi.md#get_ai_router_api_keys_v1) | **GET** /api/ai-router/v1/keys | Get AI Router API keys
+*AIRouterAPIKeysApi* | [**reveal_ai_router_api_key_v1**](docs/AIRouterAPIKeysApi.md#reveal_ai_router_api_key_v1) | **GET** /api/ai-router/v1/keys/{keyId}/reveal | Reveal AI Router API key
+*AIRouterAPIKeysApi* | [**rotate_ai_router_api_key_v1**](docs/AIRouterAPIKeysApi.md#rotate_ai_router_api_key_v1) | **POST** /api/ai-router/v1/keys/{keyId}/rotate | Rotate AI Router API key
 *AIRouterAPIKeysApi* | [**set_ai_router_api_key_limits_v1**](docs/AIRouterAPIKeysApi.md#set_ai_router_api_key_limits_v1) | **PATCH** /api/ai-router/v1/keys/{keyId} | Set AI Router API key limits
 *AgencyHostingCacheApi* | [**clear_website_cache_v1**](docs/AgencyHostingCacheApi.md#clear_website_cache_v1) | **DELETE** /api/agency-hosting/v1/websites/{website_uid}/cache | Clear website cache
 *AgencyHostingCronJobsApi* | [**create_website_cron_job_v1**](docs/AgencyHostingCronJobsApi.md#create_website_cron_job_v1) | **POST** /api/agency-hosting/v1/websites/{website_uid}/cron-jobs | Create website cron job

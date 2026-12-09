@@ -7,6 +7,8 @@ Method | HTTP request | Description
 [**create_ai_router_api_key_v1**](AIRouterAPIKeysApi.md#create_ai_router_api_key_v1) | **POST** /api/ai-router/v1/keys | Create AI Router API key
 [**delete_ai_router_api_key_v1**](AIRouterAPIKeysApi.md#delete_ai_router_api_key_v1) | **DELETE** /api/ai-router/v1/keys/{keyId} | Delete AI Router API key
 [**get_ai_router_api_keys_v1**](AIRouterAPIKeysApi.md#get_ai_router_api_keys_v1) | **GET** /api/ai-router/v1/keys | Get AI Router API keys
+[**reveal_ai_router_api_key_v1**](AIRouterAPIKeysApi.md#reveal_ai_router_api_key_v1) | **GET** /api/ai-router/v1/keys/{keyId}/reveal | Reveal AI Router API key
+[**rotate_ai_router_api_key_v1**](AIRouterAPIKeysApi.md#rotate_ai_router_api_key_v1) | **POST** /api/ai-router/v1/keys/{keyId}/rotate | Rotate AI Router API key
 [**set_ai_router_api_key_limits_v1**](AIRouterAPIKeysApi.md#set_ai_router_api_key_limits_v1) | **PATCH** /api/ai-router/v1/keys/{keyId} | Set AI Router API key limits
 
 
@@ -230,6 +232,159 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 **200** | Success response |  -  |
 **401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **reveal_ai_router_api_key_v1**
+> AIRouterV1KeyKeySecretResource reveal_ai_router_api_key_v1(key_id)
+
+Reveal AI Router API key
+
+Retrieve the plaintext value of a specified AI Router API key in `api_key`.
+
+Returns 404 when the key does not exist or its plaintext value is not stored. A key without a stored
+plaintext value has `masked_api_key` set to `null` in the key list; rotate it to get a new plaintext value.
+
+Use this endpoint to copy an existing key into another application or integration.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.ai_router_v1_key_key_secret_resource import AIRouterV1KeyKeySecretResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.AIRouterAPIKeysApi(api_client)
+    key_id = 42 # int | AI Router API key ID
+
+    try:
+        # Reveal AI Router API key
+        api_response = api_instance.reveal_ai_router_api_key_v1(key_id)
+        print("The response of AIRouterAPIKeysApi->reveal_ai_router_api_key_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AIRouterAPIKeysApi->reveal_ai_router_api_key_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key_id** | **int**| AI Router API key ID | 
+
+### Return type
+
+[**AIRouterV1KeyKeySecretResource**](AIRouterV1KeyKeySecretResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **rotate_ai_router_api_key_v1**
+> AIRouterV1KeyKeySecretResource rotate_ai_router_api_key_v1(key_id)
+
+Rotate AI Router API key
+
+Generate a new plaintext value for a specified AI Router API key, keeping its name, limits and ID.
+
+The current key stops working immediately: every request made with it is rejected from then on. This
+cannot be undone, and the old key cannot be restored. The response contains the new plaintext key in
+`api_key`; update every application that used the old key.
+
+Use this endpoint to replace a key that may have leaked.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.ai_router_v1_key_key_secret_resource import AIRouterV1KeyKeySecretResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.AIRouterAPIKeysApi(api_client)
+    key_id = 42 # int | AI Router API key ID
+
+    try:
+        # Rotate AI Router API key
+        api_response = api_instance.rotate_ai_router_api_key_v1(key_id)
+        print("The response of AIRouterAPIKeysApi->rotate_ai_router_api_key_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AIRouterAPIKeysApi->rotate_ai_router_api_key_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **key_id** | **int**| AI Router API key ID | 
+
+### Return type
+
+[**AIRouterV1KeyKeySecretResource**](AIRouterV1KeyKeySecretResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

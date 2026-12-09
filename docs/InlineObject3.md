@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **message** | **str** | Message of the error | 
-**job_id** | **str** | Job ID (UUID) of the job that is already queued or running | 
+**backup_request_id** | **str** | ID (UUID) of the backup request that is already pending | 
 **correlation_id** | **str** | Request correlation ID | [optional] 
 
 ## Example

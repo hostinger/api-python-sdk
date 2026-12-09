@@ -46,6 +46,7 @@ from hostinger_api.api.gpu_catalog_api import GPUCatalogApi
 from hostinger_api.api.gpu_exposed_services_api import GPUExposedServicesApi
 from hostinger_api.api.gpu_instances_api import GPUInstancesApi
 from hostinger_api.api.horizons_websites_api import HorizonsWebsitesApi
+from hostinger_api.api.hosting_backups_api import HostingBackupsApi
 from hostinger_api.api.hosting_cdn_api import HostingCDNApi
 from hostinger_api.api.hosting_cache_api import HostingCacheApi
 from hostinger_api.api.hosting_cron_jobs_api import HostingCronJobsApi

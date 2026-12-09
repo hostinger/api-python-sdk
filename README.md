@@ -248,6 +248,9 @@ Class | Method | HTTP request | Description
 *HorizonsWebsitesApi* | [**get_website_list_v1**](docs/HorizonsWebsitesApi.md#get_website_list_v1) | **GET** /api/horizons/v1/websites | Get website list
 *HorizonsWebsitesApi* | [**get_website_v1**](docs/HorizonsWebsitesApi.md#get_website_v1) | **GET** /api/horizons/v1/websites/{websiteId} | Get website
 *HorizonsWebsitesApi* | [**publish_website_v1**](docs/HorizonsWebsitesApi.md#publish_website_v1) | **POST** /api/horizons/v1/websites/{websiteId}/publish | Publish website
+*HostingBackupsApi* | [**create_account_backup_v1**](docs/HostingBackupsApi.md#create_account_backup_v1) | **POST** /api/hosting/v1/accounts/{username}/backups | Create account backup
+*HostingBackupsApi* | [**list_account_backup_requests_v1**](docs/HostingBackupsApi.md#list_account_backup_requests_v1) | **GET** /api/hosting/v1/accounts/{username}/backups/requests | List account backup requests
+*HostingBackupsApi* | [**list_account_backup_restores_v1**](docs/HostingBackupsApi.md#list_account_backup_restores_v1) | **GET** /api/hosting/v1/accounts/{username}/backups/restores | List account backup restores
 *HostingCDNApi* | [**disable_cdnv1**](docs/HostingCDNApi.md#disable_cdnv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/disable | Disable CDN
 *HostingCDNApi* | [**enable_cdnv1**](docs/HostingCDNApi.md#enable_cdnv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/enable | Enable CDN
 *HostingCDNApi* | [**get_cdn_status_v1**](docs/HostingCDNApi.md#get_cdn_status_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/status | Get CDN status
@@ -860,6 +863,9 @@ Class | Method | HTTP request | Description
  - [HostingListServiceNoticesV1200Response](docs/HostingListServiceNoticesV1200Response.md)
  - [HostingListWebsiteRedirectsV1200Response](docs/HostingListWebsiteRedirectsV1200Response.md)
  - [HostingListWebsitesV1200Response](docs/HostingListWebsitesV1200Response.md)
+ - [HostingV1BackupsBackupRequestResource](docs/HostingV1BackupsBackupRequestResource.md)
+ - [HostingV1BackupsBackupRestoreResource](docs/HostingV1BackupsBackupRestoreResource.md)
+ - [HostingV1BackupsBackupRestoreStepResource](docs/HostingV1BackupsBackupRestoreStepResource.md)
  - [HostingV1CacheCacheStatusResource](docs/HostingV1CacheCacheStatusResource.md)
  - [HostingV1CacheToggleCacheRequest](docs/HostingV1CacheToggleCacheRequest.md)
  - [HostingV1CacheToggleCachelessModeRequest](docs/HostingV1CacheToggleCachelessModeRequest.md)
@@ -970,6 +976,7 @@ Class | Method | HTTP request | Description
  - [InlineObject2](docs/InlineObject2.md)
  - [InlineObject2Errors](docs/InlineObject2Errors.md)
  - [InlineObject3](docs/InlineObject3.md)
+ - [InlineObject4](docs/InlineObject4.md)
  - [MailListAPITokensV1200Response](docs/MailListAPITokensV1200Response.md)
  - [MailListAccessLogsV1200Response](docs/MailListAccessLogsV1200Response.md)
  - [MailListActionLogsV1200Response](docs/MailListActionLogsV1200Response.md)

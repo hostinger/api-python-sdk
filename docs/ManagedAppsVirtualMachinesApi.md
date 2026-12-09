@@ -4,10 +4,92 @@ All URIs are relative to *https://developers.hostinger.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**change_virtual_machine_application_v1**](ManagedAppsVirtualMachinesApi.md#change_virtual_machine_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate | Change virtual machine application
 [**get_virtual_machine_metrics_v1**](ManagedAppsVirtualMachinesApi.md#get_virtual_machine_metrics_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics
 [**get_virtual_machine_v1**](ManagedAppsVirtualMachinesApi.md#get_virtual_machine_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine
 [**list_virtual_machines_v1**](ManagedAppsVirtualMachinesApi.md#list_virtual_machines_v1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines
+[**setup_virtual_machine_v1**](ManagedAppsVirtualMachinesApi.md#setup_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup | Setup virtual machine
 
+
+# **change_virtual_machine_application_v1**
+> ManagedAppsV1ActionActionResource change_virtual_machine_application_v1(virtual_machine_id, managed_apps_v1_virtual_machine_recreate_request)
+
+Change virtual machine application
+
+Change the app of a Managed apps virtual machine: the virtual machine is wiped, booted again for the
+catalog app and the app is deployed. The IP addresses and the domain stay; every file, app and the
+snapshot on the virtual machine are removed and cannot be restored. Also works for the app it already runs.
+
+Returns the recreate action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+runs as a second action after it, listed in the virtual machine's actions.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.managed_apps_v1_action_action_resource import ManagedAppsV1ActionActionResource
+from hostinger_api.models.managed_apps_v1_virtual_machine_recreate_request import ManagedAppsV1VirtualMachineRecreateRequest
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ManagedAppsVirtualMachinesApi(api_client)
+    virtual_machine_id = '0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f' # str | Virtual machine ID
+    managed_apps_v1_virtual_machine_recreate_request = hostinger_api.ManagedAppsV1VirtualMachineRecreateRequest() # ManagedAppsV1VirtualMachineRecreateRequest | 
+
+    try:
+        # Change virtual machine application
+        api_response = api_instance.change_virtual_machine_application_v1(virtual_machine_id, managed_apps_v1_virtual_machine_recreate_request)
+        print("The response of ManagedAppsVirtualMachinesApi->change_virtual_machine_application_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagedAppsVirtualMachinesApi->change_virtual_machine_application_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **str**| Virtual machine ID | 
+ **managed_apps_v1_virtual_machine_recreate_request** | [**ManagedAppsV1VirtualMachineRecreateRequest**](ManagedAppsV1VirtualMachineRecreateRequest.md)|  | 
+
+### Return type
+
+[**ManagedAppsV1ActionActionResource**](ManagedAppsV1ActionActionResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_virtual_machine_metrics_v1**
 > ManagedAppsV1MetricsMetricsResource get_virtual_machine_metrics_v1(virtual_machine_id, period)
@@ -225,6 +307,86 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 **200** | Success response |  -  |
 **401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **setup_virtual_machine_v1**
+> ManagedAppsV1ActionActionResource setup_virtual_machine_v1(virtual_machine_id, managed_apps_v1_virtual_machine_setup_request)
+
+Setup virtual machine
+
+Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
+The virtual machine is created first and the app is deployed once it is running; settings the catalog
+generates are filled in, and the time zone comes from the data center.
+
+Returns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy
+runs as a second action after it, listed in the virtual machine's actions.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.managed_apps_v1_action_action_resource import ManagedAppsV1ActionActionResource
+from hostinger_api.models.managed_apps_v1_virtual_machine_setup_request import ManagedAppsV1VirtualMachineSetupRequest
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ManagedAppsVirtualMachinesApi(api_client)
+    virtual_machine_id = '0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f' # str | Virtual machine ID
+    managed_apps_v1_virtual_machine_setup_request = hostinger_api.ManagedAppsV1VirtualMachineSetupRequest() # ManagedAppsV1VirtualMachineSetupRequest | 
+
+    try:
+        # Setup virtual machine
+        api_response = api_instance.setup_virtual_machine_v1(virtual_machine_id, managed_apps_v1_virtual_machine_setup_request)
+        print("The response of ManagedAppsVirtualMachinesApi->setup_virtual_machine_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagedAppsVirtualMachinesApi->setup_virtual_machine_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **str**| Virtual machine ID | 
+ **managed_apps_v1_virtual_machine_setup_request** | [**ManagedAppsV1VirtualMachineSetupRequest**](ManagedAppsV1VirtualMachineSetupRequest.md)|  | 
+
+### Return type
+
+[**ManagedAppsV1ActionActionResource**](ManagedAppsV1ActionActionResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

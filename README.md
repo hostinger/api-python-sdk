@@ -396,9 +396,11 @@ Class | Method | HTTP request | Description
 *ManagedAppsCatalogApi* | [**get_catalog_app_v1**](docs/ManagedAppsCatalogApi.md#get_catalog_app_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} | Get catalog app
 *ManagedAppsCatalogApi* | [**list_catalog_apps_v1**](docs/ManagedAppsCatalogApi.md#list_catalog_apps_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog | List catalog apps
 *ManagedAppsDataCentersApi* | [**list_data_centers_v1**](docs/ManagedAppsDataCentersApi.md#list_data_centers_v1) | **GET** /api/managed-apps/v1/data-centers | List data centers
+*ManagedAppsVirtualMachinesApi* | [**change_virtual_machine_application_v1**](docs/ManagedAppsVirtualMachinesApi.md#change_virtual_machine_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate | Change virtual machine application
 *ManagedAppsVirtualMachinesApi* | [**get_virtual_machine_metrics_v1**](docs/ManagedAppsVirtualMachinesApi.md#get_virtual_machine_metrics_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics
 *ManagedAppsVirtualMachinesApi* | [**get_virtual_machine_v1**](docs/ManagedAppsVirtualMachinesApi.md#get_virtual_machine_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine
 *ManagedAppsVirtualMachinesApi* | [**list_virtual_machines_v1**](docs/ManagedAppsVirtualMachinesApi.md#list_virtual_machines_v1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines
+*ManagedAppsVirtualMachinesApi* | [**setup_virtual_machine_v1**](docs/ManagedAppsVirtualMachinesApi.md#setup_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup | Setup virtual machine
 *ReachAutomationsApi* | [**get_automation_details_v1**](docs/ReachAutomationsApi.md#get_automation_details_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid} | Get automation details
 *ReachAutomationsApi* | [**list_automation_steps_v1**](docs/ReachAutomationsApi.md#list_automation_steps_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps | List automation steps
 *ReachAutomationsApi* | [**list_automations_v1**](docs/ReachAutomationsApi.md#list_automations_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/automations | List automations
@@ -1056,6 +1058,8 @@ Class | Method | HTTP request | Description
  - [ManagedAppsV1MetricsMetricsResource](docs/ManagedAppsV1MetricsMetricsResource.md)
  - [ManagedAppsV1VirtualMachineDomainResource](docs/ManagedAppsV1VirtualMachineDomainResource.md)
  - [ManagedAppsV1VirtualMachineMetricsRequest](docs/ManagedAppsV1VirtualMachineMetricsRequest.md)
+ - [ManagedAppsV1VirtualMachineRecreateRequest](docs/ManagedAppsV1VirtualMachineRecreateRequest.md)
+ - [ManagedAppsV1VirtualMachineSetupRequest](docs/ManagedAppsV1VirtualMachineSetupRequest.md)
  - [ManagedAppsV1VirtualMachineVirtualMachineResource](docs/ManagedAppsV1VirtualMachineVirtualMachineResource.md)
  - [ReachListAutomationsV1200Response](docs/ReachListAutomationsV1200Response.md)
  - [ReachListCampaignsV1200Response](docs/ReachListCampaignsV1200Response.md)

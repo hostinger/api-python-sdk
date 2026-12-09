@@ -337,9 +337,8 @@ Delete an existing subdomain from the selected website.
 Use this endpoint to remove subdomains that are no longer needed.
 
 This operation is asynchronous: the 202 response means the deletion is queued, not
-finished, and returns a `job_id`. Poll GET /api/hosting/v1/jobs/{job_id} every few
-seconds until `status` is `succeeded`, or `failed` with the reason in
-`error.message`.
+finished, and returns a `job_id`. Poll `Get job status` with it every few seconds
+until `status` is `succeeded`, or `failed` with the reason in `error.message`.
 
 Returns 409 with a `job_id` while a deletion of the same subdomain is already
 queued or running. Poll that job until it finishes, then retry the request.
@@ -410,7 +409,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **202** | Accepted response |  -  |
 **401** | Unauthenticated response |  -  |
-**409** | Conflict response: the same operation is already queued or running. Poll GET /api/hosting/v1/jobs/{job_id} with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
+**409** | Conflict response: the same operation is already queued or running. Poll &#x60;Get job status&#x60; with the returned &#x60;job_id&#x60; until it is &#x60;succeeded&#x60; or &#x60;failed&#x60;, then retry the request. When &#x60;job_id&#x60; is null, wait and retry the request. |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

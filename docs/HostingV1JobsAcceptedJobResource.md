@@ -6,7 +6,7 @@ Operation that was queued and runs in the background.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**job_id** | **str** | Job ID (UUID) used to poll GET /api/hosting/v1/jobs/{job_id} for the status | 
+**job_id** | **str** | Job ID (UUID) to poll with &#x60;Get job status&#x60; for the status | 
 
 ## Example
 

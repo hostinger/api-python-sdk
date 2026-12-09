@@ -4,12 +4,93 @@ All URIs are relative to *https://developers.hostinger.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**delete_application_v1**](ManagedAppsApplicationsApi.md#delete_application_v1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Delete application
 [**get_application_settings_v1**](ManagedAppsApplicationsApi.md#get_application_settings_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Get application settings
 [**list_applications_v1**](ManagedAppsApplicationsApi.md#list_applications_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications | List applications
 [**restart_application_v1**](ManagedAppsApplicationsApi.md#restart_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart | Restart application
+[**save_application_settings_v1**](ManagedAppsApplicationsApi.md#save_application_settings_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/deploy | Save application settings
 [**start_application_v1**](ManagedAppsApplicationsApi.md#start_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start | Start application
 [**stop_application_v1**](ManagedAppsApplicationsApi.md#stop_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop | Stop application
+[**update_application_v1**](ManagedAppsApplicationsApi.md#update_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/update | Update application
 
+
+# **delete_application_v1**
+> ManagedAppsV1ActionActionResource delete_application_v1(virtual_machine_id, project_name)
+
+Delete application
+
+Remove an installed app from its virtual machine with its containers, data volumes and project files,
+the .env included. The data cannot be restored.
+The virtual machine must be running.
+
+Follow the returned action ID until it reaches `success` or `error`;
+the app is then gone from the installed apps.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.managed_apps_v1_action_action_resource import ManagedAppsV1ActionActionResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ManagedAppsApplicationsApi(api_client)
+    virtual_machine_id = '0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f' # str | Virtual machine ID
+    project_name = 'openclaw-x7k2' # str | Docker Compose project name of the installed app
+
+    try:
+        # Delete application
+        api_response = api_instance.delete_application_v1(virtual_machine_id, project_name)
+        print("The response of ManagedAppsApplicationsApi->delete_application_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagedAppsApplicationsApi->delete_application_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **str**| Virtual machine ID | 
+ **project_name** | **str**| Docker Compose project name of the installed app | 
+
+### Return type
+
+[**ManagedAppsV1ActionActionResource**](ManagedAppsV1ActionActionResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_application_settings_v1**
 > ManagedAppsV1ApplicationApplicationSettingsResource get_application_settings_v1(virtual_machine_id, project_name)
@@ -241,6 +322,89 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **save_application_settings_v1**
+> ManagedAppsV1ActionActionResource save_application_settings_v1(virtual_machine_id, project_name, managed_apps_v1_application_save_settings_request)
+
+Save application settings
+
+Save an installed app's docker-compose.yaml, .env or both, and redeploy the app with them.
+Read both with Get application settings first and send each file whole, `__REDACTED__` values unchanged.
+The virtual machine must be running.
+
+All containers are recreated, so the app is down for a few seconds; data volumes keep their data.
+Follow the returned action ID until it reaches `success` or `error`: on `error` the files are
+saved but the deploy failed, and the app's logs say why.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.managed_apps_v1_action_action_resource import ManagedAppsV1ActionActionResource
+from hostinger_api.models.managed_apps_v1_application_save_settings_request import ManagedAppsV1ApplicationSaveSettingsRequest
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ManagedAppsApplicationsApi(api_client)
+    virtual_machine_id = '0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f' # str | Virtual machine ID
+    project_name = 'openclaw-x7k2' # str | Docker Compose project name of the installed app
+    managed_apps_v1_application_save_settings_request = hostinger_api.ManagedAppsV1ApplicationSaveSettingsRequest() # ManagedAppsV1ApplicationSaveSettingsRequest | 
+
+    try:
+        # Save application settings
+        api_response = api_instance.save_application_settings_v1(virtual_machine_id, project_name, managed_apps_v1_application_save_settings_request)
+        print("The response of ManagedAppsApplicationsApi->save_application_settings_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagedAppsApplicationsApi->save_application_settings_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **str**| Virtual machine ID | 
+ **project_name** | **str**| Docker Compose project name of the installed app | 
+ **managed_apps_v1_application_save_settings_request** | [**ManagedAppsV1ApplicationSaveSettingsRequest**](ManagedAppsV1ApplicationSaveSettingsRequest.md)|  | 
+
+### Return type
+
+[**ManagedAppsV1ActionActionResource**](ManagedAppsV1ActionActionResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **start_application_v1**
 > ManagedAppsV1ActionActionResource start_application_v1(virtual_machine_id, project_name)
 
@@ -359,6 +523,83 @@ with hostinger_api.ApiClient(configuration) as api_client:
         pprint(api_response)
     except Exception as e:
         print("Exception when calling ManagedAppsApplicationsApi->stop_application_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **str**| Virtual machine ID | 
+ **project_name** | **str**| Docker Compose project name of the installed app | 
+
+### Return type
+
+[**ManagedAppsV1ActionActionResource**](ManagedAppsV1ActionActionResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_application_v1**
+> ManagedAppsV1ActionActionResource update_application_v1(virtual_machine_id, project_name)
+
+Update application
+
+Pull the latest images of an installed app and recreate its containers. Settings are not changed,
+and services pinned to an image tag keep that tag.
+The virtual machine must be running.
+
+Follow the returned action ID until it reaches `success` or `error`.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.managed_apps_v1_action_action_resource import ManagedAppsV1ActionActionResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ManagedAppsApplicationsApi(api_client)
+    virtual_machine_id = '0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f' # str | Virtual machine ID
+    project_name = 'openclaw-x7k2' # str | Docker Compose project name of the installed app
+
+    try:
+        # Update application
+        api_response = api_instance.update_application_v1(virtual_machine_id, project_name)
+        print("The response of ManagedAppsApplicationsApi->update_application_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagedAppsApplicationsApi->update_application_v1: %s\n" % e)
 ```
 
 

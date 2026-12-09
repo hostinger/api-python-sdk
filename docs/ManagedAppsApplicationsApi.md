@@ -5,6 +5,8 @@ All URIs are relative to *https://developers.hostinger.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**delete_application_v1**](ManagedAppsApplicationsApi.md#delete_application_v1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Delete application
+[**get_application_containers_v1**](ManagedAppsApplicationsApi.md#get_application_containers_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/containers | Get application containers
+[**get_application_logs_v1**](ManagedAppsApplicationsApi.md#get_application_logs_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/logs | Get application logs
 [**get_application_settings_v1**](ManagedAppsApplicationsApi.md#get_application_settings_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Get application settings
 [**list_applications_v1**](ManagedAppsApplicationsApi.md#list_applications_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications | List applications
 [**restart_application_v1**](ManagedAppsApplicationsApi.md#restart_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart | Restart application
@@ -86,6 +88,161 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **202** | Accepted response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_application_containers_v1**
+> List[ManagedAppsV1ApplicationContainerResource] get_application_containers_v1(virtual_machine_id, project_name)
+
+Get application containers
+
+Read the state of every container of an installed app, such as `redis` restarting or the app `unhealthy`.
+The main service decides whether the app is ready; other services never fail an app action.
+The virtual machine must be running.
+
+Use this endpoint to find which service keeps an app from working.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.managed_apps_v1_application_container_resource import ManagedAppsV1ApplicationContainerResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ManagedAppsApplicationsApi(api_client)
+    virtual_machine_id = '0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f' # str | Virtual machine ID
+    project_name = 'openclaw-x7k2' # str | Docker Compose project name of the installed app
+
+    try:
+        # Get application containers
+        api_response = api_instance.get_application_containers_v1(virtual_machine_id, project_name)
+        print("The response of ManagedAppsApplicationsApi->get_application_containers_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagedAppsApplicationsApi->get_application_containers_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **str**| Virtual machine ID | 
+ **project_name** | **str**| Docker Compose project name of the installed app | 
+
+### Return type
+
+[**List[ManagedAppsV1ApplicationContainerResource]**](ManagedAppsV1ApplicationContainerResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_application_logs_v1**
+> List[ManagedAppsV1ApplicationLogResource] get_application_logs_v1(virtual_machine_id, project_name)
+
+Get application logs
+
+Read the last 300 log lines of every container of an installed app, grouped by container and oldest first.
+When the logs are too large, a container keeps only its most recent lines behind a truncation notice;
+when Docker could not read them, an `[error]` item says why.
+The virtual machine must be running.
+
+Use this endpoint to find out why an app does not start or misbehaves.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.managed_apps_v1_application_log_resource import ManagedAppsV1ApplicationLogResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ManagedAppsApplicationsApi(api_client)
+    virtual_machine_id = '0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f' # str | Virtual machine ID
+    project_name = 'openclaw-x7k2' # str | Docker Compose project name of the installed app
+
+    try:
+        # Get application logs
+        api_response = api_instance.get_application_logs_v1(virtual_machine_id, project_name)
+        print("The response of ManagedAppsApplicationsApi->get_application_logs_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagedAppsApplicationsApi->get_application_logs_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **str**| Virtual machine ID | 
+ **project_name** | **str**| Docker Compose project name of the installed app | 
+
+### Return type
+
+[**List[ManagedAppsV1ApplicationLogResource]**](ManagedAppsV1ApplicationLogResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
 **401** | Unauthenticated response |  -  |
 **404** | Error response |  -  |
 **500** | Error response |  -  |

@@ -89,6 +89,11 @@ Class | Method | HTTP request | Description
 *AIRouterAPIKeysApi* | [**reveal_ai_router_api_key_v1**](docs/AIRouterAPIKeysApi.md#reveal_ai_router_api_key_v1) | **GET** /api/ai-router/v1/keys/{keyId}/reveal | Reveal AI Router API key
 *AIRouterAPIKeysApi* | [**rotate_ai_router_api_key_v1**](docs/AIRouterAPIKeysApi.md#rotate_ai_router_api_key_v1) | **POST** /api/ai-router/v1/keys/{keyId}/rotate | Rotate AI Router API key
 *AIRouterAPIKeysApi* | [**set_ai_router_api_key_limits_v1**](docs/AIRouterAPIKeysApi.md#set_ai_router_api_key_limits_v1) | **PATCH** /api/ai-router/v1/keys/{keyId} | Set AI Router API key limits
+*AIRouterBudgetApi* | [**get_ai_router_account_budget_v1**](docs/AIRouterBudgetApi.md#get_ai_router_account_budget_v1) | **GET** /api/ai-router/v1/budget | Get AI Router account budget
+*AIRouterBudgetApi* | [**set_ai_router_account_budget_v1**](docs/AIRouterBudgetApi.md#set_ai_router_account_budget_v1) | **PUT** /api/ai-router/v1/budget | Set AI Router account budget
+*AIRouterModelsApi* | [**get_ai_router_models_v1**](docs/AIRouterModelsApi.md#get_ai_router_models_v1) | **GET** /api/ai-router/v1/models | Get AI Router models
+*AIRouterUsageApi* | [**get_ai_router_account_usage_v1**](docs/AIRouterUsageApi.md#get_ai_router_account_usage_v1) | **GET** /api/ai-router/v1/usage | Get AI Router account usage
+*AIRouterUsageApi* | [**get_ai_router_api_key_usage_v1**](docs/AIRouterUsageApi.md#get_ai_router_api_key_usage_v1) | **GET** /api/ai-router/v1/usage/keys/{keyId} | Get AI Router API key usage
 *AgencyHostingCacheApi* | [**clear_website_cache_v1**](docs/AgencyHostingCacheApi.md#clear_website_cache_v1) | **DELETE** /api/agency-hosting/v1/websites/{website_uid}/cache | Clear website cache
 *AgencyHostingCronJobsApi* | [**create_website_cron_job_v1**](docs/AgencyHostingCronJobsApi.md#create_website_cron_job_v1) | **POST** /api/agency-hosting/v1/websites/{website_uid}/cron-jobs | Create website cron job
 *AgencyHostingCronJobsApi* | [**delete_website_cron_job_v1**](docs/AgencyHostingCronJobsApi.md#delete_website_cron_job_v1) | **DELETE** /api/agency-hosting/v1/websites/{website_uid}/cron-jobs/{uuid} | Delete website cron job
@@ -602,10 +607,19 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [AIRouterV1BudgetBudgetResource](docs/AIRouterV1BudgetBudgetResource.md)
+ - [AIRouterV1BudgetUpdateRequest](docs/AIRouterV1BudgetUpdateRequest.md)
  - [AIRouterV1KeyKeyResource](docs/AIRouterV1KeyKeyResource.md)
  - [AIRouterV1KeyKeySecretResource](docs/AIRouterV1KeyKeySecretResource.md)
  - [AIRouterV1KeyStoreRequest](docs/AIRouterV1KeyStoreRequest.md)
  - [AIRouterV1KeyUpdateRequest](docs/AIRouterV1KeyUpdateRequest.md)
+ - [AIRouterV1ModelModelPricingResource](docs/AIRouterV1ModelModelPricingResource.md)
+ - [AIRouterV1ModelModelResource](docs/AIRouterV1ModelModelResource.md)
+ - [AIRouterV1UsageShowRequest](docs/AIRouterV1UsageShowRequest.md)
+ - [AIRouterV1UsageUsageMetricsResource](docs/AIRouterV1UsageUsageMetricsResource.md)
+ - [AIRouterV1UsageUsageStatsBucketResource](docs/AIRouterV1UsageUsageStatsBucketResource.md)
+ - [AIRouterV1UsageUsageStatsModelResource](docs/AIRouterV1UsageUsageStatsModelResource.md)
+ - [AIRouterV1UsageUsageStatsResource](docs/AIRouterV1UsageUsageStatsResource.md)
  - [AgencyHostingListAgencyPlanWebsitesV1200Response](docs/AgencyHostingListAgencyPlanWebsitesV1200Response.md)
  - [AgencyHostingListDomainsV1200Response](docs/AgencyHostingListDomainsV1200Response.md)
  - [AgencyHostingListOrdersV1200Response](docs/AgencyHostingListOrdersV1200Response.md)

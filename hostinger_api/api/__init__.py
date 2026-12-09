@@ -2,6 +2,9 @@
 
 # import apis into api package
 from hostinger_api.api.ai_router_api_keys_api import AIRouterAPIKeysApi
+from hostinger_api.api.ai_router_budget_api import AIRouterBudgetApi
+from hostinger_api.api.ai_router_models_api import AIRouterModelsApi
+from hostinger_api.api.ai_router_usage_api import AIRouterUsageApi
 from hostinger_api.api.agency_hosting_cache_api import AgencyHostingCacheApi
 from hostinger_api.api.agency_hosting_cron_jobs_api import AgencyHostingCronJobsApi
 from hostinger_api.api.agency_hosting_databases_api import AgencyHostingDatabasesApi

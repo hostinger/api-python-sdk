@@ -7,8 +7,10 @@ Method | HTTP request | Description
 [**delete_git_auto_deployment_settings_v1**](HostingGitApi.md#delete_git_auto_deployment_settings_v1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings | Delete Git auto-deployment settings
 [**deploy_website_git_repository_v1**](HostingGitApi.md#deploy_website_git_repository_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/git/repositories/deploy | Deploy website Git repository
 [**generate_git_ssh_key_v1**](HostingGitApi.md#generate_git_ssh_key_v1) | **POST** /api/hosting/v1/accounts/{username}/git/ssh-key | Generate Git SSH key
+[**get_git_auto_deployment_logs_v1**](HostingGitApi.md#get_git_auto_deployment_logs_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/{uuid}/logs | Get Git auto-deployment logs
 [**get_git_auto_deployment_settings_v1**](HostingGitApi.md#get_git_auto_deployment_settings_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings | Get Git auto-deployment settings
 [**get_git_ssh_public_key_v1**](HostingGitApi.md#get_git_ssh_public_key_v1) | **GET** /api/hosting/v1/accounts/{username}/git/ssh-key | Get Git SSH public key
+[**list_git_auto_deployments_v1**](HostingGitApi.md#list_git_auto_deployments_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments | List Git auto-deployments
 [**list_git_installation_repositories_v1**](HostingGitApi.md#list_git_installation_repositories_v1) | **GET** /api/hosting/v1/git/installations/{uuid}/repositories | List Git installation repositories
 [**list_git_installations_v1**](HostingGitApi.md#list_git_installations_v1) | **GET** /api/hosting/v1/git/installations | List Git installations
 [**list_website_git_repositories_v1**](HostingGitApi.md#list_website_git_repositories_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/git/repositories | List website Git repositories
@@ -251,6 +253,88 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_git_auto_deployment_logs_v1**
+> HostingV1GitGitAutoDeploymentLogsResource get_git_auto_deployment_logs_v1(username, domain, uuid)
+
+Get Git auto-deployment logs
+
+Returns the log of a Git auto-deployment from `List Git auto-deployments`. Read it when a
+deployment failed to see which step broke. `logs` is null when no log is available for the
+deployment.
+
+Returns 404 when the deployment does not belong to the website. Limited to 30 calls per minute
+(429 above that). To wait for a deployment, poll
+`List Git auto-deployments` and read the log once `state` is `failed`.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_v1_git_git_auto_deployment_logs_resource import HostingV1GitGitAutoDeploymentLogsResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HostingGitApi(api_client)
+    username = 'u123456789' # str | 
+    domain = 'mydomain.tld' # str | Domain name
+    uuid = '019da87a-290a-711e-8c46-522c2c20dd4e' # str | Auto-deployment UUID from `List Git auto-deployments`
+
+    try:
+        # Get Git auto-deployment logs
+        api_response = api_instance.get_git_auto_deployment_logs_v1(username, domain, uuid)
+        print("The response of HostingGitApi->get_git_auto_deployment_logs_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostingGitApi->get_git_auto_deployment_logs_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**|  | 
+ **domain** | **str**| Domain name | 
+ **uuid** | **str**| Auto-deployment UUID from &#x60;List Git auto-deployments&#x60; | 
+
+### Return type
+
+[**HostingV1GitGitAutoDeploymentLogsResource**](HostingV1GitGitAutoDeploymentLogsResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**404** | Error response |  -  |
+**429** | Error response |  -  |
+**401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_git_auto_deployment_settings_v1**
 > HostingV1GitGitAutoDeploymentSettingsResource get_git_auto_deployment_settings_v1(username, domain)
 
@@ -395,6 +479,94 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Success response |  -  |
+**401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **list_git_auto_deployments_v1**
+> HostingListGitAutoDeploymentsV1200Response list_git_auto_deployments_v1(username, domain, page=page, per_page=per_page, states=states)
+
+List Git auto-deployments
+
+Lists the Git auto-deployments of the website, newest first. Saving the auto-deployment
+settings with `is_enabled` true starts one, and so does every push to the configured branch.
+A deployment is listed once it starts, which can take a few minutes.
+
+`state` is `deploying`, then `completed` or `failed` with `error_message`;
+`Get Git auto-deployment logs` returns its log. Match a push by `details.commit.hash`. A
+deployment started by saving the settings has no commit: match it by `created_at`.
+
+Node.js websites, including headless ones with build settings, and Website Builder websites
+get no auto-deployments. On Node.js a push starts a build instead: see `List NodeJS builds`.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_list_git_auto_deployments_v1200_response import HostingListGitAutoDeploymentsV1200Response
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HostingGitApi(api_client)
+    username = 'u123456789' # str | 
+    domain = 'mydomain.tld' # str | Domain name
+    page = 1 # int | Page number (optional)
+    per_page = 25 # int | Number of items per page (optional) (default to 25)
+    states = ['[\"deploying\",\"failed\"]'] # List[str] | Only deployments in these states. Accepts a comma-separated list. (optional)
+
+    try:
+        # List Git auto-deployments
+        api_response = api_instance.list_git_auto_deployments_v1(username, domain, page=page, per_page=per_page, states=states)
+        print("The response of HostingGitApi->list_git_auto_deployments_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostingGitApi->list_git_auto_deployments_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**|  | 
+ **domain** | **str**| Domain name | 
+ **page** | **int**| Page number | [optional] 
+ **per_page** | **int**| Number of items per page | [optional] [default to 25]
+ **states** | [**List[str]**](str.md)| Only deployments in these states. Accepts a comma-separated list. | [optional] 
+
+### Return type
+
+[**HostingListGitAutoDeploymentsV1200Response**](HostingListGitAutoDeploymentsV1200Response.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
 **500** | Error response |  -  |
 
@@ -651,8 +823,9 @@ be an installation from `List Git installations` that belongs to the same custom
 website.
 
 For PHP and static websites, saving with `is_enabled` true deploys the branch right away and
-every later push to that branch deploys again. For Node.js and Website Builder websites saving
-does not clone anything. On a Node.js website start the first deploy with
+every later push to that branch deploys again. Follow each deployment with
+`List Git auto-deployments`. For Node.js and Website Builder websites saving does not clone
+anything. On a Node.js website start the first deploy with
 `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 settings stored for the website.
 

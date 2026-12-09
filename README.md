@@ -64,16 +64,16 @@ configuration = hostinger_api.Configuration(
 # Enter a context with an instance of the API client
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
-    api_instance = hostinger_api.AgencyHostingCacheApi(api_client)
-    website_uid = 'zpwlGlp19' # str | Agency Plan website UID
+    api_instance = hostinger_api.AIRouterAPIKeysApi(api_client)
+    ai_router_v1_key_store_request = hostinger_api.AIRouterV1KeyStoreRequest() # AIRouterV1KeyStoreRequest | 
 
     try:
-        # Clear website cache
-        api_response = api_instance.clear_website_cache_v1(website_uid)
-        print("The response of AgencyHostingCacheApi->clear_website_cache_v1:\n")
+        # Create AI Router API key
+        api_response = api_instance.create_ai_router_api_key_v1(ai_router_v1_key_store_request)
+        print("The response of AIRouterAPIKeysApi->create_ai_router_api_key_v1:\n")
         pprint(api_response)
     except ApiException as e:
-        print("Exception when calling AgencyHostingCacheApi->clear_website_cache_v1: %s\n" % e)
+        print("Exception when calling AIRouterAPIKeysApi->create_ai_router_api_key_v1: %s\n" % e)
 
 ```
 
@@ -83,6 +83,10 @@ All URIs are relative to *https://developers.hostinger.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*AIRouterAPIKeysApi* | [**create_ai_router_api_key_v1**](docs/AIRouterAPIKeysApi.md#create_ai_router_api_key_v1) | **POST** /api/ai-router/v1/keys | Create AI Router API key
+*AIRouterAPIKeysApi* | [**delete_ai_router_api_key_v1**](docs/AIRouterAPIKeysApi.md#delete_ai_router_api_key_v1) | **DELETE** /api/ai-router/v1/keys/{keyId} | Delete AI Router API key
+*AIRouterAPIKeysApi* | [**get_ai_router_api_keys_v1**](docs/AIRouterAPIKeysApi.md#get_ai_router_api_keys_v1) | **GET** /api/ai-router/v1/keys | Get AI Router API keys
+*AIRouterAPIKeysApi* | [**set_ai_router_api_key_limits_v1**](docs/AIRouterAPIKeysApi.md#set_ai_router_api_key_limits_v1) | **PATCH** /api/ai-router/v1/keys/{keyId} | Set AI Router API key limits
 *AgencyHostingCacheApi* | [**clear_website_cache_v1**](docs/AgencyHostingCacheApi.md#clear_website_cache_v1) | **DELETE** /api/agency-hosting/v1/websites/{website_uid}/cache | Clear website cache
 *AgencyHostingCronJobsApi* | [**create_website_cron_job_v1**](docs/AgencyHostingCronJobsApi.md#create_website_cron_job_v1) | **POST** /api/agency-hosting/v1/websites/{website_uid}/cron-jobs | Create website cron job
 *AgencyHostingCronJobsApi* | [**delete_website_cron_job_v1**](docs/AgencyHostingCronJobsApi.md#delete_website_cron_job_v1) | **DELETE** /api/agency-hosting/v1/websites/{website_uid}/cron-jobs/{uuid} | Delete website cron job
@@ -596,6 +600,10 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [AIRouterV1KeyKeyResource](docs/AIRouterV1KeyKeyResource.md)
+ - [AIRouterV1KeyKeySecretResource](docs/AIRouterV1KeyKeySecretResource.md)
+ - [AIRouterV1KeyStoreRequest](docs/AIRouterV1KeyStoreRequest.md)
+ - [AIRouterV1KeyUpdateRequest](docs/AIRouterV1KeyUpdateRequest.md)
  - [AgencyHostingListAgencyPlanWebsitesV1200Response](docs/AgencyHostingListAgencyPlanWebsitesV1200Response.md)
  - [AgencyHostingListDomainsV1200Response](docs/AgencyHostingListDomainsV1200Response.md)
  - [AgencyHostingListOrdersV1200Response](docs/AgencyHostingListOrdersV1200Response.md)

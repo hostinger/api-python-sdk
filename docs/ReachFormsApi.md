@@ -401,7 +401,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_forms_v1**
-> ReachListFormsV1200Response list_forms_v1(profile_uuid, page=page, per_page=per_page, status=status)
+> ReachListFormsV1200Response list_forms_v1(profile_uuid, page=page, per_page=per_page, status=status, type=type)
 
 List forms
 
@@ -409,6 +409,9 @@ Get a paginated list of the signup forms in a profile.
 
 Each form carries a reference to the template that renders it. Get the form details for a
 directly usable template URL and for the tags the form puts on the contacts it captures.
+
+Inline forms are listed by default. Set `type` to `popup` to list popups instead, with each
+popup's `variant` and the `websites` it shows on.
 
 ### Example
 
@@ -434,10 +437,11 @@ with hostinger_api.ApiClient(configuration) as api_client:
     page = 1 # int | Page number (optional)
     per_page = 25 # int | Number of items per page (optional) (default to 25)
     status = 'status_example' # str | Return only forms with this status. (optional)
+    type = form # str | Return only forms of this type. Defaults to `form`. (optional) (default to form)
 
     try:
         # List forms
-        api_response = api_instance.list_forms_v1(profile_uuid, page=page, per_page=per_page, status=status)
+        api_response = api_instance.list_forms_v1(profile_uuid, page=page, per_page=per_page, status=status, type=type)
         print("The response of ReachFormsApi->list_forms_v1:\n")
         pprint(api_response)
     except Exception as e:
@@ -455,6 +459,7 @@ Name | Type | Description  | Notes
  **page** | **int**| Page number | [optional] 
  **per_page** | **int**| Number of items per page | [optional] [default to 25]
  **status** | **str**| Return only forms with this status. | [optional] 
+ **type** | **str**| Return only forms of this type. Defaults to &#x60;form&#x60;. | [optional] [default to form]
 
 ### Return type
 

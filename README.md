@@ -384,11 +384,13 @@ Class | Method | HTTP request | Description
 *ManagedAppsActionsApi* | [**get_action_v1**](docs/ManagedAppsActionsApi.md#get_action_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions/{actionId} | Get action
 *ManagedAppsActionsApi* | [**list_actions_v1**](docs/ManagedAppsActionsApi.md#list_actions_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/actions | List actions
 *ManagedAppsApplicationsApi* | [**delete_application_v1**](docs/ManagedAppsApplicationsApi.md#delete_application_v1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Delete application
+*ManagedAppsApplicationsApi* | [**deploy_application_v1**](docs/ManagedAppsApplicationsApi.md#deploy_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId}/deploy | Deploy application
 *ManagedAppsApplicationsApi* | [**get_application_containers_v1**](docs/ManagedAppsApplicationsApi.md#get_application_containers_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/containers | Get application containers
 *ManagedAppsApplicationsApi* | [**get_application_logs_v1**](docs/ManagedAppsApplicationsApi.md#get_application_logs_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/logs | Get application logs
 *ManagedAppsApplicationsApi* | [**get_application_settings_v1**](docs/ManagedAppsApplicationsApi.md#get_application_settings_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName} | Get application settings
 *ManagedAppsApplicationsApi* | [**list_applications_v1**](docs/ManagedAppsApplicationsApi.md#list_applications_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications | List applications
 *ManagedAppsApplicationsApi* | [**restart_application_v1**](docs/ManagedAppsApplicationsApi.md#restart_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/restart | Restart application
+*ManagedAppsApplicationsApi* | [**run_application_action_v1**](docs/ManagedAppsApplicationsApi.md#run_application_action_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/actions/{applicationAction} | Run application action
 *ManagedAppsApplicationsApi* | [**save_application_settings_v1**](docs/ManagedAppsApplicationsApi.md#save_application_settings_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/deploy | Save application settings
 *ManagedAppsApplicationsApi* | [**start_application_v1**](docs/ManagedAppsApplicationsApi.md#start_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start | Start application
 *ManagedAppsApplicationsApi* | [**stop_application_v1**](docs/ManagedAppsApplicationsApi.md#stop_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop | Stop application
@@ -1045,8 +1047,10 @@ Class | Method | HTTP request | Description
  - [ManagedAppsV1ApplicationApplicationResource](docs/ManagedAppsV1ApplicationApplicationResource.md)
  - [ManagedAppsV1ApplicationApplicationSettingsResource](docs/ManagedAppsV1ApplicationApplicationSettingsResource.md)
  - [ManagedAppsV1ApplicationContainerResource](docs/ManagedAppsV1ApplicationContainerResource.md)
+ - [ManagedAppsV1ApplicationDeployRequest](docs/ManagedAppsV1ApplicationDeployRequest.md)
  - [ManagedAppsV1ApplicationLogEntryResource](docs/ManagedAppsV1ApplicationLogEntryResource.md)
  - [ManagedAppsV1ApplicationLogResource](docs/ManagedAppsV1ApplicationLogResource.md)
+ - [ManagedAppsV1ApplicationRunActionRequest](docs/ManagedAppsV1ApplicationRunActionRequest.md)
  - [ManagedAppsV1ApplicationSaveSettingsRequest](docs/ManagedAppsV1ApplicationSaveSettingsRequest.md)
  - [ManagedAppsV1CatalogCatalogApplicationDetailsResource](docs/ManagedAppsV1CatalogCatalogApplicationDetailsResource.md)
  - [ManagedAppsV1CatalogCatalogApplicationResource](docs/ManagedAppsV1CatalogCatalogApplicationResource.md)

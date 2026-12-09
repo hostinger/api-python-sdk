@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **name** | **str** |  | [optional] 
 **status** | **str** | A &#x60;paused&#x60; form keeps its template online but stops accepting submissions. | [optional] 
 **type** | **str** |  | [optional] 
+**variant** | **str** | The popup&#39;s type, or null for an inline form. Only the forms list reports it: creating, updating and duplicating a form always return null here, even for a popup. | [optional] 
+**websites** | **List[str]** | Domains the popup is limited to. Empty when it shows on every connected website, and for an inline form. Only the forms list reports it: creating, updating and duplicating a form always return an empty list here, even for a popup. | [optional] 
 **template** | [**ReachV1FormsFormTemplateResource**](ReachV1FormsFormTemplateResource.md) |  | [optional] 
 **created_at** | **datetime** |  | [optional] 
 **updated_at** | **datetime** |  | [optional] 

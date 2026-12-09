@@ -8,6 +8,9 @@ Method | HTTP request | Description
 [**get_virtual_machine_metrics_v1**](ManagedAppsVirtualMachinesApi.md#get_virtual_machine_metrics_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics
 [**get_virtual_machine_v1**](ManagedAppsVirtualMachinesApi.md#get_virtual_machine_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine
 [**list_virtual_machines_v1**](ManagedAppsVirtualMachinesApi.md#list_virtual_machines_v1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines
+[**power_on_virtual_machine_v1**](ManagedAppsVirtualMachinesApi.md#power_on_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start | Power on virtual machine
+[**reboot_virtual_machine_v1**](ManagedAppsVirtualMachinesApi.md#reboot_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart | Reboot virtual machine
+[**set_virtual_machine_root_password_v1**](ManagedAppsVirtualMachinesApi.md#set_virtual_machine_root_password_v1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password | Set virtual machine root password
 [**setup_virtual_machine_v1**](ManagedAppsVirtualMachinesApi.md#setup_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup | Setup virtual machine
 
 
@@ -307,6 +310,232 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 **200** | Success response |  -  |
 **401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **power_on_virtual_machine_v1**
+> ManagedAppsV1ActionActionResource power_on_virtual_machine_v1(virtual_machine_id)
+
+Power on virtual machine
+
+Start a stopped Managed apps virtual machine. Its apps start with it.
+
+Returns the start action. Follow it with its ID until it reaches `success` or `error`.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.managed_apps_v1_action_action_resource import ManagedAppsV1ActionActionResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ManagedAppsVirtualMachinesApi(api_client)
+    virtual_machine_id = '0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f' # str | Virtual machine ID
+
+    try:
+        # Power on virtual machine
+        api_response = api_instance.power_on_virtual_machine_v1(virtual_machine_id)
+        print("The response of ManagedAppsVirtualMachinesApi->power_on_virtual_machine_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagedAppsVirtualMachinesApi->power_on_virtual_machine_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **str**| Virtual machine ID | 
+
+### Return type
+
+[**ManagedAppsV1ActionActionResource**](ManagedAppsV1ActionActionResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **reboot_virtual_machine_v1**
+> ManagedAppsV1ActionActionResource reboot_virtual_machine_v1(virtual_machine_id)
+
+Reboot virtual machine
+
+Restart a Managed apps virtual machine. This is a hard restart: the apps on it are not shut down first,
+so work they have not saved is lost. A stopped virtual machine is started.
+
+Returns the restart action. Follow it with its ID until it reaches `success` or `error`.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.managed_apps_v1_action_action_resource import ManagedAppsV1ActionActionResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ManagedAppsVirtualMachinesApi(api_client)
+    virtual_machine_id = '0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f' # str | Virtual machine ID
+
+    try:
+        # Reboot virtual machine
+        api_response = api_instance.reboot_virtual_machine_v1(virtual_machine_id)
+        print("The response of ManagedAppsVirtualMachinesApi->reboot_virtual_machine_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagedAppsVirtualMachinesApi->reboot_virtual_machine_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **str**| Virtual machine ID | 
+
+### Return type
+
+[**ManagedAppsV1ActionActionResource**](ManagedAppsV1ActionActionResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **set_virtual_machine_root_password_v1**
+> ManagedAppsV1ActionActionResource set_virtual_machine_root_password_v1(virtual_machine_id, managed_apps_v1_virtual_machine_root_password_update_request)
+
+Set virtual machine root password
+
+Set the password of the `root` user on a Managed apps virtual machine. The virtual machine must be running.
+A password that does not meet the rules, or that appears in known data leaks, is refused before anything
+changes.
+
+Returns the action that sets the password. Follow it with its ID until it reaches `success` or `error`.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.managed_apps_v1_action_action_resource import ManagedAppsV1ActionActionResource
+from hostinger_api.models.managed_apps_v1_virtual_machine_root_password_update_request import ManagedAppsV1VirtualMachineRootPasswordUpdateRequest
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ManagedAppsVirtualMachinesApi(api_client)
+    virtual_machine_id = '0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f' # str | Virtual machine ID
+    managed_apps_v1_virtual_machine_root_password_update_request = hostinger_api.ManagedAppsV1VirtualMachineRootPasswordUpdateRequest() # ManagedAppsV1VirtualMachineRootPasswordUpdateRequest | 
+
+    try:
+        # Set virtual machine root password
+        api_response = api_instance.set_virtual_machine_root_password_v1(virtual_machine_id, managed_apps_v1_virtual_machine_root_password_update_request)
+        print("The response of ManagedAppsVirtualMachinesApi->set_virtual_machine_root_password_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagedAppsVirtualMachinesApi->set_virtual_machine_root_password_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **str**| Virtual machine ID | 
+ **managed_apps_v1_virtual_machine_root_password_update_request** | [**ManagedAppsV1VirtualMachineRootPasswordUpdateRequest**](ManagedAppsV1VirtualMachineRootPasswordUpdateRequest.md)|  | 
+
+### Return type
+
+[**ManagedAppsV1ActionActionResource**](ManagedAppsV1ActionActionResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

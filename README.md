@@ -413,6 +413,9 @@ Class | Method | HTTP request | Description
 *ManagedAppsVirtualMachinesApi* | [**get_virtual_machine_metrics_v1**](docs/ManagedAppsVirtualMachinesApi.md#get_virtual_machine_metrics_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics
 *ManagedAppsVirtualMachinesApi* | [**get_virtual_machine_v1**](docs/ManagedAppsVirtualMachinesApi.md#get_virtual_machine_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine
 *ManagedAppsVirtualMachinesApi* | [**list_virtual_machines_v1**](docs/ManagedAppsVirtualMachinesApi.md#list_virtual_machines_v1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines
+*ManagedAppsVirtualMachinesApi* | [**power_on_virtual_machine_v1**](docs/ManagedAppsVirtualMachinesApi.md#power_on_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start | Power on virtual machine
+*ManagedAppsVirtualMachinesApi* | [**reboot_virtual_machine_v1**](docs/ManagedAppsVirtualMachinesApi.md#reboot_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart | Reboot virtual machine
+*ManagedAppsVirtualMachinesApi* | [**set_virtual_machine_root_password_v1**](docs/ManagedAppsVirtualMachinesApi.md#set_virtual_machine_root_password_v1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password | Set virtual machine root password
 *ManagedAppsVirtualMachinesApi* | [**setup_virtual_machine_v1**](docs/ManagedAppsVirtualMachinesApi.md#setup_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/setup | Setup virtual machine
 *ReachAutomationsApi* | [**get_automation_details_v1**](docs/ReachAutomationsApi.md#get_automation_details_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid} | Get automation details
 *ReachAutomationsApi* | [**list_automation_steps_v1**](docs/ReachAutomationsApi.md#list_automation_steps_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/automations/{automationUuid}/steps | List automation steps
@@ -1087,6 +1090,7 @@ Class | Method | HTTP request | Description
  - [ManagedAppsV1VirtualMachineDomainResource](docs/ManagedAppsV1VirtualMachineDomainResource.md)
  - [ManagedAppsV1VirtualMachineMetricsRequest](docs/ManagedAppsV1VirtualMachineMetricsRequest.md)
  - [ManagedAppsV1VirtualMachineRecreateRequest](docs/ManagedAppsV1VirtualMachineRecreateRequest.md)
+ - [ManagedAppsV1VirtualMachineRootPasswordUpdateRequest](docs/ManagedAppsV1VirtualMachineRootPasswordUpdateRequest.md)
  - [ManagedAppsV1VirtualMachineSetupRequest](docs/ManagedAppsV1VirtualMachineSetupRequest.md)
  - [ManagedAppsV1VirtualMachineVirtualMachineResource](docs/ManagedAppsV1VirtualMachineVirtualMachineResource.md)
  - [ReachListAutomationsV1200Response](docs/ReachListAutomationsV1200Response.md)

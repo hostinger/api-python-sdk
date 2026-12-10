@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **time** | **str** | Cron schedule expression (for example \&quot;0 2 * * *\&quot; runs daily at 02:00). | 
-**command** | **str** | Command to execute on the schedule. | 
+**command** | **str** | Command to execute on the schedule. At most 255 characters, where each shell special character (such as &amp; ; | &gt; &lt; * ? $ and brackets) counts as two. | 
 
 ## Example
 

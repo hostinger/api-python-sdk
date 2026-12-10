@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**var_from** | **str** | Source URL on the selected website | 
+**var_from** | **str** | Source URL on the selected website. Must be a full http or https URL. | 
 **to** | **str** | Destination URL or IP address | 
 
 ## Example

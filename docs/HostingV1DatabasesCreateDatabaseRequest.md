@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** | Database name. If the account username prefix is omitted, it is added automatically. | 
 **user** | **str** | Database user. If the account username prefix is omitted, it is added automatically. | 
-**password** | **str** | Database user password. | 
+**password** | **str** | Database user password: 8 to 50 characters with uppercase and lowercase letters and a number. Must differ from the database user. | 
 **website_domain** | **str** | Website domain assigned to the database. | 
 
 ## Example

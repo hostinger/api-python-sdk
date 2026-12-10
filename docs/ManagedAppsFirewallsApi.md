@@ -4,17 +4,94 @@ All URIs are relative to *https://developers.hostinger.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**activate_firewall_on_virtual_machine_v1**](ManagedAppsFirewallsApi.md#activate_firewall_on_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable | Activate firewall on virtual machine
 [**add_firewall_rule_v1**](ManagedAppsFirewallsApi.md#add_firewall_rule_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules | Add firewall rule
 [**create_firewall_v1**](ManagedAppsFirewallsApi.md#create_firewall_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls | Create firewall
-[**disable_firewall_v1**](ManagedAppsFirewallsApi.md#disable_firewall_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable | Disable firewall
+[**deactivate_firewall_on_virtual_machine_v1**](ManagedAppsFirewallsApi.md#deactivate_firewall_on_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/disable | Deactivate firewall on virtual machine
 [**edit_firewall_rule_v1**](ManagedAppsFirewallsApi.md#edit_firewall_rule_v1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} | Edit firewall rule
-[**enable_firewall_v1**](ManagedAppsFirewallsApi.md#enable_firewall_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/enable | Enable firewall
 [**list_firewalls_v1**](ManagedAppsFirewallsApi.md#list_firewalls_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls | List firewalls
 [**remove_firewall_rule_v1**](ManagedAppsFirewallsApi.md#remove_firewall_rule_v1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId}/rules/{ruleId} | Remove firewall rule
 [**remove_firewall_v1**](ManagedAppsFirewallsApi.md#remove_firewall_v1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} | Remove firewall
 [**rename_firewall_v1**](ManagedAppsFirewallsApi.md#rename_firewall_v1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/{firewallId} | Rename firewall
 [**sync_firewalls_v1**](ManagedAppsFirewallsApi.md#sync_firewalls_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/firewalls/sync | Sync firewalls
 
+
+# **activate_firewall_on_virtual_machine_v1**
+> ManagedAppsV1ActionActionResource activate_firewall_on_virtual_machine_v1(virtual_machine_id, firewall_id)
+
+Activate firewall on virtual machine
+
+Activate a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
+rule allows is dropped; **a firewall without rules blocks all inbound traffic**, including the app's web
+address. The virtual machine must be running or stopped.
+
+Returns the action that applies the rules. Follow it with its ID until it reaches `success` or `error`.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.managed_apps_v1_action_action_resource import ManagedAppsV1ActionActionResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ManagedAppsFirewallsApi(api_client)
+    virtual_machine_id = '0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f' # str | Virtual machine ID
+    firewall_id = 3 # int | Firewall ID
+
+    try:
+        # Activate firewall on virtual machine
+        api_response = api_instance.activate_firewall_on_virtual_machine_v1(virtual_machine_id, firewall_id)
+        print("The response of ManagedAppsFirewallsApi->activate_firewall_on_virtual_machine_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagedAppsFirewallsApi->activate_firewall_on_virtual_machine_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **str**| Virtual machine ID | 
+ **firewall_id** | **int**| Firewall ID | 
+
+### Return type
+
+[**ManagedAppsV1ActionActionResource**](ManagedAppsV1ActionActionResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **add_firewall_rule_v1**
 > ManagedAppsV1FirewallFirewallResource add_firewall_rule_v1(virtual_machine_id, firewall_id, managed_apps_v1_firewall_rule_store_request)
@@ -172,12 +249,12 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **disable_firewall_v1**
-> ManagedAppsV1ActionActionResource disable_firewall_v1(virtual_machine_id, firewall_id)
+# **deactivate_firewall_on_virtual_machine_v1**
+> ManagedAppsV1ActionActionResource deactivate_firewall_on_virtual_machine_v1(virtual_machine_id, firewall_id)
 
-Disable firewall
+Deactivate firewall on virtual machine
 
-Disable a firewall of a Managed apps virtual machine, keeping its rules. With every firewall disabled, all
+Deactivate a firewall of a Managed apps virtual machine, keeping its rules. With every firewall deactivated, all
 inbound traffic is allowed. The virtual machine must be running or stopped.
 
 Returns the action that applies the change. Follow it with its ID until it reaches `success` or `error`.
@@ -206,12 +283,12 @@ with hostinger_api.ApiClient(configuration) as api_client:
     firewall_id = 3 # int | Firewall ID
 
     try:
-        # Disable firewall
-        api_response = api_instance.disable_firewall_v1(virtual_machine_id, firewall_id)
-        print("The response of ManagedAppsFirewallsApi->disable_firewall_v1:\n")
+        # Deactivate firewall on virtual machine
+        api_response = api_instance.deactivate_firewall_on_virtual_machine_v1(virtual_machine_id, firewall_id)
+        print("The response of ManagedAppsFirewallsApi->deactivate_firewall_on_virtual_machine_v1:\n")
         pprint(api_response)
     except Exception as e:
-        print("Exception when calling ManagedAppsFirewallsApi->disable_firewall_v1: %s\n" % e)
+        print("Exception when calling ManagedAppsFirewallsApi->deactivate_firewall_on_virtual_machine_v1: %s\n" % e)
 ```
 
 
@@ -324,83 +401,6 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Success response |  -  |
 **422** | Validation error response |  -  |
-**401** | Unauthenticated response |  -  |
-**404** | Error response |  -  |
-**500** | Error response |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **enable_firewall_v1**
-> ManagedAppsV1ActionActionResource enable_firewall_v1(virtual_machine_id, firewall_id)
-
-Enable firewall
-
-Enable a firewall of a Managed apps virtual machine and apply its rules. From then on, inbound traffic that no
-rule allows is dropped; **a firewall without rules blocks all inbound traffic**, including the app's web
-address. The virtual machine must be running or stopped.
-
-Returns the action that applies the rules. Follow it with its ID until it reaches `success` or `error`.
-
-### Example
-
-* Bearer Authentication (apiToken):
-
-```python
-import hostinger_api
-from hostinger_api.models.managed_apps_v1_action_action_resource import ManagedAppsV1ActionActionResource
-from hostinger_api.rest import ApiException
-from pprint import pprint
-
-
-# Configure Bearer authorization: apiToken
-configuration = hostinger_api.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
-
-# Enter a context with an instance of the API client
-with hostinger_api.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = hostinger_api.ManagedAppsFirewallsApi(api_client)
-    virtual_machine_id = '0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f' # str | Virtual machine ID
-    firewall_id = 3 # int | Firewall ID
-
-    try:
-        # Enable firewall
-        api_response = api_instance.enable_firewall_v1(virtual_machine_id, firewall_id)
-        print("The response of ManagedAppsFirewallsApi->enable_firewall_v1:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling ManagedAppsFirewallsApi->enable_firewall_v1: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **virtual_machine_id** | **str**| Virtual machine ID | 
- **firewall_id** | **int**| Firewall ID | 
-
-### Return type
-
-[**ManagedAppsV1ActionActionResource**](ManagedAppsV1ActionActionResource.md)
-
-### Authorization
-
-[apiToken](../README.md#apiToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**202** | Accepted response |  -  |
 **401** | Unauthenticated response |  -  |
 **404** | Error response |  -  |
 **500** | Error response |  -  |

@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **project_name** | **str** | Docker Compose project name of the installed app | [optional] 
 **content** | **str** | docker-compose.yaml of the app | [optional] 
-**environment** | **str** | Current .env of the app; secret values come back as &#x60;__REDACTED__&#x60; | [optional] 
+**environment** | **str** | Current .env of the app; secret values come back hidden | [optional] 
 
 ## Example
 

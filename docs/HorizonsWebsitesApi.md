@@ -8,9 +8,12 @@ Method | HTTP request | Description
 [**create_website_v1**](HorizonsWebsitesApi.md#create_website_v1) | **POST** /api/horizons/v1/websites | Create website
 [**edit_website_v1**](HorizonsWebsitesApi.md#edit_website_v1) | **POST** /api/horizons/v1/websites/{websiteId}/messages | Edit website
 [**get_website_build_task_v1**](HorizonsWebsitesApi.md#get_website_build_task_v1) | **GET** /api/horizons/v1/websites/{websiteId}/tasks/{taskId} | Get website build task
+[**get_website_download_v1**](HorizonsWebsitesApi.md#get_website_download_v1) | **GET** /api/horizons/v1/websites/{websiteId}/downloads/current | Get website download
 [**get_website_list_v1**](HorizonsWebsitesApi.md#get_website_list_v1) | **GET** /api/horizons/v1/websites | Get website list
 [**get_website_v1**](HorizonsWebsitesApi.md#get_website_v1) | **GET** /api/horizons/v1/websites/{websiteId} | Get website
+[**list_website_backups_v1**](HorizonsWebsitesApi.md#list_website_backups_v1) | **GET** /api/horizons/v1/websites/{websiteId}/backups | List website backups
 [**publish_website_v1**](HorizonsWebsitesApi.md#publish_website_v1) | **POST** /api/horizons/v1/websites/{websiteId}/publish | Publish website
+[**start_website_download_v1**](HorizonsWebsitesApi.md#start_website_download_v1) | **POST** /api/horizons/v1/websites/{websiteId}/downloads | Start website download
 
 
 # **clone_website_v1**
@@ -363,6 +366,88 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_website_download_v1**
+> HorizonsV1WebsitesCurrentWebsiteDownloadResource get_website_download_v1(website_id)
+
+Get website download
+
+Get the latest project download of a Hostinger AI Builder website started in the last 7 days, whether with the
+`Start website download` tool or from the Hostinger AI Builder editor. `download` is null when there is none.
+Check its `version` and `backup_id` before giving its link to the user.\n
+Poll it every 30 seconds or so while `status` is `preparing`.
+When `status` is `ready`, give the user the `url` and tell them it needs no login, holds the website's code,
+secrets and data, and stops working at `expires_at`. Never post the link anywhere public or share it with
+anyone but the user. A coding agent may also download the archive itself to run the project locally.
+When `status` is `failed`, tell the user; with `error_code` `backup_busy`, starting the download again in a
+few minutes may work.\n
+`next_live_download_at` says when a new Live download can be started, or is null when it can start now.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.horizons_v1_websites_current_website_download_resource import HorizonsV1WebsitesCurrentWebsiteDownloadResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HorizonsWebsitesApi(api_client)
+    website_id = '123e4567-e89b-12d3-a456-426614174000' # str | The website ID
+
+    try:
+        # Get website download
+        api_response = api_instance.get_website_download_v1(website_id)
+        print("The response of HorizonsWebsitesApi->get_website_download_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HorizonsWebsitesApi->get_website_download_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **website_id** | **str**| The website ID | 
+
+### Return type
+
+[**HorizonsV1WebsitesCurrentWebsiteDownloadResource**](HorizonsV1WebsitesCurrentWebsiteDownloadResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**403** | Error response |  -  |
+**404** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_website_list_v1**
 > List[HorizonsV1WebsitesWebsiteResource] get_website_list_v1()
 
@@ -516,6 +601,87 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **list_website_backups_v1**
+> List[HorizonsV1WebsitesWebsiteBackupResource] list_website_backups_v1(website_id)
+
+List website backups
+
+List the daily backups of a published Hostinger AI Builder website, newest first.\n
+Use this tool when the user asks to download an earlier version of their website's project, such as
+yesterday's. Pass the chosen backup's `id` as `backup_id`, with `version` `live`, to the
+`Start website download` tool.\n
+Only the website owner can list them. An error message carries a code, as in `[Horizons:backup_busy] ...`:
+`live_download_unavailable` means the website was never published or uses Supabase, so it has no backups to
+download; `backup_busy` means retry in a few minutes.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.horizons_v1_websites_website_backup_resource import HorizonsV1WebsitesWebsiteBackupResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HorizonsWebsitesApi(api_client)
+    website_id = '123e4567-e89b-12d3-a456-426614174000' # str | The website ID
+
+    try:
+        # List website backups
+        api_response = api_instance.list_website_backups_v1(website_id)
+        print("The response of HorizonsWebsitesApi->list_website_backups_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HorizonsWebsitesApi->list_website_backups_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **website_id** | **str**| The website ID | 
+
+### Return type
+
+[**List[HorizonsV1WebsitesWebsiteBackupResource]**](HorizonsV1WebsitesWebsiteBackupResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**403** | Error response |  -  |
+**404** | Error response |  -  |
+**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
+**429** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **publish_website_v1**
 > HorizonsV1WebsitesPublishedWebsiteResource publish_website_v1(website_id, horizons_v1_websites_publish_website_request=horizons_v1_websites_publish_website_request)
 
@@ -597,6 +763,102 @@ Name | Type | Description  | Notes
 **200** | Success response |  -  |
 **422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **start_website_download_v1**
+> HorizonsV1WebsitesWebsiteDownloadResource start_website_download_v1(website_id, horizons_v1_websites_start_website_download_request)
+
+Start website download
+
+Start preparing a download of a Hostinger AI Builder website's project: its source code, its `.env` secrets
+and its database data, in one `.tar.gz` archive.\n
+Use this tool when the user asks to download or export their website's code or project, or to run it locally.\n
+Set `version` to `live` for the published website, or to `test` for the preview in Hostinger AI Builder.
+Downloading `test` stops the preview for a few minutes while it is backed up: tell the user.
+To download one of the website's daily backups instead, set `version` to `live` and `backup_id` to an `id`
+from the `List website backups` tool.\n
+Before starting one, check the `Get website download` tool: a `ready` download of the same version and backup
+whose `expires_at` has not passed can be given to the user instead.\n
+This tool returns right away with `status` `preparing`. Poll the `Get website download` tool every 30 seconds
+or so until `status` is `ready` or `failed`.\n
+Only the website owner can download it. When the download cannot start, the error message carries a code, as
+in `[Horizons:backup_busy] ...`: `action_in_progress` means another download, build or publish of the website
+is running, so retry once it ends; `backup_busy` means retry in a few minutes; `live_download_unavailable`
+means the website was never published or uses Supabase, so it has no Live download;
+`project_download_snapshot_not_found` means the backup no longer exists, so list the backups again;
+`project_download_rate_limited` means a Live download of the website became ready in the last hour:
+`next_live_download_at` from the `Get website download` tool says when the next one can start, and daily
+backups can still be downloaded.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.horizons_v1_websites_start_website_download_request import HorizonsV1WebsitesStartWebsiteDownloadRequest
+from hostinger_api.models.horizons_v1_websites_website_download_resource import HorizonsV1WebsitesWebsiteDownloadResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HorizonsWebsitesApi(api_client)
+    website_id = '123e4567-e89b-12d3-a456-426614174000' # str | The website ID
+    horizons_v1_websites_start_website_download_request = hostinger_api.HorizonsV1WebsitesStartWebsiteDownloadRequest() # HorizonsV1WebsitesStartWebsiteDownloadRequest | 
+
+    try:
+        # Start website download
+        api_response = api_instance.start_website_download_v1(website_id, horizons_v1_websites_start_website_download_request)
+        print("The response of HorizonsWebsitesApi->start_website_download_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HorizonsWebsitesApi->start_website_download_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **website_id** | **str**| The website ID | 
+ **horizons_v1_websites_start_website_download_request** | [**HorizonsV1WebsitesStartWebsiteDownloadRequest**](HorizonsV1WebsitesStartWebsiteDownloadRequest.md)|  | 
+
+### Return type
+
+[**HorizonsV1WebsitesWebsiteDownloadResource**](HorizonsV1WebsitesWebsiteDownloadResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**403** | Error response |  -  |
+**404** | Error response |  -  |
+**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
+**429** | Error response |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

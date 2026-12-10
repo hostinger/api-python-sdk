@@ -411,6 +411,9 @@ Class | Method | HTTP request | Description
 *ManagedAppsCatalogApi* | [**get_catalog_app_v1**](docs/ManagedAppsCatalogApi.md#get_catalog_app_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} | Get catalog app
 *ManagedAppsCatalogApi* | [**list_catalog_apps_v1**](docs/ManagedAppsCatalogApi.md#list_catalog_apps_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog | List catalog apps
 *ManagedAppsDataCentersApi* | [**list_data_centers_v1**](docs/ManagedAppsDataCentersApi.md#list_data_centers_v1) | **GET** /api/managed-apps/v1/data-centers | List data centers
+*ManagedAppsSSHKeysApi* | [**add_ssh_keys_to_virtual_machine_v1**](docs/ManagedAppsSSHKeysApi.md#add_ssh_keys_to_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys | Add SSH keys to virtual machine
+*ManagedAppsSSHKeysApi* | [**list_ssh_keys_on_virtual_machine_v1**](docs/ManagedAppsSSHKeysApi.md#list_ssh_keys_on_virtual_machine_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys | List SSH keys on virtual machine
+*ManagedAppsSSHKeysApi* | [**remove_ssh_keys_from_virtual_machine_v1**](docs/ManagedAppsSSHKeysApi.md#remove_ssh_keys_from_virtual_machine_v1) | **DELETE** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/ssh-keys | Remove SSH keys from virtual machine
 *ManagedAppsVirtualMachinesApi* | [**change_virtual_machine_application_v1**](docs/ManagedAppsVirtualMachinesApi.md#change_virtual_machine_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate | Change virtual machine application
 *ManagedAppsVirtualMachinesApi* | [**get_virtual_machine_metrics_v1**](docs/ManagedAppsVirtualMachinesApi.md#get_virtual_machine_metrics_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/metrics | Get virtual machine metrics
 *ManagedAppsVirtualMachinesApi* | [**get_virtual_machine_v1**](docs/ManagedAppsVirtualMachinesApi.md#get_virtual_machine_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine
@@ -1093,6 +1096,9 @@ Class | Method | HTTP request | Description
  - [ManagedAppsV1DataCenterDataCenterResource](docs/ManagedAppsV1DataCenterDataCenterResource.md)
  - [ManagedAppsV1MetricsMetricsPointResource](docs/ManagedAppsV1MetricsMetricsPointResource.md)
  - [ManagedAppsV1MetricsMetricsResource](docs/ManagedAppsV1MetricsMetricsResource.md)
+ - [ManagedAppsV1SshKeyDestroyRequest](docs/ManagedAppsV1SshKeyDestroyRequest.md)
+ - [ManagedAppsV1SshKeySshKeyResource](docs/ManagedAppsV1SshKeySshKeyResource.md)
+ - [ManagedAppsV1SshKeyStoreRequest](docs/ManagedAppsV1SshKeyStoreRequest.md)
  - [ManagedAppsV1VirtualMachineDomainResource](docs/ManagedAppsV1VirtualMachineDomainResource.md)
  - [ManagedAppsV1VirtualMachineMetricsRequest](docs/ManagedAppsV1VirtualMachineMetricsRequest.md)
  - [ManagedAppsV1VirtualMachineRecreateRequest](docs/ManagedAppsV1VirtualMachineRecreateRequest.md)

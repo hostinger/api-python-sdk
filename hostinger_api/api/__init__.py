@@ -82,6 +82,7 @@ from hostinger_api.api.managed_apps_actions_api import ManagedAppsActionsApi
 from hostinger_api.api.managed_apps_applications_api import ManagedAppsApplicationsApi
 from hostinger_api.api.managed_apps_catalog_api import ManagedAppsCatalogApi
 from hostinger_api.api.managed_apps_data_centers_api import ManagedAppsDataCentersApi
+from hostinger_api.api.managed_apps_ssh_keys_api import ManagedAppsSSHKeysApi
 from hostinger_api.api.managed_apps_virtual_machines_api import ManagedAppsVirtualMachinesApi
 from hostinger_api.api.reach_automations_api import ReachAutomationsApi
 from hostinger_api.api.reach_campaigns_api import ReachCampaignsApi

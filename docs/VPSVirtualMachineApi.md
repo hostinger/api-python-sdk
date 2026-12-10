@@ -4,7 +4,6 @@ All URIs are relative to *https://developers.hostinger.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_metrics_v1**](VPSVirtualMachineApi.md#get_metrics_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/metrics | Get metrics
 [**get_metrics_v2**](VPSVirtualMachineApi.md#get_metrics_v2) | **GET** /api/vps/v2/virtual-machines/{virtualMachineId}/metrics | Get metrics
 [**get_virtual_machine_details_v1**](VPSVirtualMachineApi.md#get_virtual_machine_details_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId} | Get virtual machine details
 [**get_virtual_machines_v1**](VPSVirtualMachineApi.md#get_virtual_machines_v1) | **GET** /api/vps/v1/virtual-machines | Get virtual machines
@@ -20,92 +19,6 @@ Method | HTTP request | Description
 [**start_virtual_machine_v1**](VPSVirtualMachineApi.md#start_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/start | Start virtual machine
 [**stop_virtual_machine_v1**](VPSVirtualMachineApi.md#stop_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/stop | Stop virtual machine
 
-
-# **get_metrics_v1**
-> VPSV1MetricsMetricsCollection get_metrics_v1(virtual_machine_id, date_from, date_to)
-
-Get metrics
-
-Deprecated: use `GET /api/vps/v2/virtual-machines/{virtualMachineId}/metrics` instead.
-
-Retrieve historical metrics for a specified virtual machine.
-
-It includes the following metrics: 
-- CPU usage
-- Memory usage
-- Disk usage
-- Network usage
-- Uptime
-
-Use this endpoint to monitor VPS performance and resource utilization over time.
-
-### Example
-
-* Bearer Authentication (apiToken):
-
-```python
-import hostinger_api
-from hostinger_api.models.vpsv1_metrics_metrics_collection import VPSV1MetricsMetricsCollection
-from hostinger_api.rest import ApiException
-from pprint import pprint
-
-
-# Configure Bearer authorization: apiToken
-configuration = hostinger_api.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
-
-# Enter a context with an instance of the API client
-with hostinger_api.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = hostinger_api.VPSVirtualMachineApi(api_client)
-    virtual_machine_id = 1268054 # int | Virtual Machine ID
-    date_from = '2025-05-01T00:00Z' # datetime | 
-    date_to = '2025-06-01T00:00Z' # datetime | 
-
-    try:
-        # Get metrics
-        api_response = api_instance.get_metrics_v1(virtual_machine_id, date_from, date_to)
-        print("The response of VPSVirtualMachineApi->get_metrics_v1:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling VPSVirtualMachineApi->get_metrics_v1: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **virtual_machine_id** | **int**| Virtual Machine ID | 
- **date_from** | **datetime**|  | 
- **date_to** | **datetime**|  | 
-
-### Return type
-
-[**VPSV1MetricsMetricsCollection**](VPSV1MetricsMetricsCollection.md)
-
-### Authorization
-
-[apiToken](../README.md#apiToken)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Success response |  -  |
-**422** | Validation error response |  -  |
-**401** | Unauthenticated response |  -  |
-**500** | Error response |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_metrics_v2**
 > VPSV2MetricsUsageMetricsResource get_metrics_v2(virtual_machine_id, period)

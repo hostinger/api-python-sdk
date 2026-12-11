@@ -152,6 +152,7 @@ Class | Method | HTTP request | Description
 *DNSSnapshotApi* | [**get_dns_snapshot_list_v1**](docs/DNSSnapshotApi.md#get_dns_snapshot_list_v1) | **GET** /api/dns/v1/snapshots/{domain} | Get DNS snapshot list
 *DNSSnapshotApi* | [**get_dns_snapshot_v1**](docs/DNSSnapshotApi.md#get_dns_snapshot_v1) | **GET** /api/dns/v1/snapshots/{domain}/{snapshotId} | Get DNS snapshot
 *DNSSnapshotApi* | [**restore_dns_snapshot_v1**](docs/DNSSnapshotApi.md#restore_dns_snapshot_v1) | **POST** /api/dns/v1/snapshots/{domain}/{snapshotId}/restore | Restore DNS snapshot
+*DNSZoneApi* | [**add_dns_record_v1**](docs/DNSZoneApi.md#add_dns_record_v1) | **POST** /api/dns/v1/zones/{domain}/records | Add DNS record
 *DNSZoneApi* | [**delete_dns_records_v1**](docs/DNSZoneApi.md#delete_dns_records_v1) | **DELETE** /api/dns/v1/zones/{domain} | Delete DNS records
 *DNSZoneApi* | [**get_dns_records_v1**](docs/DNSZoneApi.md#get_dns_records_v1) | **GET** /api/dns/v1/zones/{domain} | Get DNS records
 *DNSZoneApi* | [**reset_dns_records_v1**](docs/DNSZoneApi.md#reset_dns_records_v1) | **POST** /api/dns/v1/zones/{domain}/reset | Reset DNS records
@@ -748,6 +749,7 @@ Class | Method | HTTP request | Description
  - [DNSV1ZoneDestroyRequestFiltersInner](docs/DNSV1ZoneDestroyRequestFiltersInner.md)
  - [DNSV1ZoneNameRecordResource](docs/DNSV1ZoneNameRecordResource.md)
  - [DNSV1ZoneRecordResource](docs/DNSV1ZoneRecordResource.md)
+ - [DNSV1ZoneRecordStoreRequest](docs/DNSV1ZoneRecordStoreRequest.md)
  - [DNSV1ZoneResetRequest](docs/DNSV1ZoneResetRequest.md)
  - [DNSV1ZoneUpdateRequest](docs/DNSV1ZoneUpdateRequest.md)
  - [DNSV1ZoneUpdateRequestZoneInner](docs/DNSV1ZoneUpdateRequestZoneInner.md)

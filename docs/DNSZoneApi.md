@@ -4,12 +4,102 @@ All URIs are relative to *https://developers.hostinger.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**add_dns_record_v1**](DNSZoneApi.md#add_dns_record_v1) | **POST** /api/dns/v1/zones/{domain}/records | Add DNS record
 [**delete_dns_records_v1**](DNSZoneApi.md#delete_dns_records_v1) | **DELETE** /api/dns/v1/zones/{domain} | Delete DNS records
 [**get_dns_records_v1**](DNSZoneApi.md#get_dns_records_v1) | **GET** /api/dns/v1/zones/{domain} | Get DNS records
 [**reset_dns_records_v1**](DNSZoneApi.md#reset_dns_records_v1) | **POST** /api/dns/v1/zones/{domain}/reset | Reset DNS records
 [**update_dns_records_v1**](DNSZoneApi.md#update_dns_records_v1) | **PUT** /api/dns/v1/zones/{domain} | Update DNS records
 [**validate_dns_records_v1**](DNSZoneApi.md#validate_dns_records_v1) | **POST** /api/dns/v1/zones/{domain}/validate | Validate DNS records
 
+
+# **add_dns_record_v1**
+> CommonSuccessEmptyResource add_dns_record_v1(domain, dnsv1_zone_record_store_request)
+
+Add DNS record
+
+Add one DNS record to the selected domain.
+
+This endpoint only adds. Other values with the same name and type (for example SPF and verification
+`TXT` records at `@`) are kept. `name` may be `@`, a subdomain such as `www`, or the full name
+(`www.example.com`), in any letter case.
+
+All values with the same name and type share one TTL: `ttl`, when given, changes it for all of them;
+when omitted, the existing TTL is kept (a new name and type gets the default TTL for its type).
+
+Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real mail records also removes
+the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
+and DMARC), because they would block the new mail setup.
+
+To replace existing values, use the update DNS records endpoint.
+
+Use this endpoint to add a record such as a verification `TXT`, an `MX` or a subdomain `A` record.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.common_success_empty_resource import CommonSuccessEmptyResource
+from hostinger_api.models.dnsv1_zone_record_store_request import DNSV1ZoneRecordStoreRequest
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.DNSZoneApi(api_client)
+    domain = 'mydomain.tld' # str | Domain name
+    dnsv1_zone_record_store_request = hostinger_api.DNSV1ZoneRecordStoreRequest() # DNSV1ZoneRecordStoreRequest | 
+
+    try:
+        # Add DNS record
+        api_response = api_instance.add_dns_record_v1(domain, dnsv1_zone_record_store_request)
+        print("The response of DNSZoneApi->add_dns_record_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DNSZoneApi->add_dns_record_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **domain** | **str**| Domain name | 
+ **dnsv1_zone_record_store_request** | [**DNSV1ZoneRecordStoreRequest**](DNSV1ZoneRecordStoreRequest.md)|  | 
+
+### Return type
+
+[**CommonSuccessEmptyResource**](CommonSuccessEmptyResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **delete_dns_records_v1**
 > CommonSuccessEmptyResource delete_dns_records_v1(domain, dnsv1_zone_destroy_request)

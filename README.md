@@ -157,6 +157,7 @@ Class | Method | HTTP request | Description
 *DNSZoneApi* | [**get_dns_records_v1**](docs/DNSZoneApi.md#get_dns_records_v1) | **GET** /api/dns/v1/zones/{domain} | Get DNS records
 *DNSZoneApi* | [**reset_dns_records_v1**](docs/DNSZoneApi.md#reset_dns_records_v1) | **POST** /api/dns/v1/zones/{domain}/reset | Reset DNS records
 *DNSZoneApi* | [**update_dns_records_v1**](docs/DNSZoneApi.md#update_dns_records_v1) | **PUT** /api/dns/v1/zones/{domain} | Update DNS records
+*DNSZoneApi* | [**update_one_dns_record_v1**](docs/DNSZoneApi.md#update_one_dns_record_v1) | **PATCH** /api/dns/v1/zones/{domain}/records | Update one DNS record
 *DNSZoneApi* | [**validate_dns_records_v1**](docs/DNSZoneApi.md#validate_dns_records_v1) | **POST** /api/dns/v1/zones/{domain}/validate | Validate DNS records
 *DomainAccessVerifierVerificationsApi* | [**get_domain_verifications_direct**](docs/DomainAccessVerifierVerificationsApi.md#get_domain_verifications_direct) | **GET** /api/v2/direct/verifications/active | Get domain verifications
 *DomainsAvailabilityApi* | [**check_domain_availability_v1**](docs/DomainsAvailabilityApi.md#check_domain_availability_v1) | **POST** /api/domains/v1/availability | Check domain availability
@@ -756,6 +757,7 @@ Class | Method | HTTP request | Description
  - [DNSV1ZoneNameRecordResource](docs/DNSV1ZoneNameRecordResource.md)
  - [DNSV1ZoneRecordResource](docs/DNSV1ZoneRecordResource.md)
  - [DNSV1ZoneRecordStoreRequest](docs/DNSV1ZoneRecordStoreRequest.md)
+ - [DNSV1ZoneRecordUpdateRequest](docs/DNSV1ZoneRecordUpdateRequest.md)
  - [DNSV1ZoneResetRequest](docs/DNSV1ZoneResetRequest.md)
  - [DNSV1ZoneUpdateRequest](docs/DNSV1ZoneUpdateRequest.md)
  - [DNSV1ZoneUpdateRequestZoneInner](docs/DNSV1ZoneUpdateRequestZoneInner.md)

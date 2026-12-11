@@ -244,7 +244,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.HostingWebsitesApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     domain = 'mydomain.tld' # str | Domain name
     hosting_v1_websites_deploy_archive_request = hostinger_api.HostingV1WebsitesDeployArchiveRequest() # HostingV1WebsitesDeployArchiveRequest | 
 
@@ -264,7 +264,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **domain** | **str**| Domain name | 
  **hosting_v1_websites_deploy_archive_request** | [**HostingV1WebsitesDeployArchiveRequest**](HostingV1WebsitesDeployArchiveRequest.md)|  | 
 
@@ -338,7 +338,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.HostingWebsitesApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     domain = 'mydomain.tld' # str | Domain name
     hosting_v1_websites_deploy_archive_request = hostinger_api.HostingV1WebsitesDeployArchiveRequest() # HostingV1WebsitesDeployArchiveRequest | 
 
@@ -358,7 +358,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **domain** | **str**| Domain name | 
  **hosting_v1_websites_deploy_archive_request** | [**HostingV1WebsitesDeployArchiveRequest**](HostingV1WebsitesDeployArchiveRequest.md)|  | 
 
@@ -442,7 +442,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.HostingWebsitesApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     domain = 'mydomain.tld' # str | Domain name
     hosting_v1_content_generate_images_request = hostinger_api.HostingV1ContentGenerateImagesRequest() # HostingV1ContentGenerateImagesRequest | 
 
@@ -462,7 +462,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **domain** | **str**| Domain name | 
  **hosting_v1_content_generate_images_request** | [**HostingV1ContentGenerateImagesRequest**](HostingV1ContentGenerateImagesRequest.md)|  | 
 
@@ -529,7 +529,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.HostingWebsitesApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     domain = 'mydomain.tld' # str | Domain name
     limit = 100 # int | How many of the most recent lines to return. (optional) (default to 100)
 
@@ -549,7 +549,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **domain** | **str**| Domain name | 
  **limit** | **int**| How many of the most recent lines to return. | [optional] [default to 100]
 
@@ -618,7 +618,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.HostingWebsitesApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     domain = 'mydomain.tld' # str | Domain name
     generation_id = '9d4f8a1e-2b3c-4d5e-8f6a-7b8c9d0e1f2a' # str | Generation ID returned when the generation was started
 
@@ -638,7 +638,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **domain** | **str**| Domain name | 
  **generation_id** | **str**| Generation ID returned when the generation was started | 
 
@@ -771,8 +771,9 @@ with you.
 Each website includes a `website_type` field describing the type of
 website detected on the underlying platform (`wordpress`, `builder`,
 `horizons`, `nodejs`, or `other`). Some fields, such as
-`vhost_type`, `username`, and `root_directory`, only apply to
-CloudLinux websites and are null for other platforms.
+`vhost_type` and `root_directory`, only apply to
+CloudLinux websites and are null for other platforms. `username` is null
+only for a website that is not on a hosting account.
 
 Use `website_types` to list only websites of a given detected type, e.g. only
 WordPress websites (`website_types=wordpress`) or only Node.js websites
@@ -807,7 +808,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
     api_instance = hostinger_api.HostingWebsitesApi(api_client)
     page = 1 # int | Page number (optional)
     per_page = 25 # int | Number of items per page (optional) (default to 25)
-    username = 'cl_user123' # str | Filter by specific username (optional)
+    username = 'u123456789' # str | Filter by hosting account username (optional)
     order_id = 123 # int | Order ID (optional)
     is_enabled = true # bool | Filter by enabled status (optional)
     domain = 'example.com' # str | Filter by domain name (case-insensitive substring match) (optional)
@@ -831,7 +832,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int**| Page number | [optional] 
  **per_page** | **int**| Number of items per page | [optional] [default to 25]
- **username** | **str**| Filter by specific username | [optional] 
+ **username** | **str**| Filter by hosting account username | [optional] 
  **order_id** | **int**| Order ID | [optional] 
  **is_enabled** | **bool**| Filter by enabled status | [optional] 
  **domain** | **str**| Filter by domain name (case-insensitive substring match) | [optional] 

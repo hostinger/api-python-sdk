@@ -40,7 +40,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressAIToolsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_hostinger_plugins_update_ai_option_status_request = hostinger_api.WordPressV1HostingerPluginsUpdateAiOptionStatusRequest() # WordPressV1HostingerPluginsUpdateAiOptionStatusRequest | 
 
@@ -60,7 +60,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_hostinger_plugins_update_ai_option_status_request** | [**WordPressV1HostingerPluginsUpdateAiOptionStatusRequest**](WordPressV1HostingerPluginsUpdateAiOptionStatusRequest.md)|  | 
 
@@ -120,7 +120,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressAIToolsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     option = 'llmstxt' # str | Filter the status by a single AI option. (optional)
 
@@ -140,7 +140,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **option** | **str**| Filter the status by a single AI option. | [optional] 
 

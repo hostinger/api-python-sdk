@@ -59,7 +59,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_plugins_activate_plugin_request = hostinger_api.WordPressV1PluginsActivatePluginRequest() # WordPressV1PluginsActivatePluginRequest | 
 
@@ -79,7 +79,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_plugins_activate_plugin_request** | [**WordPressV1PluginsActivatePluginRequest**](WordPressV1PluginsActivatePluginRequest.md)|  | 
 
@@ -147,7 +147,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_plugins_activate_plugin_request = hostinger_api.WordPressV1PluginsActivatePluginRequest() # WordPressV1PluginsActivatePluginRequest | 
 
@@ -167,7 +167,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_plugins_activate_plugin_request** | [**WordPressV1PluginsActivatePluginRequest**](WordPressV1PluginsActivatePluginRequest.md)|  | 
 
@@ -301,7 +301,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_plugins_deactivate_plugin_request = hostinger_api.WordPressV1PluginsDeactivatePluginRequest() # WordPressV1PluginsDeactivatePluginRequest | 
 
@@ -321,7 +321,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_plugins_deactivate_plugin_request** | [**WordPressV1PluginsDeactivatePluginRequest**](WordPressV1PluginsDeactivatePluginRequest.md)|  | 
 
@@ -382,7 +382,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     domain = 'mydomain.tld' # str | Domain name
     word_press_v1_plugins_deploy_plugin_request = hostinger_api.WordPressV1PluginsDeployPluginRequest() # WordPressV1PluginsDeployPluginRequest | 
 
@@ -402,7 +402,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **domain** | **str**| Domain name | 
  **word_press_v1_plugins_deploy_plugin_request** | [**WordPressV1PluginsDeployPluginRequest**](WordPressV1PluginsDeployPluginRequest.md)|  | 
 
@@ -469,7 +469,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     domain = 'mydomain.tld' # str | Domain name
     word_press_v1_plugins_deploy_plugin_request = hostinger_api.WordPressV1PluginsDeployPluginRequest() # WordPressV1PluginsDeployPluginRequest | 
 
@@ -489,7 +489,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **domain** | **str**| Domain name | 
  **word_press_v1_plugins_deploy_plugin_request** | [**WordPressV1PluginsDeployPluginRequest**](WordPressV1PluginsDeployPluginRequest.md)|  | 
 
@@ -556,7 +556,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_plugins_install_plugins_request = hostinger_api.WordPressV1PluginsInstallPluginsRequest() # WordPressV1PluginsInstallPluginsRequest | 
 
@@ -576,7 +576,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_plugins_install_plugins_request** | [**WordPressV1PluginsInstallPluginsRequest**](WordPressV1PluginsInstallPluginsRequest.md)|  | 
 
@@ -646,7 +646,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_plugins_install_plugins_request = hostinger_api.WordPressV1PluginsInstallPluginsRequest() # WordPressV1PluginsInstallPluginsRequest | 
 
@@ -666,7 +666,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_plugins_install_plugins_request** | [**WordPressV1PluginsInstallPluginsRequest**](WordPressV1PluginsInstallPluginsRequest.md)|  | 
 
@@ -706,6 +706,9 @@ not yet installed.
 Provide the WordPress installation (software) identifier in the path. It can
 be obtained from GET /api/hosting/v1/wordpress/installations (the `id` field).
 
+To list the plugins already installed, use
+GET /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins.
+
 ### Example
 
 * Bearer Authentication (apiToken):
@@ -726,7 +729,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
 
     try:
@@ -745,7 +748,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
 
 ### Return type
@@ -802,7 +805,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     category = 'cache' # str | Filter installed plugins by category. (optional)
 
@@ -822,7 +825,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **category** | **str**| Filter installed plugins by category. | [optional] 
 
@@ -857,7 +860,7 @@ List suggested WordPress plugins
 List curated plugin suggestions grouped by website type.
 
 Use the returned `slug` values with
-POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.
+POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.
 
 ### Example
 
@@ -930,7 +933,7 @@ Search WordPress plugins
 Search the WordPress.org plugin directory for plugins available to install.
 
 Use the returned `slug` values with
-POST /api/hosting/v1/accounts/{username}/wordpress/{software}/plugins/install.
+POST /api/hosting/v2/accounts/{username}/wordpress/{software}/plugins/install.
 
 ### Example
 
@@ -1031,7 +1034,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_plugins_uninstall_plugins_request = hostinger_api.WordPressV1PluginsUninstallPluginsRequest() # WordPressV1PluginsUninstallPluginsRequest | 
 
@@ -1051,7 +1054,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_plugins_uninstall_plugins_request** | [**WordPressV1PluginsUninstallPluginsRequest**](WordPressV1PluginsUninstallPluginsRequest.md)|  | 
 
@@ -1119,7 +1122,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_plugins_uninstall_plugins_request = hostinger_api.WordPressV1PluginsUninstallPluginsRequest() # WordPressV1PluginsUninstallPluginsRequest | 
 
@@ -1139,7 +1142,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_plugins_uninstall_plugins_request** | [**WordPressV1PluginsUninstallPluginsRequest**](WordPressV1PluginsUninstallPluginsRequest.md)|  | 
 
@@ -1206,7 +1209,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_plugins_update_hostinger_plugin_request = hostinger_api.WordPressV1PluginsUpdateHostingerPluginRequest() # WordPressV1PluginsUpdateHostingerPluginRequest | 
 
@@ -1226,7 +1229,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_plugins_update_hostinger_plugin_request** | [**WordPressV1PluginsUpdateHostingerPluginRequest**](WordPressV1PluginsUpdateHostingerPluginRequest.md)|  | 
 
@@ -1293,7 +1296,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_plugins_update_hostinger_plugin_request = hostinger_api.WordPressV1PluginsUpdateHostingerPluginRequest() # WordPressV1PluginsUpdateHostingerPluginRequest | 
 
@@ -1313,7 +1316,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_plugins_update_hostinger_plugin_request** | [**WordPressV1PluginsUpdateHostingerPluginRequest**](WordPressV1PluginsUpdateHostingerPluginRequest.md)|  | 
 
@@ -1377,7 +1380,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    username = 'u123456789' # str | 
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     software = '1232456789' # str | WordPress installation (software) identifier
     word_press_v1_plugins_update_plugins_request = hostinger_api.WordPressV1PluginsUpdatePluginsRequest() # WordPressV1PluginsUpdatePluginsRequest | 
 
@@ -1397,7 +1400,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username** | **str**|  | 
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **software** | **str**| WordPress installation (software) identifier | 
  **word_press_v1_plugins_update_plugins_request** | [**WordPressV1PluginsUpdatePluginsRequest**](WordPressV1PluginsUpdatePluginsRequest.md)|  | 
 

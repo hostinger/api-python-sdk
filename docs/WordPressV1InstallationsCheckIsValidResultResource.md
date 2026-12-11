@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **software_id** | **str** | WordPress installation (software) identifier | [optional] 
-**is_valid** | **bool** | Whether the WordPress installation is valid and working correctly | [optional] 
+**is_valid** | **bool** | Whether WordPress core is intact: its files are present and WordPress loads with plugins and themes skipped. An error in a plugin or theme does not make it false. | [optional] 
 
 ## Example
 

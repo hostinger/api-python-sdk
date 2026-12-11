@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**deploy_static_site_archive_v1**](HostingWebsitesApi.md#deploy_static_site_archive_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/deploy | Deploy static site archive
 [**deploy_static_site_archive_v2**](HostingWebsitesApi.md#deploy_static_site_archive_v2) | **POST** /api/hosting/v2/accounts/{username}/websites/{domain}/deploy | Deploy static site archive
 [**generate_website_images_v1**](HostingWebsitesApi.md#generate_website_images_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate | Generate website images
+[**get_website_error_logs_v1**](HostingWebsitesApi.md#get_website_error_logs_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs | Get website error logs
 [**get_website_image_generation_result_v1**](HostingWebsitesApi.md#get_website_image_generation_result_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} | Get website image generation result
 [**list_website_setups_v1**](HostingWebsitesApi.md#list_website_setups_v1) | **GET** /api/hosting/v1/onboardings | List website setups
 [**list_websites_v1**](HostingWebsitesApi.md#list_websites_v1) | **GET** /api/hosting/v1/websites | List websites
@@ -488,6 +489,90 @@ Name | Type | Description  | Notes
 **404** | Error response |  -  |
 **409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
 **429** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_website_error_logs_v1**
+> HostingV1WebsitesErrorLogsResource get_website_error_logs_v1(username, domain, limit=limit)
+
+Get website error logs
+
+Returns the most recent lines of the website's web server error log, such as PHP errors and
+failed requests, most recent last. Use it to find out why a website answers with an error,
+for example HTTP 500.
+
+`limit` counts lines, and one PHP fatal error takes four of them. A website with nothing
+logged returns an empty `logs` list. PHP errors are logged only while the `log_errors` PHP
+option of the website is on; turn it on by sending `{"options": {"log_errors": "On"}}` to
+PATCH /api/hosting/v1/accounts/{username}/websites/{domain}/php/options.
+
+Lines are returned as logged and can hold visitor IP addresses and request paths.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_v1_websites_error_logs_resource import HostingV1WebsitesErrorLogsResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HostingWebsitesApi(api_client)
+    username = 'u123456789' # str | 
+    domain = 'mydomain.tld' # str | Domain name
+    limit = 100 # int | How many of the most recent lines to return. (optional) (default to 100)
+
+    try:
+        # Get website error logs
+        api_response = api_instance.get_website_error_logs_v1(username, domain, limit=limit)
+        print("The response of HostingWebsitesApi->get_website_error_logs_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostingWebsitesApi->get_website_error_logs_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**|  | 
+ **domain** | **str**| Domain name | 
+ **limit** | **int**| How many of the most recent lines to return. | [optional] [default to 100]
+
+### Return type
+
+[**HostingV1WebsitesErrorLogsResource**](HostingV1WebsitesErrorLogsResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

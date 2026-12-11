@@ -13,7 +13,9 @@ Method | HTTP request | Description
 [**install_word_press_v1**](WordPressInstallationsApi.md#install_word_press_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/installations | Install WordPress
 [**list_available_word_press_core_updates_v1**](WordPressInstallationsApi.md#list_available_word_press_core_updates_v1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/updates | List available WordPress core updates
 [**list_word_press_installations_v1**](WordPressInstallationsApi.md#list_word_press_installations_v1) | **GET** /api/hosting/v1/wordpress/installations | List WordPress installations
+[**reset_word_press_site_urlv1**](WordPressInstallationsApi.md#reset_word_press_site_urlv1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset | Reset WordPress site URL
 [**show_word_press_core_version_v1**](WordPressInstallationsApi.md#show_word_press_core_version_v1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/version | Show WordPress core version
+[**show_word_press_site_urlv1**](WordPressInstallationsApi.md#show_word_press_site_urlv1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url | Show WordPress site URL
 [**update_word_press_core_v1**](WordPressInstallationsApi.md#update_word_press_core_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/update | Update WordPress core
 
 
@@ -773,6 +775,98 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **reset_word_press_site_urlv1**
+> CommonSuccessEmptyResource reset_word_press_site_urlv1(username, software)
+
+Reset WordPress site URL
+
+Resets the site URL of the WordPress installation: `site_url` and `home` are set to the
+domain and directory the installation is registered on. Use it when the site still links to
+another domain, for example after a domain change or a migration. It cannot be undone, so do
+not reset a site that is deliberately served from another domain. A disabled (suspended)
+account is refused.
+
+When the old address is on another domain, it is also replaced across the database of the
+site. When the old address is on the domain of the installation and only its directory
+differs, the database content is left as it is. Nothing changes when neither of the two
+values is a valid URL.
+
+The request is accepted and the reset runs afterwards; no result is returned. Confirm it
+after a minute or two with GET /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url:
+`site_url` and `home` then hold the domain and directory of the installation. If they have
+not changed after a few minutes, the reset did not apply and can be run again. That
+operation confirms the two values only: the database content is replaced after them and the
+outcome of that replacement is not reported.
+
+Provide the WordPress installation (software) identifier in the path. It can be obtained
+from GET /api/hosting/v1/wordpress/installations (the `id` field).
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.common_success_empty_resource import CommonSuccessEmptyResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.WordPressInstallationsApi(api_client)
+    username = 'u123456789' # str | 
+    software = '1232456789' # str | WordPress installation (software) identifier
+
+    try:
+        # Reset WordPress site URL
+        api_response = api_instance.reset_word_press_site_urlv1(username, software)
+        print("The response of WordPressInstallationsApi->reset_word_press_site_urlv1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling WordPressInstallationsApi->reset_word_press_site_urlv1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**|  | 
+ **software** | **str**| WordPress installation (software) identifier | 
+
+### Return type
+
+[**CommonSuccessEmptyResource**](CommonSuccessEmptyResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success empty response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **show_word_press_core_version_v1**
 > WordPressV1InstallationsVersionResource show_word_press_core_version_v1(username, software)
 
@@ -829,6 +923,84 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**WordPressV1InstallationsVersionResource**](WordPressV1InstallationsVersionResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **show_word_press_site_urlv1**
+> WordPressV1InstallationsSiteUrlResource show_word_press_site_urlv1(username, software)
+
+Show WordPress site URL
+
+Returns the addresses the WordPress installation is set to use: `site_url` and `home`.
+Compare both with the domain of the installation to find one that still points to another
+domain, for example after a domain change or a migration. Such an installation can be reset
+with POST /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset.
+
+Provide the WordPress installation (software) identifier in the path. It can be obtained
+from GET /api/hosting/v1/wordpress/installations (the `id` field).
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.word_press_v1_installations_site_url_resource import WordPressV1InstallationsSiteUrlResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.WordPressInstallationsApi(api_client)
+    username = 'u123456789' # str | 
+    software = '1232456789' # str | WordPress installation (software) identifier
+
+    try:
+        # Show WordPress site URL
+        api_response = api_instance.show_word_press_site_urlv1(username, software)
+        print("The response of WordPressInstallationsApi->show_word_press_site_urlv1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling WordPressInstallationsApi->show_word_press_site_urlv1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**|  | 
+ **software** | **str**| WordPress installation (software) identifier | 
+
+### Return type
+
+[**WordPressV1InstallationsSiteUrlResource**](WordPressV1InstallationsSiteUrlResource.md)
 
 ### Authorization
 

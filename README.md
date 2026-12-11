@@ -266,6 +266,7 @@ Class | Method | HTTP request | Description
 *HostingBackupsApi* | [**create_account_backup_v1**](docs/HostingBackupsApi.md#create_account_backup_v1) | **POST** /api/hosting/v1/accounts/{username}/backups | Create account backup
 *HostingBackupsApi* | [**list_account_backup_requests_v1**](docs/HostingBackupsApi.md#list_account_backup_requests_v1) | **GET** /api/hosting/v1/accounts/{username}/backups/requests | List account backup requests
 *HostingBackupsApi* | [**list_account_backup_restores_v1**](docs/HostingBackupsApi.md#list_account_backup_restores_v1) | **GET** /api/hosting/v1/accounts/{username}/backups/restores | List account backup restores
+*HostingBackupsApi* | [**list_backup_snapshots_v1**](docs/HostingBackupsApi.md#list_backup_snapshots_v1) | **GET** /api/hosting/v1/accounts/{username}/backups/snapshots | List backup snapshots
 *HostingCDNApi* | [**disable_cdnv1**](docs/HostingCDNApi.md#disable_cdnv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/disable | Disable CDN
 *HostingCDNApi* | [**enable_cdnv1**](docs/HostingCDNApi.md#enable_cdnv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/enable | Enable CDN
 *HostingCDNApi* | [**get_cdn_status_v1**](docs/HostingCDNApi.md#get_cdn_status_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/cdn/status | Get CDN status
@@ -314,6 +315,8 @@ Class | Method | HTTP request | Description
 *HostingGitApi* | [**update_git_auto_deployment_settings_v1**](docs/HostingGitApi.md#update_git_auto_deployment_settings_v1) | **PUT** /api/hosting/v1/accounts/{username}/websites/{domain}/git/auto-deployments/settings | Update Git auto-deployment settings
 *HostingHeadlessApi* | [**submit_headless_build_report_v1**](docs/HostingHeadlessApi.md#submit_headless_build_report_v1) | **POST** /api/hosting/v1/headless/agent-reports | Submit headless build report
 *HostingJobsApi* | [**get_job_status_v1**](docs/HostingJobsApi.md#get_job_status_v1) | **GET** /api/hosting/v1/jobs/{job_id} | Get job status
+*HostingMalwareApi* | [**list_malware_files_v1**](docs/HostingMalwareApi.md#list_malware_files_v1) | **GET** /api/hosting/v1/accounts/{username}/malware/files | List malware files
+*HostingMalwareApi* | [**show_malware_scan_overview_v1**](docs/HostingMalwareApi.md#show_malware_scan_overview_v1) | **GET** /api/hosting/v1/accounts/{username}/malware/overview | Show malware scan overview
 *HostingNodeJSApi* | [**analyse_failed_node_js_build_v1**](docs/HostingNodeJSApi.md#analyse_failed_node_js_build_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/builds/{uuid}/analysis | Analyse failed Node.js build
 *HostingNodeJSApi* | [**clear_node_js_runtime_logs_v1**](docs/HostingNodeJSApi.md#clear_node_js_runtime_logs_v1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/runtime-logs | Clear Node.js runtime logs
 *HostingNodeJSApi* | [**get_node_js_build_details_v1**](docs/HostingNodeJSApi.md#get_node_js_build_details_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/nodejs/builds/{uuid} | Get Node.js build details
@@ -356,6 +359,7 @@ Class | Method | HTTP request | Description
 *HostingWebsitesApi* | [**deploy_static_site_archive_v1**](docs/HostingWebsitesApi.md#deploy_static_site_archive_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/deploy | Deploy static site archive
 *HostingWebsitesApi* | [**deploy_static_site_archive_v2**](docs/HostingWebsitesApi.md#deploy_static_site_archive_v2) | **POST** /api/hosting/v2/accounts/{username}/websites/{domain}/deploy | Deploy static site archive
 *HostingWebsitesApi* | [**generate_website_images_v1**](docs/HostingWebsitesApi.md#generate_website_images_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/content/images/generate | Generate website images
+*HostingWebsitesApi* | [**get_website_error_logs_v1**](docs/HostingWebsitesApi.md#get_website_error_logs_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/error-logs | Get website error logs
 *HostingWebsitesApi* | [**get_website_image_generation_result_v1**](docs/HostingWebsitesApi.md#get_website_image_generation_result_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/content/generations/{generation_id} | Get website image generation result
 *HostingWebsitesApi* | [**list_website_setups_v1**](docs/HostingWebsitesApi.md#list_website_setups_v1) | **GET** /api/hosting/v1/onboardings | List website setups
 *HostingWebsitesApi* | [**list_websites_v1**](docs/HostingWebsitesApi.md#list_websites_v1) | **GET** /api/hosting/v1/websites | List websites
@@ -592,7 +596,9 @@ Class | Method | HTTP request | Description
 *WordPressInstallationsApi* | [**install_word_press_v1**](docs/WordPressInstallationsApi.md#install_word_press_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/installations | Install WordPress
 *WordPressInstallationsApi* | [**list_available_word_press_core_updates_v1**](docs/WordPressInstallationsApi.md#list_available_word_press_core_updates_v1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/updates | List available WordPress core updates
 *WordPressInstallationsApi* | [**list_word_press_installations_v1**](docs/WordPressInstallationsApi.md#list_word_press_installations_v1) | **GET** /api/hosting/v1/wordpress/installations | List WordPress installations
+*WordPressInstallationsApi* | [**reset_word_press_site_urlv1**](docs/WordPressInstallationsApi.md#reset_word_press_site_urlv1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url/reset | Reset WordPress site URL
 *WordPressInstallationsApi* | [**show_word_press_core_version_v1**](docs/WordPressInstallationsApi.md#show_word_press_core_version_v1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/version | Show WordPress core version
+*WordPressInstallationsApi* | [**show_word_press_site_urlv1**](docs/WordPressInstallationsApi.md#show_word_press_site_urlv1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/site-url | Show WordPress site URL
 *WordPressInstallationsApi* | [**update_word_press_core_v1**](docs/WordPressInstallationsApi.md#update_word_press_core_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/update | Update WordPress core
 *WordPressLiteSpeedCacheApi* | [**purge_lite_speed_cache_v1**](docs/WordPressLiteSpeedCacheApi.md#purge_lite_speed_cache_v1) | **POST** /api/hosting/v1/accounts/{username}/wordpress/{software}/litespeed-cache/purge | Purge LiteSpeed Cache
 *WordPressLiteSpeedCacheApi* | [**show_lite_speed_cache_status_v1**](docs/WordPressLiteSpeedCacheApi.md#show_lite_speed_cache_status_v1) | **GET** /api/hosting/v1/accounts/{username}/wordpress/{software}/litespeed-cache/status | Show LiteSpeed Cache status
@@ -922,6 +928,7 @@ Class | Method | HTTP request | Description
  - [HorizonsV1WebsitesWebsiteUrlResource](docs/HorizonsV1WebsitesWebsiteUrlResource.md)
  - [HostingListAccountDatabasesV1200Response](docs/HostingListAccountDatabasesV1200Response.md)
  - [HostingListGitAutoDeploymentsV1200Response](docs/HostingListGitAutoDeploymentsV1200Response.md)
+ - [HostingListMalwareFilesV1200Response](docs/HostingListMalwareFilesV1200Response.md)
  - [HostingListNodeJSBuildsV1200Response](docs/HostingListNodeJSBuildsV1200Response.md)
  - [HostingListOrdersV1200Response](docs/HostingListOrdersV1200Response.md)
  - [HostingListServiceNoticesV1200Response](docs/HostingListServiceNoticesV1200Response.md)
@@ -930,6 +937,7 @@ Class | Method | HTTP request | Description
  - [HostingV1BackupsBackupRequestResource](docs/HostingV1BackupsBackupRequestResource.md)
  - [HostingV1BackupsBackupRestoreResource](docs/HostingV1BackupsBackupRestoreResource.md)
  - [HostingV1BackupsBackupRestoreStepResource](docs/HostingV1BackupsBackupRestoreStepResource.md)
+ - [HostingV1BackupsBackupSnapshotResource](docs/HostingV1BackupsBackupSnapshotResource.md)
  - [HostingV1CacheCacheStatusResource](docs/HostingV1CacheCacheStatusResource.md)
  - [HostingV1CacheToggleCacheRequest](docs/HostingV1CacheToggleCacheRequest.md)
  - [HostingV1CacheToggleCachelessModeRequest](docs/HostingV1CacheToggleCachelessModeRequest.md)
@@ -988,6 +996,8 @@ Class | Method | HTTP request | Description
  - [HostingV1JobsAcceptedJobResource](docs/HostingV1JobsAcceptedJobResource.md)
  - [HostingV1JobsJobResource](docs/HostingV1JobsJobResource.md)
  - [HostingV1JobsJobResourceError](docs/HostingV1JobsJobResourceError.md)
+ - [HostingV1MalwareMalwareFileResource](docs/HostingV1MalwareMalwareFileResource.md)
+ - [HostingV1MalwareMalwareOverviewResource](docs/HostingV1MalwareMalwareOverviewResource.md)
  - [HostingV1NodeJsBuildAnalysisResource](docs/HostingV1NodeJsBuildAnalysisResource.md)
  - [HostingV1NodeJsBuildLogsResource](docs/HostingV1NodeJsBuildLogsResource.md)
  - [HostingV1NodeJsBuildOptionsResource](docs/HostingV1NodeJsBuildOptionsResource.md)
@@ -1037,6 +1047,7 @@ Class | Method | HTTP request | Description
  - [HostingV1SslToggleHttpsRedirectRequest](docs/HostingV1SslToggleHttpsRedirectRequest.md)
  - [HostingV1WebsitesCreateWebsiteRequest](docs/HostingV1WebsitesCreateWebsiteRequest.md)
  - [HostingV1WebsitesDeployArchiveRequest](docs/HostingV1WebsitesDeployArchiveRequest.md)
+ - [HostingV1WebsitesErrorLogsResource](docs/HostingV1WebsitesErrorLogsResource.md)
  - [HostingV1WebsitesWebsiteResource](docs/HostingV1WebsitesWebsiteResource.md)
  - [InlineObject](docs/InlineObject.md)
  - [InlineObject1](docs/InlineObject1.md)
@@ -1297,6 +1308,7 @@ Class | Method | HTTP request | Description
  - [WordPressV1InstallationsInstallWordPressRequestCredentials](docs/WordPressV1InstallationsInstallWordPressRequestCredentials.md)
  - [WordPressV1InstallationsInstallWordPressRequestDatabase](docs/WordPressV1InstallationsInstallWordPressRequestDatabase.md)
  - [WordPressV1InstallationsJwtTokenResource](docs/WordPressV1InstallationsJwtTokenResource.md)
+ - [WordPressV1InstallationsSiteUrlResource](docs/WordPressV1InstallationsSiteUrlResource.md)
  - [WordPressV1InstallationsUpdateInstallationRequest](docs/WordPressV1InstallationsUpdateInstallationRequest.md)
  - [WordPressV1InstallationsUpdateResource](docs/WordPressV1InstallationsUpdateResource.md)
  - [WordPressV1InstallationsVersionResource](docs/WordPressV1InstallationsVersionResource.md)

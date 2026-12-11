@@ -61,6 +61,7 @@ from hostinger_api.api.hosting_files_api import HostingFilesApi
 from hostinger_api.api.hosting_git_api import HostingGitApi
 from hostinger_api.api.hosting_headless_api import HostingHeadlessApi
 from hostinger_api.api.hosting_jobs_api import HostingJobsApi
+from hostinger_api.api.hosting_malware_api import HostingMalwareApi
 from hostinger_api.api.hosting_node_js_api import HostingNodeJSApi
 from hostinger_api.api.hosting_orders_api import HostingOrdersApi
 from hostinger_api.api.hosting_php_api import HostingPHPApi

@@ -146,8 +146,10 @@ Class | Method | HTTP request | Description
 *BillingPromotionsApi* | [**get_claimable_promotion_list_v1**](docs/BillingPromotionsApi.md#get_claimable_promotion_list_v1) | **GET** /api/billing/v1/promotions | Get claimable promotion list
 *BillingSubscriptionsApi* | [**disable_auto_renewal_v1**](docs/BillingSubscriptionsApi.md#disable_auto_renewal_v1) | **DELETE** /api/billing/v1/subscriptions/{subscriptionId}/auto-renewal/disable | Disable auto-renewal
 *BillingSubscriptionsApi* | [**enable_auto_renewal_v1**](docs/BillingSubscriptionsApi.md#enable_auto_renewal_v1) | **PATCH** /api/billing/v1/subscriptions/{subscriptionId}/auto-renewal/enable | Enable auto-renewal
+*BillingSubscriptionsApi* | [**estimate_subscription_upgrade_v1**](docs/BillingSubscriptionsApi.md#estimate_subscription_upgrade_v1) | **POST** /api/billing/v1/subscriptions/{subscriptionId}/upgrade/estimate | Estimate subscription upgrade
 *BillingSubscriptionsApi* | [**get_subscription_list_v1**](docs/BillingSubscriptionsApi.md#get_subscription_list_v1) | **GET** /api/billing/v1/subscriptions | Get subscription list
 *BillingSubscriptionsApi* | [**renew_subscription_v1**](docs/BillingSubscriptionsApi.md#renew_subscription_v1) | **POST** /api/billing/v1/subscriptions/{subscriptionId}/renew | Renew subscription
+*BillingSubscriptionsApi* | [**upgrade_subscription_v1**](docs/BillingSubscriptionsApi.md#upgrade_subscription_v1) | **POST** /api/billing/v1/subscriptions/{subscriptionId}/upgrade | Upgrade subscription
 *DNSPropagationApi* | [**check_dns_record_propagation_v1**](docs/DNSPropagationApi.md#check_dns_record_propagation_v1) | **GET** /api/dns/v1/propagation/{domain}/{type} | Check DNS record propagation
 *DNSSnapshotApi* | [**get_dns_snapshot_list_v1**](docs/DNSSnapshotApi.md#get_dns_snapshot_list_v1) | **GET** /api/dns/v1/snapshots/{domain} | Get DNS snapshot list
 *DNSSnapshotApi* | [**get_dns_snapshot_v1**](docs/DNSSnapshotApi.md#get_dns_snapshot_v1) | **GET** /api/dns/v1/snapshots/{domain}/{snapshotId} | Get DNS snapshot
@@ -787,7 +789,11 @@ Class | Method | HTTP request | Description
  - [BillingV1SubscriptionCancelRequest](docs/BillingV1SubscriptionCancelRequest.md)
  - [BillingV1SubscriptionRenewalRenewRequest](docs/BillingV1SubscriptionRenewalRenewRequest.md)
  - [BillingV1SubscriptionSubscriptionResource](docs/BillingV1SubscriptionSubscriptionResource.md)
+ - [BillingV1SubscriptionSubscriptionUpgradePriceResource](docs/BillingV1SubscriptionSubscriptionUpgradePriceResource.md)
  - [BillingV1SubscriptionTrialSubscriptionResource](docs/BillingV1SubscriptionTrialSubscriptionResource.md)
+ - [BillingV1SubscriptionUpgradeEstimateRequest](docs/BillingV1SubscriptionUpgradeEstimateRequest.md)
+ - [BillingV1SubscriptionUpgradeUpgradeEstimateResource](docs/BillingV1SubscriptionUpgradeUpgradeEstimateResource.md)
+ - [BillingV1SubscriptionUpgradeUpgradeRequest](docs/BillingV1SubscriptionUpgradeUpgradeRequest.md)
  - [CommonSchemaPaginationMetaSchema](docs/CommonSchemaPaginationMetaSchema.md)
  - [CommonSuccessEmptyResource](docs/CommonSuccessEmptyResource.md)
  - [DNSV1PropagationAuthoritativeAnswerResource](docs/DNSV1PropagationAuthoritativeAnswerResource.md)

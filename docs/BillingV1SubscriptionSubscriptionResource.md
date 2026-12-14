@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **created_at** | **datetime** |  | [optional] 
 **expires_at** | **datetime** | Final date when the subscription will be or was cancelled and expire. Set when a cancellation is scheduled (e.g. after auto-renewal is disabled) or the subscription is already cancelled; &#x60;null&#x60; otherwise. | [optional] 
 **next_billing_at** | **datetime** | Date when the next charge will happen while the subscription is auto-renewing. Only relevant when &#x60;is_auto_renewed&#x60; is &#x60;true&#x60;; ignore it otherwise. | [optional] 
+**upgrade_prices** | [**List[BillingV1SubscriptionSubscriptionUpgradePriceResource]**](BillingV1SubscriptionSubscriptionUpgradePriceResource.md) | Plans the subscription can be upgraded to, with their upgrade prices. Empty when there is nothing to upgrade to. A cancelled subscription may still list plans, but upgrading it is rejected. | [optional] 
 
 ## Example
 

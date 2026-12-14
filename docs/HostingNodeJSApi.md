@@ -595,9 +595,9 @@ Name | Type | Description  | Notes
 Get Node.js runtime logs
 
 Returns the Node.js application's runtime console log entries, oldest first, each with
-timestamp, level and message. On the first call send `period` (`1h`, `1d`, `1w` or `1m`)
-and optionally `levels` and `limit` (1-5000, default 1000); when more entries match than
-`limit`, the newest are kept.
+timestamp, level and message. On the first call optionally send `period` (`1h`, `1d`, `1w`
+or `1m`; the last day is returned when it is omitted), `levels` and `limit` (1-5000, default
+1000); when more entries match than `limit`, the newest are kept.
 
 To poll for new entries send `total_lines + 1` from the previous response as `from_line`
 and omit `period`; `period` and `from_line` cannot be combined. Lines that are not JSON
@@ -628,10 +628,10 @@ with hostinger_api.ApiClient(configuration) as api_client:
     api_instance = hostinger_api.HostingNodeJSApi(api_client)
     username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     domain = 'mydomain.tld' # str | Domain name
-    period = '1h' # str | Time window for the first fetch. Required when `from_line` is not sent. (optional)
+    period = '1h' # str | Time window for the first fetch: `1h`, `1d`, `1w` or `1m`. Optional: when neither `period` nor `from_line` is sent, `1d` is used. Cannot be combined with `from_line`. (optional)
     from_line = 5042 # int | 1-based line of the log file to start from. For polling send `total_lines + 1` from the previous response. Cannot be combined with `period`. (optional)
     limit = 1000 # int | Maximum number of log entries to return. When more entries match, the newest are kept. (optional) (default to 1000)
-    levels = ['[\"ERROR\",\"WARN\"]'] # List[str] | Return only entries with these log levels, sent as a comma-separated list, e.g. ERROR,WARN. Matching runs on the raw log line, so entries written with numeric levels (for example by pino) are excluded while this filter is set. (optional)
+    levels = ['[\"ERROR\",\"WARN\"]'] # List[str] | Return only entries with these log levels, sent as a comma-separated list, e.g. ERROR,WARN. Level names are case-insensitive. Matching runs on the raw log line, so entries written with numeric levels (for example by pino) are excluded while this filter is set. (optional)
 
     try:
         # Get Node.js runtime logs
@@ -651,10 +651,10 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **domain** | **str**| Domain name | 
- **period** | **str**| Time window for the first fetch. Required when &#x60;from_line&#x60; is not sent. | [optional] 
+ **period** | **str**| Time window for the first fetch: &#x60;1h&#x60;, &#x60;1d&#x60;, &#x60;1w&#x60; or &#x60;1m&#x60;. Optional: when neither &#x60;period&#x60; nor &#x60;from_line&#x60; is sent, &#x60;1d&#x60; is used. Cannot be combined with &#x60;from_line&#x60;. | [optional] 
  **from_line** | **int**| 1-based line of the log file to start from. For polling send &#x60;total_lines + 1&#x60; from the previous response. Cannot be combined with &#x60;period&#x60;. | [optional] 
  **limit** | **int**| Maximum number of log entries to return. When more entries match, the newest are kept. | [optional] [default to 1000]
- **levels** | [**List[str]**](str.md)| Return only entries with these log levels, sent as a comma-separated list, e.g. ERROR,WARN. Matching runs on the raw log line, so entries written with numeric levels (for example by pino) are excluded while this filter is set. | [optional] 
+ **levels** | [**List[str]**](str.md)| Return only entries with these log levels, sent as a comma-separated list, e.g. ERROR,WARN. Level names are case-insensitive. Matching runs on the raw log line, so entries written with numeric levels (for example by pino) are excluded while this filter is set. | [optional] 
 
 ### Return type
 

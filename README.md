@@ -225,8 +225,11 @@ Class | Method | HTTP request | Description
 *EcommerceOrdersApi* | [**retrieve_an_order_v1**](docs/EcommerceOrdersApi.md#retrieve_an_order_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/orders/{order_id} | Retrieve an order
 *EcommerceOrdersApi* | [**update_order_tracking_v1**](docs/EcommerceOrdersApi.md#update_order_tracking_v1) | **PUT** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking | Update order tracking
 *EcommercePaymentsApi* | [**create_a_payment_provider_connect_link_v1**](docs/EcommercePaymentsApi.md#create_a_payment_provider_connect_link_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/payment-providers/{provider_id}/connect-link | Create a payment provider connect link
+*EcommercePaymentsApi* | [**disable_test_payment_method_v1**](docs/EcommercePaymentsApi.md#disable_test_payment_method_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/payment-methods/test | Disable test payment method
 *EcommercePaymentsApi* | [**enable_manual_payment_method_v1**](docs/EcommercePaymentsApi.md#enable_manual_payment_method_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/payment-methods/manual | Enable manual payment method
 *EcommercePaymentsApi* | [**list_store_payment_providers_v1**](docs/EcommercePaymentsApi.md#list_store_payment_providers_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/payment-providers | List store payment providers
+*EcommercePaymentsApi* | [**remove_a_payment_method_v1**](docs/EcommercePaymentsApi.md#remove_a_payment_method_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} | Remove a payment method
+*EcommercePaymentsApi* | [**update_a_payment_method_v1**](docs/EcommercePaymentsApi.md#update_a_payment_method_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/payment-providers/{store_payment_provider_id} | Update a payment method
 *EcommerceProductVariantsApi* | [**create_a_product_variant_v1**](docs/EcommerceProductVariantsApi.md#create_a_product_variant_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants | Create a product variant
 *EcommerceProductVariantsApi* | [**delete_a_product_variant_v1**](docs/EcommerceProductVariantsApi.md#delete_a_product_variant_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/{variant_id} | Delete a product variant
 *EcommerceProductVariantsApi* | [**list_product_variants_v1**](docs/EcommerceProductVariantsApi.md#list_product_variants_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants | List product variants
@@ -891,10 +894,19 @@ Class | Method | HTTP request | Description
  - [EcommerceV1PaymentManualPaymentResourcePaymentMethod](docs/EcommerceV1PaymentManualPaymentResourcePaymentMethod.md)
  - [EcommerceV1PaymentProviderPaymentProviderConnectLinkResource](docs/EcommerceV1PaymentProviderPaymentProviderConnectLinkResource.md)
  - [EcommerceV1PaymentProviderPaymentProviderConnectLinkResourceData](docs/EcommerceV1PaymentProviderPaymentProviderConnectLinkResourceData.md)
+ - [EcommerceV1PaymentProviderPaymentProviderDeletedResource](docs/EcommerceV1PaymentProviderPaymentProviderDeletedResource.md)
+ - [EcommerceV1PaymentProviderPaymentProviderDeletedResourceData](docs/EcommerceV1PaymentProviderPaymentProviderDeletedResourceData.md)
  - [EcommerceV1PaymentProviderPaymentProviderListResource](docs/EcommerceV1PaymentProviderPaymentProviderListResource.md)
  - [EcommerceV1PaymentProviderPaymentProviderListResourceData](docs/EcommerceV1PaymentProviderPaymentProviderListResourceData.md)
  - [EcommerceV1PaymentProviderPaymentProviderListResourceDataAvailableInner](docs/EcommerceV1PaymentProviderPaymentProviderListResourceDataAvailableInner.md)
  - [EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedInner](docs/EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedInner.md)
+ - [EcommerceV1PaymentProviderPaymentProviderUpdateResource](docs/EcommerceV1PaymentProviderPaymentProviderUpdateResource.md)
+ - [EcommerceV1PaymentProviderPaymentProviderUpdateResourceData](docs/EcommerceV1PaymentProviderPaymentProviderUpdateResourceData.md)
+ - [EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePay](docs/EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataApplePay.md)
+ - [EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProvider](docs/EcommerceV1PaymentProviderPaymentProviderUpdateResourceDataPaymentProvider.md)
+ - [EcommerceV1PaymentProviderUpdateRequest](docs/EcommerceV1PaymentProviderUpdateRequest.md)
+ - [EcommerceV1PaymentTestPaymentResource](docs/EcommerceV1PaymentTestPaymentResource.md)
+ - [EcommerceV1PaymentTestPaymentResourcePaymentMethod](docs/EcommerceV1PaymentTestPaymentResourcePaymentMethod.md)
  - [EcommerceV1PrintfulPrintfulConnectionResource](docs/EcommerceV1PrintfulPrintfulConnectionResource.md)
  - [EcommerceV1PrintfulPrintfulConnectionResourceConnectionsInner](docs/EcommerceV1PrintfulPrintfulConnectionResourceConnectionsInner.md)
  - [EcommerceV1PrintfulPrintfulDisconnectResource](docs/EcommerceV1PrintfulPrintfulDisconnectResource.md)

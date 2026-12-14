@@ -215,9 +215,15 @@ Class | Method | HTTP request | Description
 *EcommerceIntegrationsApi* | [**sync_products_from_printful_v1**](docs/EcommerceIntegrationsApi.md#sync_products_from_printful_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/integrations/printful/sync | Sync products from Printful
 *EcommerceMiscellaneousApi* | [**get_custom_storefront_setup_instructions_v1**](docs/EcommerceMiscellaneousApi.md#get_custom_storefront_setup_instructions_v1) | **GET** /api/ecommerce/v1/miscellaneous/custom-storefront-instructions | Get custom storefront setup instructions
 *EcommerceOrdersApi* | [**cancel_an_order_v1**](docs/EcommerceOrdersApi.md#cancel_an_order_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/cancel | Cancel an order
+*EcommerceOrdersApi* | [**create_order_downloads_link_v1**](docs/EcommerceOrdersApi.md#create_order_downloads_link_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/downloads-link | Create order downloads link
+*EcommerceOrdersApi* | [**email_invoice_archive_v1**](docs/EcommerceOrdersApi.md#email_invoice_archive_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/invoices/exports | Email invoice archive
 *EcommerceOrdersApi* | [**fulfil_an_order_v1**](docs/EcommerceOrdersApi.md#fulfil_an_order_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/fulfill | Fulfil an order
+*EcommerceOrdersApi* | [**list_order_invoices_v1**](docs/EcommerceOrdersApi.md#list_order_invoices_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/invoices | List order invoices
 *EcommerceOrdersApi* | [**list_store_orders_v1**](docs/EcommerceOrdersApi.md#list_store_orders_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/orders | List store orders
+*EcommerceOrdersApi* | [**mark_an_order_as_refunded_v1**](docs/EcommerceOrdersApi.md#mark_an_order_as_refunded_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/mark-refunded | Mark an order as refunded
+*EcommerceOrdersApi* | [**resend_order_digital_products_email_v1**](docs/EcommerceOrdersApi.md#resend_order_digital_products_email_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/digital-email/resend | Resend order digital products email
 *EcommerceOrdersApi* | [**retrieve_an_order_v1**](docs/EcommerceOrdersApi.md#retrieve_an_order_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/orders/{order_id} | Retrieve an order
+*EcommerceOrdersApi* | [**update_order_tracking_v1**](docs/EcommerceOrdersApi.md#update_order_tracking_v1) | **PUT** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/tracking | Update order tracking
 *EcommercePaymentsApi* | [**create_a_payment_provider_connect_link_v1**](docs/EcommercePaymentsApi.md#create_a_payment_provider_connect_link_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/payment-providers/{provider_id}/connect-link | Create a payment provider connect link
 *EcommercePaymentsApi* | [**enable_manual_payment_method_v1**](docs/EcommercePaymentsApi.md#enable_manual_payment_method_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/payment-methods/manual | Enable manual payment method
 *EcommercePaymentsApi* | [**list_store_payment_providers_v1**](docs/EcommercePaymentsApi.md#list_store_payment_providers_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/payment-providers | List store payment providers
@@ -854,10 +860,13 @@ Class | Method | HTTP request | Description
  - [EcommerceV1DiscountCreateDiscountRequest](docs/EcommerceV1DiscountCreateDiscountRequest.md)
  - [EcommerceV1DiscountDiscountResource](docs/EcommerceV1DiscountDiscountResource.md)
  - [EcommerceV1DiscountDiscountResponseResource](docs/EcommerceV1DiscountDiscountResponseResource.md)
+ - [EcommerceV1InvoiceExportRequest](docs/EcommerceV1InvoiceExportRequest.md)
+ - [EcommerceV1InvoiceInvoiceExportResource](docs/EcommerceV1InvoiceInvoiceExportResource.md)
  - [EcommerceV1MiscellaneousCustomStorefrontInstructionsResource](docs/EcommerceV1MiscellaneousCustomStorefrontInstructionsResource.md)
  - [EcommerceV1OrderCancelRequest](docs/EcommerceV1OrderCancelRequest.md)
  - [EcommerceV1OrderFulfillRequest](docs/EcommerceV1OrderFulfillRequest.md)
  - [EcommerceV1OrderFulfillRequestItemsInner](docs/EcommerceV1OrderFulfillRequestItemsInner.md)
+ - [EcommerceV1OrderMarkRefundedRequest](docs/EcommerceV1OrderMarkRefundedRequest.md)
  - [EcommerceV1OrderOrderDetailResource](docs/EcommerceV1OrderOrderDetailResource.md)
  - [EcommerceV1OrderOrderDetailResourceBillingAddress](docs/EcommerceV1OrderOrderDetailResourceBillingAddress.md)
  - [EcommerceV1OrderOrderDetailResourceFulfillmentsInner](docs/EcommerceV1OrderOrderDetailResourceFulfillmentsInner.md)
@@ -865,10 +874,18 @@ Class | Method | HTTP request | Description
  - [EcommerceV1OrderOrderDetailResourceItemsInner](docs/EcommerceV1OrderOrderDetailResourceItemsInner.md)
  - [EcommerceV1OrderOrderDetailResourceShippingAddress](docs/EcommerceV1OrderOrderDetailResourceShippingAddress.md)
  - [EcommerceV1OrderOrderDetailResponseResource](docs/EcommerceV1OrderOrderDetailResponseResource.md)
+ - [EcommerceV1OrderOrderDigitalEmailResource](docs/EcommerceV1OrderOrderDigitalEmailResource.md)
+ - [EcommerceV1OrderOrderDigitalEmailResponseResource](docs/EcommerceV1OrderOrderDigitalEmailResponseResource.md)
+ - [EcommerceV1OrderOrderDownloadsLinkResource](docs/EcommerceV1OrderOrderDownloadsLinkResource.md)
+ - [EcommerceV1OrderOrderDownloadsLinkResponseResource](docs/EcommerceV1OrderOrderDownloadsLinkResponseResource.md)
+ - [EcommerceV1OrderOrderInvoiceListResource](docs/EcommerceV1OrderOrderInvoiceListResource.md)
+ - [EcommerceV1OrderOrderInvoiceResource](docs/EcommerceV1OrderOrderInvoiceResource.md)
  - [EcommerceV1OrderOrderMetadataResource](docs/EcommerceV1OrderOrderMetadataResource.md)
  - [EcommerceV1OrderOrderResource](docs/EcommerceV1OrderOrderResource.md)
  - [EcommerceV1OrderOrderResponseResource](docs/EcommerceV1OrderOrderResponseResource.md)
  - [EcommerceV1OrderOrderShippingMethodResource](docs/EcommerceV1OrderOrderShippingMethodResource.md)
+ - [EcommerceV1OrderUpdateTrackingRequest](docs/EcommerceV1OrderUpdateTrackingRequest.md)
+ - [EcommerceV1OrderUpdateTrackingRequestTrackingInner](docs/EcommerceV1OrderUpdateTrackingRequestTrackingInner.md)
  - [EcommerceV1PaymentEnableManualPaymentRequest](docs/EcommerceV1PaymentEnableManualPaymentRequest.md)
  - [EcommerceV1PaymentManualPaymentResource](docs/EcommerceV1PaymentManualPaymentResource.md)
  - [EcommerceV1PaymentManualPaymentResourcePaymentMethod](docs/EcommerceV1PaymentManualPaymentResourcePaymentMethod.md)

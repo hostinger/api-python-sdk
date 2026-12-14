@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "hostinger_api"
-version = "10.5.7"
+version = "10.5.8"
 description = "Hostinger API"
 authors = ["Hostinger <devs@hostinger.com>"]
 license = "MIT"

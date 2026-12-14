@@ -534,10 +534,16 @@ website, including a headless website that already has WordPress or a PocketBase
 backend, is rejected with 422. To replace a PocketBase backend with WordPress, delete
 it first with `Delete PocketBase backend`.
 
-Call GET /api/hosting/v1/wordpress/installations (`wordpress_installations_list`)
-filtered by username and domain before proceeding to check whether WordPress is
-already installed on the target domain/path. If WordPress already exists and
-`overwrite` is false (the default), the async job will fail.
+When `overwrite` is false (the default), the target directory (the document root,
+`directory` inside it, or `cms` for `type: headless`) must be empty: a directory
+holding any file other than Hostinger's placeholder `default.php` is rejected with
+422, with the error under `errors.directory`. A directory that does not exist yet
+counts as empty and is created by the install.
+
+WARNING: `overwrite: true` replaces the directory's existing files, including an
+existing WordPress site, and cannot be undone. Before sending it, check
+GET /api/hosting/v1/wordpress/installations (`wordpress_installations_list`)
+filtered by username and domain to make sure nothing there needs to be kept.
 
 This operation is asynchronous: a successful response only means the install
 job has been queued, not that WordPress is ready. Installation typically

@@ -225,11 +225,15 @@ Class | Method | HTTP request | Description
 *EcommerceProductVariantsApi* | [**delete_a_product_variant_v1**](docs/EcommerceProductVariantsApi.md#delete_a_product_variant_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/{variant_id} | Delete a product variant
 *EcommerceProductVariantsApi* | [**list_product_variants_v1**](docs/EcommerceProductVariantsApi.md#list_product_variants_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants | List product variants
 *EcommerceProductVariantsApi* | [**update_product_variants_in_batch_v1**](docs/EcommerceProductVariantsApi.md#update_product_variants_in_batch_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/variants/batch | Update product variants in batch
+*EcommerceProductsApi* | [**change_product_type_v1**](docs/EcommerceProductsApi.md#change_product_type_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/change-type | Change product type
 *EcommerceProductsApi* | [**create_a_product_image_upload_urlv1**](docs/EcommerceProductsApi.md#create_a_product_image_upload_urlv1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/images/upload-url | Create a product image upload URL
 *EcommerceProductsApi* | [**create_digital_product_v1**](docs/EcommerceProductsApi.md#create_digital_product_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/digital | Create digital product
 *EcommerceProductsApi* | [**create_physical_product_v1**](docs/EcommerceProductsApi.md#create_physical_product_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/physical | Create physical product
+*EcommerceProductsApi* | [**create_product_export_link_v1**](docs/EcommerceProductsApi.md#create_product_export_link_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/export-url | Create product export link
 *EcommerceProductsApi* | [**delete_a_product_v1**](docs/EcommerceProductsApi.md#delete_a_product_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/products/{product_id} | Delete a product
 *EcommerceProductsApi* | [**list_products_v1**](docs/EcommerceProductsApi.md#list_products_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/products | List products
+*EcommerceProductsApi* | [**preview_product_type_change_v1**](docs/EcommerceProductsApi.md#preview_product_type_change_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/change-type/preview | Preview product type change
+*EcommerceProductsApi* | [**sort_all_products_v1**](docs/EcommerceProductsApi.md#sort_all_products_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/orders/batch | Sort all products
 *EcommerceProductsApi* | [**update_a_product_v1**](docs/EcommerceProductsApi.md#update_a_product_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/products/{product_id} | Update a product
 *EcommerceProductsApi* | [**upload_and_attach_a_product_image_v1**](docs/EcommerceProductsApi.md#upload_and_attach_a_product_image_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/products/{product_id}/images | Upload and attach a product image
 *EcommerceSalesChannelsApi* | [**create_a_sales_channel_v1**](docs/EcommerceSalesChannelsApi.md#create_a_sales_channel_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/sales-channels | Create a sales channel
@@ -867,6 +871,7 @@ Class | Method | HTTP request | Description
  - [EcommerceV1PrintfulPrintfulProductSuggestionListResourceProductsInner](docs/EcommerceV1PrintfulPrintfulProductSuggestionListResourceProductsInner.md)
  - [EcommerceV1PrintfulPrintfulProductSuggestionListResourceProductsInnerColorsInner](docs/EcommerceV1PrintfulPrintfulProductSuggestionListResourceProductsInnerColorsInner.md)
  - [EcommerceV1PrintfulPrintfulSyncResource](docs/EcommerceV1PrintfulPrintfulSyncResource.md)
+ - [EcommerceV1ProductChangeProductTypeRequest](docs/EcommerceV1ProductChangeProductTypeRequest.md)
  - [EcommerceV1ProductCreateDigitalProductRequest](docs/EcommerceV1ProductCreateDigitalProductRequest.md)
  - [EcommerceV1ProductCreatePhysicalProductRequest](docs/EcommerceV1ProductCreatePhysicalProductRequest.md)
  - [EcommerceV1ProductCreatePhysicalProductRequestSeoSettings](docs/EcommerceV1ProductCreatePhysicalProductRequestSeoSettings.md)
@@ -874,6 +879,7 @@ Class | Method | HTTP request | Description
  - [EcommerceV1ProductProductCreationResourceProduct](docs/EcommerceV1ProductProductCreationResourceProduct.md)
  - [EcommerceV1ProductProductDeletedResource](docs/EcommerceV1ProductProductDeletedResource.md)
  - [EcommerceV1ProductProductDeletedResourceData](docs/EcommerceV1ProductProductDeletedResourceData.md)
+ - [EcommerceV1ProductProductExportUrlResource](docs/EcommerceV1ProductProductExportUrlResource.md)
  - [EcommerceV1ProductProductImageUploadResource](docs/EcommerceV1ProductProductImageUploadResource.md)
  - [EcommerceV1ProductProductImageUploadUrlResource](docs/EcommerceV1ProductProductImageUploadUrlResource.md)
  - [EcommerceV1ProductProductResource](docs/EcommerceV1ProductProductResource.md)
@@ -883,6 +889,14 @@ Class | Method | HTTP request | Description
  - [EcommerceV1ProductProductResourceVariantsInnerOptionsInner](docs/EcommerceV1ProductProductResourceVariantsInnerOptionsInner.md)
  - [EcommerceV1ProductProductResourceVariantsInnerPricesInner](docs/EcommerceV1ProductProductResourceVariantsInnerPricesInner.md)
  - [EcommerceV1ProductProductResponseResource](docs/EcommerceV1ProductProductResponseResource.md)
+ - [EcommerceV1ProductProductTypeChangePreviewResource](docs/EcommerceV1ProductProductTypeChangePreviewResource.md)
+ - [EcommerceV1ProductProductTypeChangePreviewResourceProductsInner](docs/EcommerceV1ProductProductTypeChangePreviewResourceProductsInner.md)
+ - [EcommerceV1ProductProductTypeChangePreviewResourceProductsInnerRemovedSalesChannelsInner](docs/EcommerceV1ProductProductTypeChangePreviewResourceProductsInnerRemovedSalesChannelsInner.md)
+ - [EcommerceV1ProductProductTypeChangeResource](docs/EcommerceV1ProductProductTypeChangeResource.md)
+ - [EcommerceV1ProductProductTypeChangeResourceProductsInner](docs/EcommerceV1ProductProductTypeChangeResourceProductsInner.md)
+ - [EcommerceV1ProductProductsSortResource](docs/EcommerceV1ProductProductsSortResource.md)
+ - [EcommerceV1ProductSortProductsRequest](docs/EcommerceV1ProductSortProductsRequest.md)
+ - [EcommerceV1ProductSortProductsRequestMovesInner](docs/EcommerceV1ProductSortProductsRequestMovesInner.md)
  - [EcommerceV1ProductUpdateRequest](docs/EcommerceV1ProductUpdateRequest.md)
  - [EcommerceV1ProductUpdateRequestCollectionChanges](docs/EcommerceV1ProductUpdateRequestCollectionChanges.md)
  - [EcommerceV1ProductUpdateRequestCollectionChangesAddInner](docs/EcommerceV1ProductUpdateRequestCollectionChangesAddInner.md)

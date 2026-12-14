@@ -45,6 +45,7 @@ from hostinger_api.api.ecommerce_products_api import EcommerceProductsApi
 from hostinger_api.api.ecommerce_sales_channels_api import EcommerceSalesChannelsApi
 from hostinger_api.api.ecommerce_shipping_api import EcommerceShippingApi
 from hostinger_api.api.ecommerce_stores_api import EcommerceStoresApi
+from hostinger_api.api.ecommerce_taxes_api import EcommerceTaxesApi
 from hostinger_api.api.ecommerce_webhooks_api import EcommerceWebhooksApi
 from hostinger_api.api.gpu_catalog_api import GPUCatalogApi
 from hostinger_api.api.gpu_exposed_services_api import GPUExposedServicesApi

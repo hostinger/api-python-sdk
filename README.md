@@ -236,6 +236,12 @@ Class | Method | HTTP request | Description
 *EcommerceStoresApi* | [**delete_store_v1**](docs/EcommerceStoresApi.md#delete_store_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id} | Delete store
 *EcommerceStoresApi* | [**get_store_metadata_v1**](docs/EcommerceStoresApi.md#get_store_metadata_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/metadata | Get store metadata
 *EcommerceStoresApi* | [**get_stores_v1**](docs/EcommerceStoresApi.md#get_stores_v1) | **GET** /api/ecommerce/v1/stores | Get stores
+*EcommerceTaxesApi* | [**create_a_tax_region_v1**](docs/EcommerceTaxesApi.md#create_a_tax_region_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/tax-regions | Create a tax region
+*EcommerceTaxesApi* | [**delete_a_tax_region_v1**](docs/EcommerceTaxesApi.md#delete_a_tax_region_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} | Delete a tax region
+*EcommerceTaxesApi* | [**list_tax_region_countries_v1**](docs/EcommerceTaxesApi.md#list_tax_region_countries_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/tax-regions/countries | List tax region countries
+*EcommerceTaxesApi* | [**list_tax_regions_v1**](docs/EcommerceTaxesApi.md#list_tax_regions_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/tax-regions | List tax regions
+*EcommerceTaxesApi* | [**set_a_tax_region_rate_v1**](docs/EcommerceTaxesApi.md#set_a_tax_region_rate_v1) | **PUT** /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id}/tax-rate | Set a tax region rate
+*EcommerceTaxesApi* | [**update_a_tax_region_v1**](docs/EcommerceTaxesApi.md#update_a_tax_region_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} | Update a tax region
 *EcommerceWebhooksApi* | [**create_an_ecommerce_webhook_v1**](docs/EcommerceWebhooksApi.md#create_an_ecommerce_webhook_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/webhooks | Create an ecommerce webhook
 *EcommerceWebhooksApi* | [**delete_an_ecommerce_webhook_v1**](docs/EcommerceWebhooksApi.md#delete_an_ecommerce_webhook_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id} | Delete an ecommerce webhook
 *EcommerceWebhooksApi* | [**get_an_ecommerce_webhook_delivery_v1**](docs/EcommerceWebhooksApi.md#get_an_ecommerce_webhook_delivery_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries/{delivery_id} | Get an ecommerce webhook delivery
@@ -891,6 +897,17 @@ Class | Method | HTTP request | Description
  - [EcommerceV1StoreStoreRequest](docs/EcommerceV1StoreStoreRequest.md)
  - [EcommerceV1StoreStoreRequestSalesChannel](docs/EcommerceV1StoreStoreRequestSalesChannel.md)
  - [EcommerceV1StoreStoreResource](docs/EcommerceV1StoreStoreResource.md)
+ - [EcommerceV1TaxSetRateRequest](docs/EcommerceV1TaxSetRateRequest.md)
+ - [EcommerceV1TaxStoreRequest](docs/EcommerceV1TaxStoreRequest.md)
+ - [EcommerceV1TaxTaxRateResource](docs/EcommerceV1TaxTaxRateResource.md)
+ - [EcommerceV1TaxTaxRegionCountry](docs/EcommerceV1TaxTaxRegionCountry.md)
+ - [EcommerceV1TaxTaxRegionCountryListResource](docs/EcommerceV1TaxTaxRegionCountryListResource.md)
+ - [EcommerceV1TaxTaxRegionCountryResource](docs/EcommerceV1TaxTaxRegionCountryResource.md)
+ - [EcommerceV1TaxTaxRegionCreationResource](docs/EcommerceV1TaxTaxRegionCreationResource.md)
+ - [EcommerceV1TaxTaxRegionListResource](docs/EcommerceV1TaxTaxRegionListResource.md)
+ - [EcommerceV1TaxTaxRegionResource](docs/EcommerceV1TaxTaxRegionResource.md)
+ - [EcommerceV1TaxTaxRegionResponseResource](docs/EcommerceV1TaxTaxRegionResponseResource.md)
+ - [EcommerceV1TaxUpdateRequest](docs/EcommerceV1TaxUpdateRequest.md)
  - [EcommerceV1VariantBatchUpdateVariantsRequest](docs/EcommerceV1VariantBatchUpdateVariantsRequest.md)
  - [EcommerceV1VariantBatchUpdateVariantsRequestVariantsInner](docs/EcommerceV1VariantBatchUpdateVariantsRequestVariantsInner.md)
  - [EcommerceV1VariantBatchUpdateVariantsRequestVariantsInnerPricesInner](docs/EcommerceV1VariantBatchUpdateVariantsRequestVariantsInnerPricesInner.md)

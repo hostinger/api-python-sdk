@@ -209,6 +209,10 @@ Class | Method | HTTP request | Description
 *DomainsWHOISApi* | [**unset_default_whois_profile_v1**](docs/DomainsWHOISApi.md#unset_default_whois_profile_v1) | **DELETE** /api/domains/v1/whois/default/{whoisId} | Unset default WHOIS profile
 *EcommerceDiscountsApi* | [**create_a_discount_v1**](docs/EcommerceDiscountsApi.md#create_a_discount_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/discounts | Create a discount
 *EcommerceDiscountsApi* | [**list_discounts_v1**](docs/EcommerceDiscountsApi.md#list_discounts_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/discounts | List discounts
+*EcommerceIntegrationsApi* | [**disconnect_printful_v1**](docs/EcommerceIntegrationsApi.md#disconnect_printful_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/integrations/printful/connection | Disconnect Printful
+*EcommerceIntegrationsApi* | [**get_printful_connection_v1**](docs/EcommerceIntegrationsApi.md#get_printful_connection_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/integrations/printful/connection | Get Printful connection
+*EcommerceIntegrationsApi* | [**list_printful_product_suggestions_v1**](docs/EcommerceIntegrationsApi.md#list_printful_product_suggestions_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/integrations/printful/product-suggestions | List Printful product suggestions
+*EcommerceIntegrationsApi* | [**sync_products_from_printful_v1**](docs/EcommerceIntegrationsApi.md#sync_products_from_printful_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/integrations/printful/sync | Sync products from Printful
 *EcommerceMiscellaneousApi* | [**get_custom_storefront_setup_instructions_v1**](docs/EcommerceMiscellaneousApi.md#get_custom_storefront_setup_instructions_v1) | **GET** /api/ecommerce/v1/miscellaneous/custom-storefront-instructions | Get custom storefront setup instructions
 *EcommerceOrdersApi* | [**cancel_an_order_v1**](docs/EcommerceOrdersApi.md#cancel_an_order_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/cancel | Cancel an order
 *EcommerceOrdersApi* | [**fulfil_an_order_v1**](docs/EcommerceOrdersApi.md#fulfil_an_order_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/orders/{order_id}/fulfill | Fulfil an order
@@ -856,6 +860,13 @@ Class | Method | HTTP request | Description
  - [EcommerceV1PaymentProviderPaymentProviderListResourceData](docs/EcommerceV1PaymentProviderPaymentProviderListResourceData.md)
  - [EcommerceV1PaymentProviderPaymentProviderListResourceDataAvailableInner](docs/EcommerceV1PaymentProviderPaymentProviderListResourceDataAvailableInner.md)
  - [EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedInner](docs/EcommerceV1PaymentProviderPaymentProviderListResourceDataConnectedInner.md)
+ - [EcommerceV1PrintfulPrintfulConnectionResource](docs/EcommerceV1PrintfulPrintfulConnectionResource.md)
+ - [EcommerceV1PrintfulPrintfulConnectionResourceConnectionsInner](docs/EcommerceV1PrintfulPrintfulConnectionResourceConnectionsInner.md)
+ - [EcommerceV1PrintfulPrintfulDisconnectResource](docs/EcommerceV1PrintfulPrintfulDisconnectResource.md)
+ - [EcommerceV1PrintfulPrintfulProductSuggestionListResource](docs/EcommerceV1PrintfulPrintfulProductSuggestionListResource.md)
+ - [EcommerceV1PrintfulPrintfulProductSuggestionListResourceProductsInner](docs/EcommerceV1PrintfulPrintfulProductSuggestionListResourceProductsInner.md)
+ - [EcommerceV1PrintfulPrintfulProductSuggestionListResourceProductsInnerColorsInner](docs/EcommerceV1PrintfulPrintfulProductSuggestionListResourceProductsInnerColorsInner.md)
+ - [EcommerceV1PrintfulPrintfulSyncResource](docs/EcommerceV1PrintfulPrintfulSyncResource.md)
  - [EcommerceV1ProductCreateDigitalProductRequest](docs/EcommerceV1ProductCreateDigitalProductRequest.md)
  - [EcommerceV1ProductCreatePhysicalProductRequest](docs/EcommerceV1ProductCreatePhysicalProductRequest.md)
  - [EcommerceV1ProductCreatePhysicalProductRequestSeoSettings](docs/EcommerceV1ProductCreatePhysicalProductRequestSeoSettings.md)

@@ -37,6 +37,7 @@ from hostinger_api.api.domains_portfolio_api import DomainsPortfolioApi
 from hostinger_api.api.domains_transfer_api import DomainsTransferApi
 from hostinger_api.api.domains_whois_api import DomainsWHOISApi
 from hostinger_api.api.ecommerce_discounts_api import EcommerceDiscountsApi
+from hostinger_api.api.ecommerce_integrations_api import EcommerceIntegrationsApi
 from hostinger_api.api.ecommerce_miscellaneous_api import EcommerceMiscellaneousApi
 from hostinger_api.api.ecommerce_orders_api import EcommerceOrdersApi
 from hostinger_api.api.ecommerce_payments_api import EcommercePaymentsApi

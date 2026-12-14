@@ -511,7 +511,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
     username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
     page = 1 # int | Page number (optional)
     per_page = 25 # int | Number of items per page (optional) (default to 25)
-    domain = 'example.com' # str | Filter by domain name (case-insensitive substring match) (optional)
+    domain = 'example.com' # str | Return databases assigned to this domain or one of its subdomains or parked domains (exact domain match, not substring). Unassigned databases are included too unless is_assigned is true. (optional)
     is_assigned = true # bool | When used with domain, return only databases assigned to that domain. (optional)
     search = 'test_db' # str | Search databases by name, user, or creation date. (optional)
 
@@ -534,7 +534,7 @@ Name | Type | Description  | Notes
  **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
  **page** | **int**| Page number | [optional] 
  **per_page** | **int**| Number of items per page | [optional] [default to 25]
- **domain** | **str**| Filter by domain name (case-insensitive substring match) | [optional] 
+ **domain** | **str**| Return databases assigned to this domain or one of its subdomains or parked domains (exact domain match, not substring). Unassigned databases are included too unless is_assigned is true. | [optional] 
  **is_assigned** | **bool**| When used with domain, return only databases assigned to that domain. | [optional] 
  **search** | **str**| Search databases by name, user, or creation date. | [optional] 
 

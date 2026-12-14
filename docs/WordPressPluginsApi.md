@@ -201,8 +201,8 @@ Name | Type | Description  | Notes
 
 Check if WooCommerce is installed
 
-Check whether WooCommerce is installed on any WordPress installation of a
-domain. Optionally filter by domain to scope the check.
+Check whether WooCommerce is installed on any of your WordPress installations,
+or only on the one at the given domain.
 
 ### Example
 
@@ -224,7 +224,7 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.WordPressPluginsApi(api_client)
-    domain = 'example.com' # str | Filter by domain name (case-insensitive substring match) (optional)
+    domain = 'example.com' # str | Domain of the WordPress installation to check (exact match, not substring). Omit to check all installations. (optional)
 
     try:
         # Check if WooCommerce is installed
@@ -242,7 +242,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **domain** | **str**| Filter by domain name (case-insensitive substring match) | [optional] 
+ **domain** | **str**| Domain of the WordPress installation to check (exact match, not substring). Omit to check all installations. | [optional] 
 
 ### Return type
 

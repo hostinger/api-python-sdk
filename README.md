@@ -250,8 +250,13 @@ Class | Method | HTTP request | Description
 *EcommerceShippingApi* | [**update_a_shipping_zone_v1**](docs/EcommerceShippingApi.md#update_a_shipping_zone_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/shipping/zones/{zone_id} | Update a shipping zone
 *EcommerceStoresApi* | [**create_store_v1**](docs/EcommerceStoresApi.md#create_store_v1) | **POST** /api/ecommerce/v1/stores | Create store
 *EcommerceStoresApi* | [**delete_store_v1**](docs/EcommerceStoresApi.md#delete_store_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id} | Delete store
+*EcommerceStoresApi* | [**get_quick_link_social_profiles_v1**](docs/EcommerceStoresApi.md#get_quick_link_social_profiles_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles | Get Quick Link social profiles
 *EcommerceStoresApi* | [**get_store_metadata_v1**](docs/EcommerceStoresApi.md#get_store_metadata_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/metadata | Get store metadata
 *EcommerceStoresApi* | [**get_stores_v1**](docs/EcommerceStoresApi.md#get_stores_v1) | **GET** /api/ecommerce/v1/stores | Get stores
+*EcommerceStoresApi* | [**set_store_tax_model_v1**](docs/EcommerceStoresApi.md#set_store_tax_model_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/tax-model | Set store tax model
+*EcommerceStoresApi* | [**update_quick_link_social_profiles_v1**](docs/EcommerceStoresApi.md#update_quick_link_social_profiles_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/quick-link/social-profiles | Update Quick Link social profiles
+*EcommerceStoresApi* | [**update_store_settings_v1**](docs/EcommerceStoresApi.md#update_store_settings_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/details | Update store settings
+*EcommerceStoresApi* | [**update_store_v1**](docs/EcommerceStoresApi.md#update_store_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id} | Update store
 *EcommerceTaxesApi* | [**create_a_tax_region_v1**](docs/EcommerceTaxesApi.md#create_a_tax_region_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/tax-regions | Create a tax region
 *EcommerceTaxesApi* | [**delete_a_tax_region_v1**](docs/EcommerceTaxesApi.md#delete_a_tax_region_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/tax-regions/{tax_region_id} | Delete a tax region
 *EcommerceTaxesApi* | [**list_tax_region_countries_v1**](docs/EcommerceTaxesApi.md#list_tax_region_countries_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/tax-regions/countries | List tax region countries
@@ -935,16 +940,27 @@ Class | Method | HTTP request | Description
  - [EcommerceV1ShippingZoneZoneResource](docs/EcommerceV1ShippingZoneZoneResource.md)
  - [EcommerceV1ShippingZoneZoneResourceCountriesInner](docs/EcommerceV1ShippingZoneZoneResourceCountriesInner.md)
  - [EcommerceV1ShippingZoneZoneResponseResource](docs/EcommerceV1ShippingZoneZoneResponseResource.md)
+ - [EcommerceV1StoreDetailsUpdateRequest](docs/EcommerceV1StoreDetailsUpdateRequest.md)
+ - [EcommerceV1StoreDetailsUpdateRequestCompanyAddress](docs/EcommerceV1StoreDetailsUpdateRequestCompanyAddress.md)
+ - [EcommerceV1StoreSocialProfileUpdateRequest](docs/EcommerceV1StoreSocialProfileUpdateRequest.md)
+ - [EcommerceV1StoreSocialProfilesResource](docs/EcommerceV1StoreSocialProfilesResource.md)
+ - [EcommerceV1StoreSocialProfilesResourceSocialProfiles](docs/EcommerceV1StoreSocialProfilesResourceSocialProfiles.md)
  - [EcommerceV1StoreStoreCreationResource](docs/EcommerceV1StoreStoreCreationResource.md)
  - [EcommerceV1StoreStoreCreationResourceSalesChannel](docs/EcommerceV1StoreStoreCreationResourceSalesChannel.md)
  - [EcommerceV1StoreStoreCreationResourceStore](docs/EcommerceV1StoreStoreCreationResourceStore.md)
  - [EcommerceV1StoreStoreDeleteResource](docs/EcommerceV1StoreStoreDeleteResource.md)
+ - [EcommerceV1StoreStoreDetailsResource](docs/EcommerceV1StoreStoreDetailsResource.md)
+ - [EcommerceV1StoreStoreDetailsResourceStore](docs/EcommerceV1StoreStoreDetailsResourceStore.md)
+ - [EcommerceV1StoreStoreDetailsResourceStoreCompanyAddress](docs/EcommerceV1StoreStoreDetailsResourceStoreCompanyAddress.md)
  - [EcommerceV1StoreStoreMetadataResource](docs/EcommerceV1StoreStoreMetadataResource.md)
  - [EcommerceV1StoreStoreMetadataResourceMetadata](docs/EcommerceV1StoreStoreMetadataResourceMetadata.md)
  - [EcommerceV1StoreStoreMetadataResourceMetadataDefaultCurrency](docs/EcommerceV1StoreStoreMetadataResourceMetadataDefaultCurrency.md)
  - [EcommerceV1StoreStoreRequest](docs/EcommerceV1StoreStoreRequest.md)
  - [EcommerceV1StoreStoreRequestSalesChannel](docs/EcommerceV1StoreStoreRequestSalesChannel.md)
  - [EcommerceV1StoreStoreResource](docs/EcommerceV1StoreStoreResource.md)
+ - [EcommerceV1StoreStoreUpdateResource](docs/EcommerceV1StoreStoreUpdateResource.md)
+ - [EcommerceV1StoreTaxModelUpdateRequest](docs/EcommerceV1StoreTaxModelUpdateRequest.md)
+ - [EcommerceV1StoreUpdateRequest](docs/EcommerceV1StoreUpdateRequest.md)
  - [EcommerceV1TaxSetRateRequest](docs/EcommerceV1TaxSetRateRequest.md)
  - [EcommerceV1TaxStoreRequest](docs/EcommerceV1TaxStoreRequest.md)
  - [EcommerceV1TaxTaxRateResource](docs/EcommerceV1TaxTaxRateResource.md)

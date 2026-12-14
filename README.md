@@ -238,9 +238,14 @@ Class | Method | HTTP request | Description
 *EcommerceStoresApi* | [**get_stores_v1**](docs/EcommerceStoresApi.md#get_stores_v1) | **GET** /api/ecommerce/v1/stores | Get stores
 *EcommerceWebhooksApi* | [**create_an_ecommerce_webhook_v1**](docs/EcommerceWebhooksApi.md#create_an_ecommerce_webhook_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/webhooks | Create an ecommerce webhook
 *EcommerceWebhooksApi* | [**delete_an_ecommerce_webhook_v1**](docs/EcommerceWebhooksApi.md#delete_an_ecommerce_webhook_v1) | **DELETE** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id} | Delete an ecommerce webhook
+*EcommerceWebhooksApi* | [**get_an_ecommerce_webhook_delivery_v1**](docs/EcommerceWebhooksApi.md#get_an_ecommerce_webhook_delivery_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries/{delivery_id} | Get an ecommerce webhook delivery
+*EcommerceWebhooksApi* | [**get_an_ecommerce_webhook_event_payload_v1**](docs/EcommerceWebhooksApi.md#get_an_ecommerce_webhook_event_payload_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/events/{event_id}/payload | Get an ecommerce webhook event payload
 *EcommerceWebhooksApi* | [**get_an_ecommerce_webhook_v1**](docs/EcommerceWebhooksApi.md#get_an_ecommerce_webhook_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id} | Get an ecommerce webhook
+*EcommerceWebhooksApi* | [**list_ecommerce_webhook_deliveries_v1**](docs/EcommerceWebhooksApi.md#list_ecommerce_webhook_deliveries_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/deliveries | List ecommerce webhook deliveries
+*EcommerceWebhooksApi* | [**list_ecommerce_webhook_samples_v1**](docs/EcommerceWebhooksApi.md#list_ecommerce_webhook_samples_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks/samples | List ecommerce webhook samples
 *EcommerceWebhooksApi* | [**list_ecommerce_webhooks_v1**](docs/EcommerceWebhooksApi.md#list_ecommerce_webhooks_v1) | **GET** /api/ecommerce/v1/stores/{store_id}/webhooks | List ecommerce webhooks
 *EcommerceWebhooksApi* | [**rotate_an_ecommerce_webhook_secret_v1**](docs/EcommerceWebhooksApi.md#rotate_an_ecommerce_webhook_secret_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/rotate-secret | Rotate an ecommerce webhook secret
+*EcommerceWebhooksApi* | [**send_a_test_ecommerce_webhook_event_v1**](docs/EcommerceWebhooksApi.md#send_a_test_ecommerce_webhook_event_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test | Send a test ecommerce webhook event
 *EcommerceWebhooksApi* | [**update_an_ecommerce_webhook_v1**](docs/EcommerceWebhooksApi.md#update_an_ecommerce_webhook_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id} | Update an ecommerce webhook
 *GPUCatalogApi* | [**get_pool_instance_types_v1**](docs/GPUCatalogApi.md#get_pool_instance_types_v1) | **GET** /api/gpu/v1/pools/{poolId}/instances | Get pool instance types
 *GPUCatalogApi* | [**get_pool_list_v1**](docs/GPUCatalogApi.md#get_pool_list_v1) | **GET** /api/gpu/v1/pools | Get pool list
@@ -814,6 +819,7 @@ Class | Method | HTTP request | Description
  - [DomainsV1WHOISStoreRequest](docs/DomainsV1WHOISStoreRequest.md)
  - [EcommerceGetStoresV1200Response](docs/EcommerceGetStoresV1200Response.md)
  - [EcommerceListDiscountsV1200Response](docs/EcommerceListDiscountsV1200Response.md)
+ - [EcommerceListEcommerceWebhookDeliveriesV1200Response](docs/EcommerceListEcommerceWebhookDeliveriesV1200Response.md)
  - [EcommerceListProductVariantsV1200Response](docs/EcommerceListProductVariantsV1200Response.md)
  - [EcommerceListProductsV1200Response](docs/EcommerceListProductsV1200Response.md)
  - [EcommerceListStoreOrdersV1200Response](docs/EcommerceListStoreOrdersV1200Response.md)
@@ -897,13 +903,23 @@ Class | Method | HTTP request | Description
  - [EcommerceV1VariantVariantResource](docs/EcommerceV1VariantVariantResource.md)
  - [EcommerceV1VariantVariantResourceOptionsInner](docs/EcommerceV1VariantVariantResourceOptionsInner.md)
  - [EcommerceV1VariantVariantResponseResource](docs/EcommerceV1VariantVariantResponseResource.md)
+ - [EcommerceV1WebhookSendTestRequest](docs/EcommerceV1WebhookSendTestRequest.md)
  - [EcommerceV1WebhookStoreRequest](docs/EcommerceV1WebhookStoreRequest.md)
  - [EcommerceV1WebhookUpdateRequest](docs/EcommerceV1WebhookUpdateRequest.md)
  - [EcommerceV1WebhookWebhookCreationResource](docs/EcommerceV1WebhookWebhookCreationResource.md)
+ - [EcommerceV1WebhookWebhookDeliveryAttemptResource](docs/EcommerceV1WebhookWebhookDeliveryAttemptResource.md)
+ - [EcommerceV1WebhookWebhookDeliveryDetailResource](docs/EcommerceV1WebhookWebhookDeliveryDetailResource.md)
+ - [EcommerceV1WebhookWebhookDeliveryDetailResourceDelivery](docs/EcommerceV1WebhookWebhookDeliveryDetailResourceDelivery.md)
+ - [EcommerceV1WebhookWebhookDeliveryResource](docs/EcommerceV1WebhookWebhookDeliveryResource.md)
  - [EcommerceV1WebhookWebhookEndpointResource](docs/EcommerceV1WebhookWebhookEndpointResource.md)
+ - [EcommerceV1WebhookWebhookEnvelopeResource](docs/EcommerceV1WebhookWebhookEnvelopeResource.md)
+ - [EcommerceV1WebhookWebhookEventPayloadResource](docs/EcommerceV1WebhookWebhookEventPayloadResource.md)
  - [EcommerceV1WebhookWebhookListResource](docs/EcommerceV1WebhookWebhookListResource.md)
  - [EcommerceV1WebhookWebhookResource](docs/EcommerceV1WebhookWebhookResource.md)
+ - [EcommerceV1WebhookWebhookSampleListResource](docs/EcommerceV1WebhookWebhookSampleListResource.md)
  - [EcommerceV1WebhookWebhookSecretResource](docs/EcommerceV1WebhookWebhookSecretResource.md)
+ - [EcommerceV1WebhookWebhookTestResource](docs/EcommerceV1WebhookWebhookTestResource.md)
+ - [EcommerceV1WebhookWebhookTestResourceTest](docs/EcommerceV1WebhookWebhookTestResourceTest.md)
  - [GPUV1ExposedServiceExposedServiceResource](docs/GPUV1ExposedServiceExposedServiceResource.md)
  - [GPUV1ExposedServiceStoreRequest](docs/GPUV1ExposedServiceStoreRequest.md)
  - [GPUV1InstanceCredentialsResource](docs/GPUV1InstanceCredentialsResource.md)

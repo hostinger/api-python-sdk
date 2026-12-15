@@ -19,6 +19,9 @@ works across all Hostinger products, leveraging the existing billing
 infrastructure. Use the [catalog endpoint](#tag/billing-catalog) to look
 up the `item_id` values available for purchase.
 
+Domain registration items need the domain name in `metadata.domain`. Once the order
+completes, register the domain with `Complete domain setup`.
+
 If no payment method is provided, your default payment method will be used automatically.
 
 If the response is `202 Accepted`, the payment is still being processed and the order will

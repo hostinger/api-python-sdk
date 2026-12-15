@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **item_id** | **str** | Catalog price item ID | 
 **quantity** | **int** | Quantity to purchase | [optional] [default to 1]
+**metadata** | [**BillingV1OrderPurchaseRequestItemsInnerMetadata**](BillingV1OrderPurchaseRequestItemsInnerMetadata.md) |  | [optional] 
 
 ## Example
 

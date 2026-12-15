@@ -545,12 +545,15 @@ Name | Type | Description  | Notes
 
 Setup virtual machine
 
-Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center with a catalog app.
-The virtual machine is created first and the app is deployed once it is running; settings the catalog
-generates are filled in, and the time zone comes from the data center.
+Set up a new Managed apps virtual machine, one that is waiting for setup, in a data center. With a catalog
+app, the app is deployed once the virtual machine is running, settings the catalog generates are filled in,
+and the time zone comes from the data center.
 
-Returns the create action. Follow it with its ID until it reaches `success` or `error`; the app deploy
-runs as a second action after it, listed in the virtual machine's actions.
+Leave `catalog_application_id` out to get a virtual machine running Debian 13 with Docker and no app, to use
+over SSH; `environment` is refused without it. A catalog app can be deployed onto it later.
+
+Returns the create action. Follow it with its ID until it reaches `success` or `error`; when an app is
+given, the app deploy runs as a second action after it, listed in the virtual machine's actions.
 
 ### Example
 

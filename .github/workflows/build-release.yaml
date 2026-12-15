@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     permissions:
       contents: read
     strategy:
@@ -29,7 +29,7 @@ jobs:
           pytest --cov=hostinger_api
 
   release:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     needs: [build]
     permissions:
       contents: write
@@ -63,7 +63,7 @@ jobs:
         run: gh release create "v$VERSION" --target "$GITHUB_SHA" --generate-notes
 
   package:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     needs: [release]
     if: needs.release.outputs.released == 'true'
     permissions:
@@ -88,7 +88,7 @@ jobs:
   # PyPI trusted publishing trusts this whole workflow file, so only this job holds id-token: write, and it
   # installs and runs nothing but the pinned publish action on the distributions the package job built.
   publish:
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     needs: [package]
     permissions:
       id-token: write
@@ -104,7 +104,7 @@ jobs:
   notify-failure:
     needs: [build, release, package, publish]
     if: failure()
-    runs-on: ubuntu-latest
+    runs-on: github-public-c2-m8
     steps:
       - name: Notify Slack on release failure
         uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0

@@ -465,6 +465,8 @@ Class | Method | HTTP request | Description
 *ManagedAppsApplicationsApi* | [**start_application_v1**](docs/ManagedAppsApplicationsApi.md#start_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/start | Start application
 *ManagedAppsApplicationsApi* | [**stop_application_v1**](docs/ManagedAppsApplicationsApi.md#stop_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/stop | Stop application
 *ManagedAppsApplicationsApi* | [**update_application_v1**](docs/ManagedAppsApplicationsApi.md#update_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/applications/{projectName}/update | Update application
+*ManagedAppsBackupsApi* | [**list_virtual_machine_backups_v1**](docs/ManagedAppsBackupsApi.md#list_virtual_machine_backups_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups | List virtual machine backups
+*ManagedAppsBackupsApi* | [**restore_virtual_machine_backup_v1**](docs/ManagedAppsBackupsApi.md#restore_virtual_machine_backup_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore | Restore virtual machine backup
 *ManagedAppsCatalogApi* | [**get_catalog_app_v1**](docs/ManagedAppsCatalogApi.md#get_catalog_app_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog/{catalogApplicationId} | Get catalog app
 *ManagedAppsCatalogApi* | [**list_catalog_apps_v1**](docs/ManagedAppsCatalogApi.md#list_catalog_apps_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/catalog | List catalog apps
 *ManagedAppsDataCentersApi* | [**list_data_centers_v1**](docs/ManagedAppsDataCentersApi.md#list_data_centers_v1) | **GET** /api/managed-apps/v1/data-centers | List data centers
@@ -1269,6 +1271,7 @@ Class | Method | HTTP request | Description
  - [ManagedAppsV1ApplicationLogResource](docs/ManagedAppsV1ApplicationLogResource.md)
  - [ManagedAppsV1ApplicationRunActionRequest](docs/ManagedAppsV1ApplicationRunActionRequest.md)
  - [ManagedAppsV1ApplicationSaveSettingsRequest](docs/ManagedAppsV1ApplicationSaveSettingsRequest.md)
+ - [ManagedAppsV1BackupBackupResource](docs/ManagedAppsV1BackupBackupResource.md)
  - [ManagedAppsV1CatalogCatalogApplicationDetailsResource](docs/ManagedAppsV1CatalogCatalogApplicationDetailsResource.md)
  - [ManagedAppsV1CatalogCatalogApplicationResource](docs/ManagedAppsV1CatalogCatalogApplicationResource.md)
  - [ManagedAppsV1CatalogCatalogApplicationSummaryResource](docs/ManagedAppsV1CatalogCatalogApplicationSummaryResource.md)

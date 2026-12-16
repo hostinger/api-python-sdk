@@ -85,6 +85,7 @@ from hostinger_api.api.mail_orders_api import MailOrdersApi
 from hostinger_api.api.mail_webhooks_api import MailWebhooksApi
 from hostinger_api.api.managed_apps_actions_api import ManagedAppsActionsApi
 from hostinger_api.api.managed_apps_applications_api import ManagedAppsApplicationsApi
+from hostinger_api.api.managed_apps_backups_api import ManagedAppsBackupsApi
 from hostinger_api.api.managed_apps_catalog_api import ManagedAppsCatalogApi
 from hostinger_api.api.managed_apps_data_centers_api import ManagedAppsDataCentersApi
 from hostinger_api.api.managed_apps_firewalls_api import ManagedAppsFirewallsApi

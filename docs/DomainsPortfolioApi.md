@@ -602,6 +602,10 @@ After registration, the registry may require the owner contact to be verified by
 number or contact name before a deadline, after which the domain is suspended. The
 `contact_verification` field shows what needs verifying, its state and the deadline.
 
+Only domains registered at Hostinger are found here. A domain registered elsewhere, even one used
+by a Hostinger website or DNS zone, returns 404 `Domain is not registered at Hostinger`. Call
+`Get domain list` first to see which domains are in the portfolio.
+
 Use this endpoint to view comprehensive domain configuration and status.
 
 ### Example
@@ -663,6 +667,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Success response |  -  |
 **401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -755,6 +760,10 @@ Retrieve renewal information for a specified domain, including its status, curre
 expiration date, whether it can be renewed, whether it is in its grace or redemption period,
 and when each of those periods ends.
 
+Only domains registered at Hostinger have renewal information. A domain registered elsewhere,
+even one used by a Hostinger website or DNS zone, returns 404 `Domain is not registered at
+Hostinger`. Call `Get domain list` first to see which domains are in the portfolio.
+
 Use this endpoint to build renewal automation and expiry monitoring for a single domain.
 
 ### Example
@@ -816,6 +825,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Success response |  -  |
 **401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

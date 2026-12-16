@@ -31,6 +31,9 @@ Adding a mail record (`MX`, or an SPF or DKIM `TXT`) to a domain without real ma
 the placeholder anti-spoofing records Hostinger adds to such domains (a null `MX` and a reject-all SPF
 and DMARC), because they would block the new mail setup.
 
+The domain must have a DNS zone at Hostinger. If it has none, for example because its DNS is hosted
+by another provider, the response is `404` and nothing changes.
+
 To change one existing value, use the update one DNS record endpoint. To remove one, use the
 delete DNS records endpoint with `content`.
 
@@ -99,6 +102,7 @@ Name | Type | Description  | Notes
 **200** | Success response |  -  |
 **422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

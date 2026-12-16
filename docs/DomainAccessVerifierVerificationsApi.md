@@ -8,7 +8,7 @@ Method | HTTP request | Description
 
 
 # **get_domain_verifications_direct**
-> DomainAccessVerifierV2VerificationsActiveVerificationsCollection get_domain_verifications_direct(domain_access_verifier_v2_verifications_list_request)
+> DomainAccessVerifierV2VerificationsActiveVerificationsCollection get_domain_verifications_direct(domains)
 
 Get domain verifications
 
@@ -21,7 +21,6 @@ Retrieve a list of pending and completed domain verifications.
 ```python
 import hostinger_api
 from hostinger_api.models.domain_access_verifier_v2_verifications_active_verifications_collection import DomainAccessVerifierV2VerificationsActiveVerificationsCollection
-from hostinger_api.models.domain_access_verifier_v2_verifications_list_request import DomainAccessVerifierV2VerificationsListRequest
 from hostinger_api.rest import ApiException
 from pprint import pprint
 
@@ -35,11 +34,11 @@ configuration = hostinger_api.Configuration(
 with hostinger_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = hostinger_api.DomainAccessVerifierVerificationsApi(api_client)
-    domain_access_verifier_v2_verifications_list_request = hostinger_api.DomainAccessVerifierV2VerificationsListRequest() # DomainAccessVerifierV2VerificationsListRequest | 
+    domains = ['domains_example'] # List[str] | Domains to get verification details for, e.g. `domains[]=example.com`.
 
     try:
         # Get domain verifications
-        api_response = api_instance.get_domain_verifications_direct(domain_access_verifier_v2_verifications_list_request)
+        api_response = api_instance.get_domain_verifications_direct(domains)
         print("The response of DomainAccessVerifierVerificationsApi->get_domain_verifications_direct:\n")
         pprint(api_response)
     except Exception as e:
@@ -53,7 +52,7 @@ with hostinger_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **domain_access_verifier_v2_verifications_list_request** | [**DomainAccessVerifierV2VerificationsListRequest**](DomainAccessVerifierV2VerificationsListRequest.md)|  | 
+ **domains** | [**List[str]**](str.md)| Domains to get verification details for, e.g. &#x60;domains[]&#x3D;example.com&#x60;. | 
 
 ### Return type
 
@@ -65,7 +64,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: application/json
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 ### HTTP response details

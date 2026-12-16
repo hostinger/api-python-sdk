@@ -1210,6 +1210,12 @@ With `source_type` `git`, `source_options` carries `owner`, `repository`, `branc
 repository from `List Git installation repositories`; the branch is cloned at its current
 head. The installation must belong to the same customer as the website.
 
+Of the request body fields only `node_version`, `source_type` and `source_options` are
+required. Leave out `app_type`, `root_directory`, `output_directory` or `build_script` when
+the application does not need it: a server with no build step, for example, sends `app_type`
+and `entry_file` but no `build_script` or `output_directory`. They are not filled in from
+the stored build settings, so send each one the application needs on every build.
+
 The returned build `uuid` can be used to poll progress and retrieve logs via
 the `Get Node.js Build Logs` endpoint.
 

@@ -12,9 +12,10 @@ Method | HTTP request | Description
 
 List data centers
 
-Retrieve the complete list of data centers a Managed apps virtual machine can be set up in, ordered by name.
+Retrieve the complete list of data centers a Managed apps virtual machine can be set up in or moved to,
+ordered by name.
 
-Use this endpoint to choose a location before setting up a virtual machine.
+Use this endpoint to choose a location before setting up or moving a virtual machine.
 
 ### Example
 

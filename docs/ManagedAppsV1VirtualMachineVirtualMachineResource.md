@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** | Virtual machine ID | [optional] 
 **hostname** | **str** |  | [optional] 
+**data_center** | [**ManagedAppsV1DataCenterDataCenterResource**](ManagedAppsV1DataCenterDataCenterResource.md) |  | [optional] 
 **state** | **str** | &#x60;initial&#x60; until the virtual machine is set up | [optional] 
 **action_lock** | **str** | Whether an action is in progress on the virtual machine | [optional] 
 **domains** | [**List[ManagedAppsV1VirtualMachineDomainResource]**](ManagedAppsV1VirtualMachineDomainResource.md) | Array of [&#x60;ManagedApps.V1.VirtualMachine.DomainResource&#x60;](#model/managedappsv1virtualmachinedomainresource) | [optional] 

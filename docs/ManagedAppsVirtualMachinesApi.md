@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**get_virtual_machine_v1**](ManagedAppsVirtualMachinesApi.md#get_virtual_machine_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine
 [**list_virtual_machines_v1**](ManagedAppsVirtualMachinesApi.md#list_virtual_machines_v1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines
 [**power_on_virtual_machine_v1**](ManagedAppsVirtualMachinesApi.md#power_on_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start | Power on virtual machine
+[**recreate_virtual_machine_in_another_data_center_v1**](ManagedAppsVirtualMachinesApi.md#recreate_virtual_machine_in_another_data_center_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/move | Recreate virtual machine in another data center
 [**recreate_virtual_machine_with_application_v1**](ManagedAppsVirtualMachinesApi.md#recreate_virtual_machine_with_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate | Recreate virtual machine with application
 [**restart_virtual_machine_without_shutdown_v1**](ManagedAppsVirtualMachinesApi.md#restart_virtual_machine_without_shutdown_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart | Restart virtual machine without shutdown
 [**set_virtual_machine_root_password_v1**](ManagedAppsVirtualMachinesApi.md#set_virtual_machine_root_password_v1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password | Set virtual machine root password
@@ -301,6 +302,95 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **202** | Accepted response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **recreate_virtual_machine_in_another_data_center_v1**
+> ManagedAppsV1ActionActionResource recreate_virtual_machine_in_another_data_center_v1(virtual_machine_id, managed_apps_v1_virtual_machine_recreate_in_data_center_request)
+
+Recreate virtual machine in another data center
+
+Moves the virtual machine to another data center, for when it was set up in the wrong one. It is wiped and
+created again there: **its disk is erased, so the app's data and every file on it, the SSH keys, the root
+password and the snapshot are lost and cannot be restored.** The app is deployed again with its settings
+and compose file, without its data; **when the virtual machine is stopped or not answering, its app settings
+cannot be read and the app is removed instead.** The IP addresses change; the plan, hostname and temporary
+domain stay. Backups stay in the old data center: they cannot be restored after the move and are deleted
+after 9 days.
+
+A virtual machine can be moved once every 30 days (error 2064); a move that ends in `error` does not count.
+Its `state` must be `running`, `stopped` or `error`. Take the data center ID from List data centers; the
+data center it already runs in, shown by Get virtual machine, and a data center without free capacity are
+refused.
+
+Returns the move action. Follow it with its ID until it reaches `success` or `error`; the app deploy runs
+as a second action after it, listed in the virtual machine's actions.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.managed_apps_v1_action_action_resource import ManagedAppsV1ActionActionResource
+from hostinger_api.models.managed_apps_v1_virtual_machine_recreate_in_data_center_request import ManagedAppsV1VirtualMachineRecreateInDataCenterRequest
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ManagedAppsVirtualMachinesApi(api_client)
+    virtual_machine_id = '0f9c1d2e-7b4a-4c3d-9e8f-1a2b3c4d5e6f' # str | Virtual machine ID
+    managed_apps_v1_virtual_machine_recreate_in_data_center_request = hostinger_api.ManagedAppsV1VirtualMachineRecreateInDataCenterRequest() # ManagedAppsV1VirtualMachineRecreateInDataCenterRequest | 
+
+    try:
+        # Recreate virtual machine in another data center
+        api_response = api_instance.recreate_virtual_machine_in_another_data_center_v1(virtual_machine_id, managed_apps_v1_virtual_machine_recreate_in_data_center_request)
+        print("The response of ManagedAppsVirtualMachinesApi->recreate_virtual_machine_in_another_data_center_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ManagedAppsVirtualMachinesApi->recreate_virtual_machine_in_another_data_center_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **str**| Virtual machine ID | 
+ **managed_apps_v1_virtual_machine_recreate_in_data_center_request** | [**ManagedAppsV1VirtualMachineRecreateInDataCenterRequest**](ManagedAppsV1VirtualMachineRecreateInDataCenterRequest.md)|  | 
+
+### Return type
+
+[**ManagedAppsV1ActionActionResource**](ManagedAppsV1ActionActionResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
 **404** | Error response |  -  |
 **500** | Error response |  -  |

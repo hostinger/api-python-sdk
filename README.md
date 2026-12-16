@@ -491,6 +491,7 @@ Class | Method | HTTP request | Description
 *ManagedAppsVirtualMachinesApi* | [**get_virtual_machine_v1**](docs/ManagedAppsVirtualMachinesApi.md#get_virtual_machine_v1) | **GET** /api/managed-apps/v1/virtual-machines/{virtualMachineId} | Get virtual machine
 *ManagedAppsVirtualMachinesApi* | [**list_virtual_machines_v1**](docs/ManagedAppsVirtualMachinesApi.md#list_virtual_machines_v1) | **GET** /api/managed-apps/v1/virtual-machines | List virtual machines
 *ManagedAppsVirtualMachinesApi* | [**power_on_virtual_machine_v1**](docs/ManagedAppsVirtualMachinesApi.md#power_on_virtual_machine_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/start | Power on virtual machine
+*ManagedAppsVirtualMachinesApi* | [**recreate_virtual_machine_in_another_data_center_v1**](docs/ManagedAppsVirtualMachinesApi.md#recreate_virtual_machine_in_another_data_center_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/move | Recreate virtual machine in another data center
 *ManagedAppsVirtualMachinesApi* | [**recreate_virtual_machine_with_application_v1**](docs/ManagedAppsVirtualMachinesApi.md#recreate_virtual_machine_with_application_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/recreate | Recreate virtual machine with application
 *ManagedAppsVirtualMachinesApi* | [**restart_virtual_machine_without_shutdown_v1**](docs/ManagedAppsVirtualMachinesApi.md#restart_virtual_machine_without_shutdown_v1) | **POST** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/restart | Restart virtual machine without shutdown
 *ManagedAppsVirtualMachinesApi* | [**set_virtual_machine_root_password_v1**](docs/ManagedAppsVirtualMachinesApi.md#set_virtual_machine_root_password_v1) | **PUT** /api/managed-apps/v1/virtual-machines/{virtualMachineId}/root-password | Set virtual machine root password
@@ -1290,6 +1291,7 @@ Class | Method | HTTP request | Description
  - [ManagedAppsV1SshKeyStoreRequest](docs/ManagedAppsV1SshKeyStoreRequest.md)
  - [ManagedAppsV1VirtualMachineDomainResource](docs/ManagedAppsV1VirtualMachineDomainResource.md)
  - [ManagedAppsV1VirtualMachineMetricsRequest](docs/ManagedAppsV1VirtualMachineMetricsRequest.md)
+ - [ManagedAppsV1VirtualMachineRecreateInDataCenterRequest](docs/ManagedAppsV1VirtualMachineRecreateInDataCenterRequest.md)
  - [ManagedAppsV1VirtualMachineRecreateRequest](docs/ManagedAppsV1VirtualMachineRecreateRequest.md)
  - [ManagedAppsV1VirtualMachineRootPasswordUpdateRequest](docs/ManagedAppsV1VirtualMachineRootPasswordUpdateRequest.md)
  - [ManagedAppsV1VirtualMachineSetupRequest](docs/ManagedAppsV1VirtualMachineSetupRequest.md)

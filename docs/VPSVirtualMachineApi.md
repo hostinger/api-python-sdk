@@ -4,11 +4,13 @@ All URIs are relative to *https://developers.hostinger.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**get_cpu_usage_process_snapshots_v1**](VPSVirtualMachineApi.md#get_cpu_usage_process_snapshots_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-usage-processes | Get CPU usage process snapshots
 [**get_metrics_v2**](VPSVirtualMachineApi.md#get_metrics_v2) | **GET** /api/vps/v2/virtual-machines/{virtualMachineId}/metrics | Get metrics
 [**get_virtual_machine_details_v1**](VPSVirtualMachineApi.md#get_virtual_machine_details_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId} | Get virtual machine details
 [**get_virtual_machines_v1**](VPSVirtualMachineApi.md#get_virtual_machines_v1) | **GET** /api/vps/v1/virtual-machines | Get virtual machines
 [**purchase_new_virtual_machine_v1**](VPSVirtualMachineApi.md#purchase_new_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines | Purchase new virtual machine
 [**recreate_virtual_machine_v1**](VPSVirtualMachineApi.md#recreate_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/recreate | Recreate virtual machine
+[**remove_cpu_limit_v1**](VPSVirtualMachineApi.md#remove_cpu_limit_v1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-limit | Remove CPU limit
 [**reset_hostname_v1**](VPSVirtualMachineApi.md#reset_hostname_v1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/hostname | Reset hostname
 [**restart_virtual_machine_v1**](VPSVirtualMachineApi.md#restart_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/restart | Restart virtual machine
 [**set_hostname_v1**](VPSVirtualMachineApi.md#set_hostname_v1) | **PUT** /api/vps/v1/virtual-machines/{virtualMachineId}/hostname | Set hostname
@@ -19,6 +21,89 @@ Method | HTTP request | Description
 [**start_virtual_machine_v1**](VPSVirtualMachineApi.md#start_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/start | Start virtual machine
 [**stop_virtual_machine_v1**](VPSVirtualMachineApi.md#stop_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/stop | Stop virtual machine
 
+
+# **get_cpu_usage_process_snapshots_v1**
+> List[VPSV1CpuUsageProcessCpuUsageProcessResource] get_cpu_usage_process_snapshots_v1(virtual_machine_id)
+
+Get CPU usage process snapshots
+
+Retrieve the processes recorded when a specified virtual machine reached high CPU usage.
+
+Returns up to 3 latest snapshots from the last 30 days, newest first. A snapshot is recorded
+when the virtual machine hits high CPU usage (CPU limit applied, or the virtual machine stopped
+or suspended for CPU overuse). Processes of one snapshot share the same `created_at` and are
+ordered by CPU usage, highest first.
+
+This is not live `ps` output, and long command lines are truncated. An empty list means no
+snapshot was recorded in the last 30 days.
+
+Use this endpoint to find which processes caused a CPU limit.
+
+400 `[VPS:2012]`: process snapshots are temporarily unavailable, retry later.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.vpsv1_cpu_usage_process_cpu_usage_process_resource import VPSV1CpuUsageProcessCpuUsageProcessResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.VPSVirtualMachineApi(api_client)
+    virtual_machine_id = 1268054 # int | Virtual Machine ID
+
+    try:
+        # Get CPU usage process snapshots
+        api_response = api_instance.get_cpu_usage_process_snapshots_v1(virtual_machine_id)
+        print("The response of VPSVirtualMachineApi->get_cpu_usage_process_snapshots_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling VPSVirtualMachineApi->get_cpu_usage_process_snapshots_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **int**| Virtual Machine ID | 
+
+### Return type
+
+[**List[VPSV1CpuUsageProcessCpuUsageProcessResource]**](VPSV1CpuUsageProcessCpuUsageProcessResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**400** | Error response |  -  |
+**401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_metrics_v2**
 > VPSV2MetricsUsageMetricsResource get_metrics_v2(virtual_machine_id, period)
@@ -413,6 +498,85 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Success response |  -  |
 **422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **remove_cpu_limit_v1**
+> CommonSuccessEmptyResource remove_cpu_limit_v1(virtual_machine_id)
+
+Remove CPU limit
+
+Remove the CPU limit (throttling) applied to a specified virtual machine after sustained high CPU usage.
+
+Only one manual removal is allowed per 7 days per virtual machine. Once that quota is used, the
+limit is lifted automatically after CPU usage stays well below the limit; no exact time can be given.
+
+Use this endpoint to restore full CPU performance after fixing what caused the high CPU usage.
+
+400 `[VPS:2057]`: no CPU limit is applied to the virtual machine.
+400 `[VPS:2006]`: the manual removal was already used in the last 7 days.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.common_success_empty_resource import CommonSuccessEmptyResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.VPSVirtualMachineApi(api_client)
+    virtual_machine_id = 1268054 # int | Virtual Machine ID
+
+    try:
+        # Remove CPU limit
+        api_response = api_instance.remove_cpu_limit_v1(virtual_machine_id)
+        print("The response of VPSVirtualMachineApi->remove_cpu_limit_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling VPSVirtualMachineApi->remove_cpu_limit_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **virtual_machine_id** | **int**| Virtual Machine ID | 
+
+### Return type
+
+[**CommonSuccessEmptyResource**](CommonSuccessEmptyResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**400** | Error response |  -  |
 **401** | Unauthenticated response |  -  |
 **500** | Error response |  -  |
 

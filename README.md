@@ -575,6 +575,7 @@ Class | Method | HTTP request | Description
 *ReachTemplatesApi* | [**list_email_templates_v1**](docs/ReachTemplatesApi.md#list_email_templates_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/templates | List email templates
 *VPSActionsApi* | [**get_action_details_v1**](docs/VPSActionsApi.md#get_action_details_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/actions/{actionId} | Get action details
 *VPSActionsApi* | [**get_actions_v1**](docs/VPSActionsApi.md#get_actions_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/actions | Get actions
+*VPSActionsApi* | [**get_ongoing_action_v1**](docs/VPSActionsApi.md#get_ongoing_action_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/ongoing-action | Get ongoing action
 *VPSBackupsApi* | [**get_backups_v1**](docs/VPSBackupsApi.md#get_backups_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/backups | Get backups
 *VPSBackupsApi* | [**restore_backup_v1**](docs/VPSBackupsApi.md#restore_backup_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/backups/{backupId}/restore | Restore backup
 *VPSDataCentersApi* | [**get_data_center_list_v1**](docs/VPSDataCentersApi.md#get_data_center_list_v1) | **GET** /api/vps/v1/data-centers | Get data center list
@@ -624,11 +625,13 @@ Class | Method | HTTP request | Description
 *VPSSnapshotsApi* | [**delete_snapshot_v1**](docs/VPSSnapshotsApi.md#delete_snapshot_v1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot | Delete snapshot
 *VPSSnapshotsApi* | [**get_snapshot_v1**](docs/VPSSnapshotsApi.md#get_snapshot_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot | Get snapshot
 *VPSSnapshotsApi* | [**restore_snapshot_v1**](docs/VPSSnapshotsApi.md#restore_snapshot_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/snapshot/restore | Restore snapshot
+*VPSVirtualMachineApi* | [**get_cpu_usage_process_snapshots_v1**](docs/VPSVirtualMachineApi.md#get_cpu_usage_process_snapshots_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-usage-processes | Get CPU usage process snapshots
 *VPSVirtualMachineApi* | [**get_metrics_v2**](docs/VPSVirtualMachineApi.md#get_metrics_v2) | **GET** /api/vps/v2/virtual-machines/{virtualMachineId}/metrics | Get metrics
 *VPSVirtualMachineApi* | [**get_virtual_machine_details_v1**](docs/VPSVirtualMachineApi.md#get_virtual_machine_details_v1) | **GET** /api/vps/v1/virtual-machines/{virtualMachineId} | Get virtual machine details
 *VPSVirtualMachineApi* | [**get_virtual_machines_v1**](docs/VPSVirtualMachineApi.md#get_virtual_machines_v1) | **GET** /api/vps/v1/virtual-machines | Get virtual machines
 *VPSVirtualMachineApi* | [**purchase_new_virtual_machine_v1**](docs/VPSVirtualMachineApi.md#purchase_new_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines | Purchase new virtual machine
 *VPSVirtualMachineApi* | [**recreate_virtual_machine_v1**](docs/VPSVirtualMachineApi.md#recreate_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/recreate | Recreate virtual machine
+*VPSVirtualMachineApi* | [**remove_cpu_limit_v1**](docs/VPSVirtualMachineApi.md#remove_cpu_limit_v1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/cpu-limit | Remove CPU limit
 *VPSVirtualMachineApi* | [**reset_hostname_v1**](docs/VPSVirtualMachineApi.md#reset_hostname_v1) | **DELETE** /api/vps/v1/virtual-machines/{virtualMachineId}/hostname | Reset hostname
 *VPSVirtualMachineApi* | [**restart_virtual_machine_v1**](docs/VPSVirtualMachineApi.md#restart_virtual_machine_v1) | **POST** /api/vps/v1/virtual-machines/{virtualMachineId}/restart | Restart virtual machine
 *VPSVirtualMachineApi* | [**set_hostname_v1**](docs/VPSVirtualMachineApi.md#set_hostname_v1) | **PUT** /api/vps/v1/virtual-machines/{virtualMachineId}/hostname | Set hostname
@@ -1402,8 +1405,11 @@ Class | Method | HTTP request | Description
  - [ReachV1WebsitesWordPressDisconnectRequest](docs/ReachV1WebsitesWordPressDisconnectRequest.md)
  - [VPSV1ActionActionResource](docs/VPSV1ActionActionResource.md)
  - [VPSV1ActionListResponse](docs/VPSV1ActionListResponse.md)
+ - [VPSV1ActionOngoingActionDetailsResource](docs/VPSV1ActionOngoingActionDetailsResource.md)
+ - [VPSV1ActionOngoingActionResource](docs/VPSV1ActionOngoingActionResource.md)
  - [VPSV1BackupBackupResource](docs/VPSV1BackupBackupResource.md)
  - [VPSV1BackupListResponse](docs/VPSV1BackupListResponse.md)
+ - [VPSV1CpuUsageProcessCpuUsageProcessResource](docs/VPSV1CpuUsageProcessCpuUsageProcessResource.md)
  - [VPSV1DataCenterDataCenterResource](docs/VPSV1DataCenterDataCenterResource.md)
  - [VPSV1DockerManagerContainerPortResource](docs/VPSV1DockerManagerContainerPortResource.md)
  - [VPSV1DockerManagerContainerResource](docs/VPSV1DockerManagerContainerResource.md)

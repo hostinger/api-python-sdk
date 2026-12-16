@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **repository** | **str** | Repository name without the .git suffix | 
 **branch** | **str** | Branch to deploy | 
 **directory** | **str** | Subdirectory under the website document root to deploy into. Empty, null or omitted means the document root. | [optional] [default to '']
+**source_directory** | **str** | Folder of the repository to deploy instead of the whole repository. Empty or null deploys the repository root. When omitted, the current value is kept (the repository root for new settings). Not used for Node.js websites. | [optional] 
 **is_enabled** | **bool** | Whether pushes to the branch deploy automatically | [optional] [default to True]
 
 ## Example

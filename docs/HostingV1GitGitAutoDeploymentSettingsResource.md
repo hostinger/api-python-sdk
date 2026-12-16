@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **repository** | **str** | Repository name | 
 **branch** | **str** | Branch that is deployed | 
 **directory** | **str** | Subdirectory under the website document root the repository deploys into. Empty means the document root. | 
+**source_directory** | **str** | Folder of the repository that is deployed. Empty means the repository root. | [optional] 
 
 ## Example
 

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **installation_uuid** | **str** | Git installation the repository was accessed through | 
 **commit** | [**HostingV1GitGitCommitResource**](HostingV1GitGitCommitResource.md) |  | 
 **directory** | **str** | Directory under the document root the repository was deployed into; empty for the document root itself | 
+**source_directory** | **str** | Folder of the repository that was deployed; empty for the repository root | [optional] 
 
 ## Example
 

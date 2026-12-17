@@ -393,9 +393,12 @@ Class | Method | HTTP request | Description
 *HostingRedirectsApi* | [**create_website_redirect_v1**](docs/HostingRedirectsApi.md#create_website_redirect_v1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/redirects | Create website redirect
 *HostingRedirectsApi* | [**delete_website_redirect_v1**](docs/HostingRedirectsApi.md#delete_website_redirect_v1) | **DELETE** /api/hosting/v1/accounts/{username}/websites/{domain}/redirects | Delete website redirect
 *HostingRedirectsApi* | [**list_website_redirects_v1**](docs/HostingRedirectsApi.md#list_website_redirects_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/redirects | List website redirects
+*HostingSSHApi* | [**add_ssh_key_v1**](docs/HostingSSHApi.md#add_ssh_key_v1) | **POST** /api/hosting/v1/accounts/{username}/ssh/keys | Add SSH key
+*HostingSSHApi* | [**delete_ssh_key_v1**](docs/HostingSSHApi.md#delete_ssh_key_v1) | **DELETE** /api/hosting/v1/accounts/{username}/ssh/keys | Delete SSH key
 *HostingSSHApi* | [**disable_ssh_access_v1**](docs/HostingSSHApi.md#disable_ssh_access_v1) | **POST** /api/hosting/v1/accounts/{username}/ssh/disable | Disable SSH access
 *HostingSSHApi* | [**enable_ssh_access_v1**](docs/HostingSSHApi.md#enable_ssh_access_v1) | **POST** /api/hosting/v1/accounts/{username}/ssh/enable | Enable SSH access
 *HostingSSHApi* | [**get_ssh_access_status_v1**](docs/HostingSSHApi.md#get_ssh_access_status_v1) | **GET** /api/hosting/v1/accounts/{username}/ssh/status | Get SSH access status
+*HostingSSHApi* | [**list_ssh_keys_v1**](docs/HostingSSHApi.md#list_ssh_keys_v1) | **GET** /api/hosting/v1/accounts/{username}/ssh/keys | List SSH keys
 *HostingSSLApi* | [**get_ssl_status_v1**](docs/HostingSSLApi.md#get_ssl_status_v1) | **GET** /api/hosting/v1/accounts/{username}/websites/{domain}/ssl/status | Get SSL status
 *HostingSSLApi* | [**install_sslv1**](docs/HostingSSLApi.md#install_sslv1) | **POST** /api/hosting/v1/accounts/{username}/websites/{domain}/ssl/setup | Install SSL
 *HostingSSLApi* | [**toggle_https_redirect_v1**](docs/HostingSSLApi.md#toggle_https_redirect_v1) | **PATCH** /api/hosting/v1/accounts/{username}/websites/{domain}/ssl/https-redirect/toggle | Toggle HTTPS redirect
@@ -1192,6 +1195,9 @@ Class | Method | HTTP request | Description
  - [HostingV1RedirectsDeleteRedirectRequest](docs/HostingV1RedirectsDeleteRedirectRequest.md)
  - [HostingV1RedirectsRedirectResource](docs/HostingV1RedirectsRedirectResource.md)
  - [HostingV1ServiceNoticesServiceNoticeResource](docs/HostingV1ServiceNoticesServiceNoticeResource.md)
+ - [HostingV1SshAddSshKeyRequest](docs/HostingV1SshAddSshKeyRequest.md)
+ - [HostingV1SshDeleteSshKeyRequest](docs/HostingV1SshDeleteSshKeyRequest.md)
+ - [HostingV1SshSshKeyResource](docs/HostingV1SshSshKeyResource.md)
  - [HostingV1SshSshStatusResource](docs/HostingV1SshSshStatusResource.md)
  - [HostingV1SslSslStatusResource](docs/HostingV1SslSslStatusResource.md)
  - [HostingV1SslToggleHttpsRedirectRequest](docs/HostingV1SslToggleHttpsRedirectRequest.md)

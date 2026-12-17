@@ -8,6 +8,8 @@ Method | HTTP request | Description
 [**list_account_backup_requests_v1**](HostingBackupsApi.md#list_account_backup_requests_v1) | **GET** /api/hosting/v1/accounts/{username}/backups/requests | List account backup requests
 [**list_account_backup_restores_v1**](HostingBackupsApi.md#list_account_backup_restores_v1) | **GET** /api/hosting/v1/accounts/{username}/backups/restores | List account backup restores
 [**list_backup_snapshots_v1**](HostingBackupsApi.md#list_backup_snapshots_v1) | **GET** /api/hosting/v1/accounts/{username}/backups/snapshots | List backup snapshots
+[**restore_database_from_backup_v1**](HostingBackupsApi.md#restore_database_from_backup_v1) | **POST** /api/hosting/v1/accounts/{username}/backups/restores/databases | Restore database from backup
+[**restore_files_from_backup_v1**](HostingBackupsApi.md#restore_files_from_backup_v1) | **POST** /api/hosting/v1/accounts/{username}/backups/restores/files | Restore files from backup
 
 
 # **create_account_backup_v1**
@@ -276,6 +278,9 @@ from when.
 Use `types` to list only snapshots of some types, e.g. `types=files,databases`. The list
 holds no download links.
 
+To restore from a snapshot, pass its `archive_id` and `snapshot_id` to `Restore files from
+backup` or `Restore database from backup`.
+
 ### Example
 
 * Bearer Authentication (apiToken):
@@ -338,6 +343,209 @@ Name | Type | Description  | Notes
 **200** | Success response |  -  |
 **422** | Validation error response |  -  |
 **401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **restore_database_from_backup_v1**
+> HostingV1BackupsStartedBackupRestoreResource restore_database_from_backup_v1(username, hosting_v1_backups_restore_database_request)
+
+Restore database from backup
+
+Restores one database of the hosting account from a `databases` backup snapshot,
+replacing its current content. Everything written to the database since the snapshot
+(new posts, orders, users, settings) is lost. Confirm with the user before calling it:
+tell them which database will be restored and from which snapshot date.
+
+It restores no files, so website files (themes, plugins, uploads, wp-config.php) stay as
+they are now. For a full website restore, also call `Restore files from backup`.
+
+Take `archive_id` and `snapshot_id` of a `databases` snapshot from `List backup snapshots`
+(`types=databases`); `database_name` is that snapshot's `name` up to its first dot, e.g.
+`u123456789_wordpress`. A database that no longer exists is recreated only while the
+account is below its plan's database limit.
+
+The restore runs in the background: the response returns right away with the restore
+`id`. Poll `List account backup restores` every minute or so and find the restore by that
+`id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+start the restore again while it is `processing`.
+
+Only one restore of an account can run at a time: while any restore is `processing` the
+endpoint returns 409. Returns 404 when the snapshot is not a `databases` snapshot of the
+account, and 422 when `database_name` does not match the snapshot, when the database
+limit is reached, for demo accounts and for accounts being transferred or removed. Files
+and database restores share one limit of 10 calls per minute (429 above that).
+Provide the hosting account username in the path; it can be obtained from
+GET /api/hosting/v1/websites (the `username` field).
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_v1_backups_restore_database_request import HostingV1BackupsRestoreDatabaseRequest
+from hostinger_api.models.hosting_v1_backups_started_backup_restore_resource import HostingV1BackupsStartedBackupRestoreResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HostingBackupsApi(api_client)
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
+    hosting_v1_backups_restore_database_request = hostinger_api.HostingV1BackupsRestoreDatabaseRequest() # HostingV1BackupsRestoreDatabaseRequest | 
+
+    try:
+        # Restore database from backup
+        api_response = api_instance.restore_database_from_backup_v1(username, hosting_v1_backups_restore_database_request)
+        print("The response of HostingBackupsApi->restore_database_from_backup_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostingBackupsApi->restore_database_from_backup_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
+ **hosting_v1_backups_restore_database_request** | [**HostingV1BackupsRestoreDatabaseRequest**](HostingV1BackupsRestoreDatabaseRequest.md)|  | 
+
+### Return type
+
+[**HostingV1BackupsStartedBackupRestoreResource**](HostingV1BackupsStartedBackupRestoreResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
+**429** | Error response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **restore_files_from_backup_v1**
+> HostingV1BackupsStartedBackupRestoreResource restore_files_from_backup_v1(username, hosting_v1_backups_restore_files_request)
+
+Restore files from backup
+
+Restores selected files and directories of the hosting account from a `files` backup
+snapshot, overwriting their current content. Changes made to those files since the
+snapshot are lost. Confirm with the user before calling it: tell them which paths will be
+restored and from which snapshot date.
+
+It restores no database, so database content (WordPress posts, orders, users, settings)
+stays as it is now. For a full website restore, also call `Restore database from backup`.
+
+Take `archive_id` and `snapshot_id` of a `files` snapshot from `List backup snapshots`
+(`types=files`). Each path starts with the account username, e.g.
+`u123456789/domains/example.com/public_html/`; directories end with `/`. The API cannot
+list a snapshot's contents, so pass only paths that existed when the snapshot was taken: a
+missing path fails the whole restore, and that shows only later as `failed` in
+`List account backup restores`.
+
+The restore runs in the background: the response returns right away with the restore
+`id`. Poll `List account backup restores` every minute or so and find the restore by that
+`id` until its status is `completed` or `failed` (with the reason in `error`). Do not
+start the restore again while it is `processing`.
+
+Only one restore of an account can run at a time: while any restore is `processing` the
+endpoint returns 409. Returns 404 when the snapshot is not a `files` snapshot of the
+account, and 422 for demo accounts and accounts being transferred or removed. Files and
+database restores share one limit of 10 calls per minute (429 above that).
+Provide the hosting account username in the path; it can be obtained from
+GET /api/hosting/v1/websites (the `username` field).
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.hosting_v1_backups_restore_files_request import HostingV1BackupsRestoreFilesRequest
+from hostinger_api.models.hosting_v1_backups_started_backup_restore_resource import HostingV1BackupsStartedBackupRestoreResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.HostingBackupsApi(api_client)
+    username = 'u123456789' # str | Hosting account username, for example `u123456789`. Returned as `username` by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations.
+    hosting_v1_backups_restore_files_request = hostinger_api.HostingV1BackupsRestoreFilesRequest() # HostingV1BackupsRestoreFilesRequest | 
+
+    try:
+        # Restore files from backup
+        api_response = api_instance.restore_files_from_backup_v1(username, hosting_v1_backups_restore_files_request)
+        print("The response of HostingBackupsApi->restore_files_from_backup_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling HostingBackupsApi->restore_files_from_backup_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**| Hosting account username, for example &#x60;u123456789&#x60;. Returned as &#x60;username&#x60; by GET /api/hosting/v1/websites (null for a website that is not on a hosting account) and by GET /api/hosting/v1/wordpress/installations. | 
+ **hosting_v1_backups_restore_files_request** | [**HostingV1BackupsRestoreFilesRequest**](HostingV1BackupsRestoreFilesRequest.md)|  | 
+
+### Return type
+
+[**HostingV1BackupsStartedBackupRestoreResource**](HostingV1BackupsStartedBackupRestoreResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Accepted response |  -  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**404** | Error response |  -  |
+**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
+**429** | Error response |  -  |
 **500** | Error response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

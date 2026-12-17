@@ -6,6 +6,8 @@ One snapshot of an account backup: the files of the account or one database.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**archive_id** | **str** | ID of the backup the snapshot belongs to; pass it with &#x60;snapshot_id&#x60; to restore from the snapshot | 
+**snapshot_id** | **str** | ID of the snapshot within its backup; pass it with &#x60;archive_id&#x60; to restore from the snapshot | 
 **name** | **str** | Snapshot file name. For a &#x60;databases&#x60; snapshot it starts with the database name. | 
 **type** | **str** | What the snapshot holds: &#x60;files&#x60; (the files of the account) or &#x60;databases&#x60; (one database) | 
 **origin** | **str** | Whether the backup of the snapshot was made on schedule or requested manually | 

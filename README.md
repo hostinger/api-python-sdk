@@ -520,8 +520,6 @@ Class | Method | HTTP request | Description
 *ReachContactsApi* | [**delete_a_contact_v1**](docs/ReachContactsApi.md#delete_a_contact_v1) | **DELETE** /api/reach/v1/contacts/{uuid} | Delete a contact
 *ReachContactsApi* | [**delete_a_profile_contact_v1**](docs/ReachContactsApi.md#delete_a_profile_contact_v1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid} | Delete a profile contact
 *ReachContactsApi* | [**get_contact_details_v1**](docs/ReachContactsApi.md#get_contact_details_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid} | Get contact details
-*ReachContactsApi* | [**list_contact_groups_v1**](docs/ReachContactsApi.md#list_contact_groups_v1) | **GET** /api/reach/v1/contacts/groups | List contact groups
-*ReachContactsApi* | [**list_contacts_v1**](docs/ReachContactsApi.md#list_contacts_v1) | **GET** /api/reach/v1/contacts | List contacts
 *ReachContactsApi* | [**list_profile_contacts_v1**](docs/ReachContactsApi.md#list_profile_contacts_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/contacts | List profile contacts
 *ReachContactsApi* | [**update_a_contact_v1**](docs/ReachContactsApi.md#update_a_contact_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/contacts/{contactUuid} | Update a contact
 *ReachFormsApi* | [**add_form_submitter_tags_v1**](docs/ReachFormsApi.md#add_form_submitter_tags_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/tags | Add form submitter tags
@@ -555,16 +553,13 @@ Class | Method | HTTP request | Description
 *ReachProfilesApi* | [**update_profile_settings_v1**](docs/ReachProfilesApi.md#update_profile_settings_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/settings | Update profile settings
 *ReachProfilesApi* | [**update_sending_domain_v1**](docs/ReachProfilesApi.md#update_sending_domain_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/domains | Update sending domain
 *ReachSegmentsApi* | [**count_profile_segment_contacts_v1**](docs/ReachSegmentsApi.md#count_profile_segment_contacts_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/count | Count profile segment contacts
-*ReachSegmentsApi* | [**create_a_new_contact_segment_v1**](docs/ReachSegmentsApi.md#create_a_new_contact_segment_v1) | **POST** /api/reach/v1/segmentation/segments | Create a new contact segment
 *ReachSegmentsApi* | [**create_a_profile_segment_v1**](docs/ReachSegmentsApi.md#create_a_profile_segment_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/segmentation/segments | Create a profile segment
 *ReachSegmentsApi* | [**delete_a_profile_segment_v1**](docs/ReachSegmentsApi.md#delete_a_profile_segment_v1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Delete a profile segment
 *ReachSegmentsApi* | [**get_profile_segment_details_v1**](docs/ReachSegmentsApi.md#get_profile_segment_details_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Get profile segment details
-*ReachSegmentsApi* | [**get_segment_details_v1**](docs/ReachSegmentsApi.md#get_segment_details_v1) | **GET** /api/reach/v1/segmentation/segments/{segmentUuid} | Get segment details
 *ReachSegmentsApi* | [**list_profile_segment_contacts_v1**](docs/ReachSegmentsApi.md#list_profile_segment_contacts_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid}/contacts | List profile segment contacts
 *ReachSegmentsApi* | [**list_profile_segments_v1**](docs/ReachSegmentsApi.md#list_profile_segments_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/segments | List profile segments
 *ReachSegmentsApi* | [**list_segment_contacts_v1**](docs/ReachSegmentsApi.md#list_segment_contacts_v1) | **GET** /api/reach/v1/segmentation/segments/{segmentUuid}/contacts | List segment contacts
 *ReachSegmentsApi* | [**list_segment_filter_attributes_v1**](docs/ReachSegmentsApi.md#list_segment_filter_attributes_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/segmentation/filters/attributes | List segment filter attributes
-*ReachSegmentsApi* | [**list_segments_v1**](docs/ReachSegmentsApi.md#list_segments_v1) | **GET** /api/reach/v1/segmentation/segments | List segments
 *ReachSegmentsApi* | [**preview_contacts_matching_conditions_v1**](docs/ReachSegmentsApi.md#preview_contacts_matching_conditions_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/segmentation/filters/contacts | Preview contacts matching conditions
 *ReachSegmentsApi* | [**update_a_profile_segment_v1**](docs/ReachSegmentsApi.md#update_a_profile_segment_v1) | **PUT** /api/reach/v1/profiles/{profileUuid}/segmentation/segments/{segmentUuid} | Update a profile segment
 *ReachTagsApi* | [**assign_a_contact_to_a_tag_v1**](docs/ReachTagsApi.md#assign_a_contact_to_a_tag_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/tags/{tagUuid}/contacts/{contactUuid} | Assign a contact to a tag
@@ -1312,7 +1307,6 @@ Class | Method | HTTP request | Description
  - [ManagedAppsV1VirtualMachineVirtualMachineResource](docs/ManagedAppsV1VirtualMachineVirtualMachineResource.md)
  - [ReachListAutomationsV1200Response](docs/ReachListAutomationsV1200Response.md)
  - [ReachListCampaignsV1200Response](docs/ReachListCampaignsV1200Response.md)
- - [ReachListContactsV1200Response](docs/ReachListContactsV1200Response.md)
  - [ReachListFormsV1200Response](docs/ReachListFormsV1200Response.md)
  - [ReachListProfileContactsV1200Response](docs/ReachListProfileContactsV1200Response.md)
  - [ReachListProfileSegmentContactsV1200Response](docs/ReachListProfileSegmentContactsV1200Response.md)
@@ -1333,17 +1327,14 @@ Class | Method | HTTP request | Description
  - [ReachV1ContactsBulkStoreRequestContactsInner](docs/ReachV1ContactsBulkStoreRequestContactsInner.md)
  - [ReachV1ContactsBulkStoreRequestContactsInnerFieldsInner](docs/ReachV1ContactsBulkStoreRequestContactsInnerFieldsInner.md)
  - [ReachV1ContactsContactDetailsResource](docs/ReachV1ContactsContactDetailsResource.md)
- - [ReachV1ContactsContactResource](docs/ReachV1ContactsContactResource.md)
  - [ReachV1ContactsFieldsContactFieldOptionResource](docs/ReachV1ContactsFieldsContactFieldOptionResource.md)
  - [ReachV1ContactsFieldsContactFieldResource](docs/ReachV1ContactsFieldsContactFieldResource.md)
  - [ReachV1ContactsFieldsContactFieldValueResource](docs/ReachV1ContactsFieldsContactFieldValueResource.md)
  - [ReachV1ContactsFieldsStoreRequest](docs/ReachV1ContactsFieldsStoreRequest.md)
  - [ReachV1ContactsFieldsUpdateRequest](docs/ReachV1ContactsFieldsUpdateRequest.md)
  - [ReachV1ContactsFieldsUpdateRequestOptionsInner](docs/ReachV1ContactsFieldsUpdateRequestOptionsInner.md)
- - [ReachV1ContactsGroupsContactGroupResource](docs/ReachV1ContactsGroupsContactGroupResource.md)
  - [ReachV1ContactsProfileContactResource](docs/ReachV1ContactsProfileContactResource.md)
  - [ReachV1ContactsProfileContactUpdateResource](docs/ReachV1ContactsProfileContactUpdateResource.md)
- - [ReachV1ContactsSegmentsContactSegmentResource](docs/ReachV1ContactsSegmentsContactSegmentResource.md)
  - [ReachV1ContactsSegmentsProfileFilterContactsRequest](docs/ReachV1ContactsSegmentsProfileFilterContactsRequest.md)
  - [ReachV1ContactsSegmentsProfileFilterContactsRequestConditionsInner](docs/ReachV1ContactsSegmentsProfileFilterContactsRequestConditionsInner.md)
  - [ReachV1ContactsSegmentsProfileStoreRequest](docs/ReachV1ContactsSegmentsProfileStoreRequest.md)
@@ -1356,9 +1347,6 @@ Class | Method | HTTP request | Description
  - [ReachV1ContactsSegmentsSegmentListItemResource](docs/ReachV1ContactsSegmentsSegmentListItemResource.md)
  - [ReachV1ContactsSegmentsSegmentResource](docs/ReachV1ContactsSegmentsSegmentResource.md)
  - [ReachV1ContactsSegmentsSegmentationContactResource](docs/ReachV1ContactsSegmentsSegmentationContactResource.md)
- - [ReachV1ContactsSegmentsStoreRequest](docs/ReachV1ContactsSegmentsStoreRequest.md)
- - [ReachV1ContactsSegmentsStoreRequestConditionsInner](docs/ReachV1ContactsSegmentsStoreRequestConditionsInner.md)
- - [ReachV1ContactsSegmentsStoreRequestConditionsInnerValue](docs/ReachV1ContactsSegmentsStoreRequestConditionsInnerValue.md)
  - [ReachV1ContactsStoreRequest](docs/ReachV1ContactsStoreRequest.md)
  - [ReachV1ContactsTagsManageContactsRequest](docs/ReachV1ContactsTagsManageContactsRequest.md)
  - [ReachV1ContactsTagsStoreRequest](docs/ReachV1ContactsTagsStoreRequest.md)

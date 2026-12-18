@@ -525,9 +525,11 @@ Class | Method | HTTP request | Description
 *ReachFormsApi* | [**add_form_submitter_tags_v1**](docs/ReachFormsApi.md#add_form_submitter_tags_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/tags | Add form submitter tags
 *ReachFormsApi* | [**create_form_v1**](docs/ReachFormsApi.md#create_form_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms | Create form
 *ReachFormsApi* | [**delete_form_v1**](docs/ReachFormsApi.md#delete_form_v1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Delete form
+*ReachFormsApi* | [**discard_form_changes_v1**](docs/ReachFormsApi.md#discard_form_changes_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/discard | Discard form changes
 *ReachFormsApi* | [**duplicate_form_v1**](docs/ReachFormsApi.md#duplicate_form_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/duplicate | Duplicate form
 *ReachFormsApi* | [**get_form_details_v1**](docs/ReachFormsApi.md#get_form_details_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Get form details
 *ReachFormsApi* | [**list_forms_v1**](docs/ReachFormsApi.md#list_forms_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/forms | List forms
+*ReachFormsApi* | [**publish_form_v1**](docs/ReachFormsApi.md#publish_form_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/publish | Publish form
 *ReachFormsApi* | [**remove_form_submitter_tag_v1**](docs/ReachFormsApi.md#remove_form_submitter_tag_v1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/tags | Remove form submitter tag
 *ReachFormsApi* | [**update_form_template_v1**](docs/ReachFormsApi.md#update_form_template_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/template | Update form template
 *ReachFormsApi* | [**update_form_v1**](docs/ReachFormsApi.md#update_form_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Update form
@@ -1355,6 +1357,8 @@ Class | Method | HTTP request | Description
  - [ReachV1ContactsUpdateRequest](docs/ReachV1ContactsUpdateRequest.md)
  - [ReachV1FormsAssignTagsRequest](docs/ReachV1FormsAssignTagsRequest.md)
  - [ReachV1FormsFormDetailsResource](docs/ReachV1FormsFormDetailsResource.md)
+ - [ReachV1FormsFormEmbedResource](docs/ReachV1FormsFormEmbedResource.md)
+ - [ReachV1FormsFormFieldResource](docs/ReachV1FormsFormFieldResource.md)
  - [ReachV1FormsFormResource](docs/ReachV1FormsFormResource.md)
  - [ReachV1FormsFormTagResource](docs/ReachV1FormsFormTagResource.md)
  - [ReachV1FormsFormTemplateDetailsResource](docs/ReachV1FormsFormTemplateDetailsResource.md)

@@ -7,9 +7,11 @@ Method | HTTP request | Description
 [**add_form_submitter_tags_v1**](ReachFormsApi.md#add_form_submitter_tags_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/tags | Add form submitter tags
 [**create_form_v1**](ReachFormsApi.md#create_form_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms | Create form
 [**delete_form_v1**](ReachFormsApi.md#delete_form_v1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Delete form
+[**discard_form_changes_v1**](ReachFormsApi.md#discard_form_changes_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/discard | Discard form changes
 [**duplicate_form_v1**](ReachFormsApi.md#duplicate_form_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/duplicate | Duplicate form
 [**get_form_details_v1**](ReachFormsApi.md#get_form_details_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Get form details
 [**list_forms_v1**](ReachFormsApi.md#list_forms_v1) | **GET** /api/reach/v1/profiles/{profileUuid}/forms | List forms
+[**publish_form_v1**](ReachFormsApi.md#publish_form_v1) | **POST** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/publish | Publish form
 [**remove_form_submitter_tag_v1**](ReachFormsApi.md#remove_form_submitter_tag_v1) | **DELETE** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/tags | Remove form submitter tag
 [**update_form_template_v1**](ReachFormsApi.md#update_form_template_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid}/template | Update form template
 [**update_form_v1**](ReachFormsApi.md#update_form_v1) | **PATCH** /api/reach/v1/profiles/{profileUuid}/forms/{formUuid} | Update form
@@ -249,6 +251,85 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **discard_form_changes_v1**
+> ReachV1FormsFormResource discard_form_changes_v1(profile_uuid, form_uuid)
+
+Discard form changes
+
+Drop the saved design changes of an `active` form that are not published yet.
+
+Visitors keep getting the published design, and the form details report `has_unpublished_changes` as
+false afterwards. The dropped changes cannot be restored.
+
+Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged, and
+with `409` (`FORM_WAS_NEVER_PUBLISHED`) when the form has no published design to go back to.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.reach_v1_forms_form_resource import ReachV1FormsFormResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ReachFormsApi(api_client)
+    profile_uuid = '550e8400-e09b-41d4-a716-400055000000' # str | Profile uuid parameter
+    form_uuid = '550e8400-e09b-41d4-a716-400055000000' # str | Form uuid parameter
+
+    try:
+        # Discard form changes
+        api_response = api_instance.discard_form_changes_v1(profile_uuid, form_uuid)
+        print("The response of ReachFormsApi->discard_form_changes_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ReachFormsApi->discard_form_changes_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **profile_uuid** | **str**| Profile uuid parameter | 
+ **form_uuid** | **str**| Form uuid parameter | 
+
+### Return type
+
+[**ReachV1FormsFormResource**](ReachV1FormsFormResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
+**401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **duplicate_form_v1**
 > ReachV1FormsFormResource duplicate_form_v1(profile_uuid, form_uuid)
 
@@ -329,11 +410,11 @@ Name | Type | Description  | Notes
 
 Get form details
 
-Get a single form with the URL of its hosted template and the tags it applies to the contacts
-it captures.
+Get a single form with the URL of its hosted template, the code to embed it on a website, the custom
+contact fields its published design submits and the tags it applies to the contacts it captures.
 
-There is no ready-made embed snippet in the response - either serve the template HTML yourself
-or build your own embed around the form uuid.
+`has_unpublished_changes` is true when saved design changes are not live yet. Take them live with the
+publish form operation, or drop them with the discard form changes operation.
 
 ### Example
 
@@ -484,6 +565,89 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **publish_form_v1**
+> ReachV1FormsFormResource publish_form_v1(profile_uuid, form_uuid)
+
+Publish form
+
+Make the latest saved design of an `active` form the one visitors get.
+
+The form stays `active` and keeps accepting submissions during the call. A form whose latest design is
+already published is left as it is. Use it after saving a design with the update form template
+operation while the form is live, or when the form details report `has_unpublished_changes`.
+
+Fails with `409` (`FORM_NOT_ACTIVE`) for a `draft` or `paused` form and leaves its status unchanged; to
+take such a form live, set its status to `active` with the update form operation, which also publishes
+its latest design. Fails with `409` (`FORM_HAS_NO_LATEST_TEMPLATE`) when the form has no saved design,
+and with `422` when the design is incomplete or the popup settings are invalid.
+
+### Example
+
+* Bearer Authentication (apiToken):
+
+```python
+import hostinger_api
+from hostinger_api.models.reach_v1_forms_form_resource import ReachV1FormsFormResource
+from hostinger_api.rest import ApiException
+from pprint import pprint
+
+
+# Configure Bearer authorization: apiToken
+configuration = hostinger_api.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with hostinger_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = hostinger_api.ReachFormsApi(api_client)
+    profile_uuid = '550e8400-e09b-41d4-a716-400055000000' # str | Profile uuid parameter
+    form_uuid = '550e8400-e09b-41d4-a716-400055000000' # str | Form uuid parameter
+
+    try:
+        # Publish form
+        api_response = api_instance.publish_form_v1(profile_uuid, form_uuid)
+        print("The response of ReachFormsApi->publish_form_v1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ReachFormsApi->publish_form_v1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **profile_uuid** | **str**| Profile uuid parameter | 
+ **form_uuid** | **str**| Form uuid parameter | 
+
+### Return type
+
+[**ReachV1FormsFormResource**](ReachV1FormsFormResource.md)
+
+### Authorization
+
+[apiToken](../README.md#apiToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Success response |  -  |
+**409** | Conflict response. &#x60;Retry-After&#x60;, when present, is the number of seconds to wait before retrying. |  * Retry-After - Seconds to wait before retrying the request <br>  |
+**422** | Validation error response |  -  |
+**401** | Unauthenticated response |  -  |
+**500** | Error response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **remove_form_submitter_tag_v1**
 > CommonSuccessEmptyResource remove_form_submitter_tag_v1(profile_uuid, form_uuid, reach_v1_forms_remove_tag_request)
 
@@ -580,8 +744,8 @@ with `422` and `errors.content` lists `missing_form_container`, `missing_email_f
 `missing_submit_button`.
 
 A `draft` or `paused` form stays unreachable until its status is set to `active`, which publishes this
-design. On a form that is already `active` the saved design is not public until the form is paused and
-set to `active` again. Saving a design does not consume AI credits.
+design. On a form that is already `active` the saved design is not public until you call the publish
+form operation. Saving a design does not consume AI credits.
 
 ### Example
 
@@ -662,8 +826,8 @@ Rename a form and/or change its status.
 Setting a `draft` or `paused` form to `active` takes it live: its latest saved design is published
 and visitors can submit it. `paused` and `draft` stop the form from accepting submissions. A form is
 not reachable by visitors until it is taken live. Design changes saved while the form is already
-`active` stay unpublished until the form is paused and set to `active` again. Renaming does not rename
-the automatic `form:{name}` tag.
+`active` stay unpublished until you call the publish form operation. Renaming does not rename the
+automatic `form:{name}` tag.
 
 ### Example
 

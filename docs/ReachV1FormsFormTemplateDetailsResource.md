@@ -1,6 +1,6 @@
 # ReachV1FormsFormTemplateDetailsResource
 
-The rendered form template. There is no ready-made embed snippet - either serve the HTML behind `url` or build your own embed around the form uuid. All fields stay null until the template has been generated.
+The rendered form template. To show the form on a website, use `embed` instead. This is the version visitors get: saved changes that are not published yet are not reflected here. A form that has never been published falls back to its latest saved version. All fields stay null until the template has been generated.
 
 ## Properties
 

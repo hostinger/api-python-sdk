@@ -120,6 +120,12 @@ Class | Method | HTTP request | Description
 *AgencyHostingPHPApi* | [**replace_website_php_extensions_v1**](docs/AgencyHostingPHPApi.md#replace_website_php_extensions_v1) | **PUT** /api/agency-hosting/v1/websites/{website_uid}/php-settings/extensions | Replace website PHP extensions
 *AgencyHostingPHPApi* | [**replace_website_php_options_v1**](docs/AgencyHostingPHPApi.md#replace_website_php_options_v1) | **PUT** /api/agency-hosting/v1/websites/{website_uid}/php-settings/options | Replace website PHP options
 *AgencyHostingPHPApi* | [**update_website_php_version_v1**](docs/AgencyHostingPHPApi.md#update_website_php_version_v1) | **PATCH** /api/agency-hosting/v1/websites/{website_uid}/php-settings/version | Update website PHP version
+*AgencyHostingSSHApi* | [**add_website_ssh_key_v1**](docs/AgencyHostingSSHApi.md#add_website_ssh_key_v1) | **POST** /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys | Add website SSH key
+*AgencyHostingSSHApi* | [**delete_website_ssh_key_v1**](docs/AgencyHostingSSHApi.md#delete_website_ssh_key_v1) | **DELETE** /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys/{key_uuid} | Delete website SSH key
+*AgencyHostingSSHApi* | [**disable_website_ssh_password_v1**](docs/AgencyHostingSSHApi.md#disable_website_ssh_password_v1) | **PATCH** /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/disable | Disable website SSH password
+*AgencyHostingSSHApi* | [**enable_website_ssh_password_v1**](docs/AgencyHostingSSHApi.md#enable_website_ssh_password_v1) | **PATCH** /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-password/enable | Enable website SSH password
+*AgencyHostingSSHApi* | [**list_website_ssh_keys_v1**](docs/AgencyHostingSSHApi.md#list_website_ssh_keys_v1) | **GET** /api/agency-hosting/v1/websites/{website_uid}/remote-access/ssh-keys | List website SSH keys
+*AgencyHostingSSHApi* | [**set_website_remote_access_mode_v1**](docs/AgencyHostingSSHApi.md#set_website_remote_access_mode_v1) | **PUT** /api/agency-hosting/v1/websites/{website_uid}/remote-access/mode | Set website remote access mode
 *AgencyHostingSSLApi* | [**get_website_ssl_status_v1**](docs/AgencyHostingSSLApi.md#get_website_ssl_status_v1) | **GET** /api/agency-hosting/v1/websites/{website_uid}/domains/{domain}/ssl/status | Get website SSL status
 *AgencyHostingSSLApi* | [**install_website_sslv1**](docs/AgencyHostingSSLApi.md#install_website_sslv1) | **POST** /api/agency-hosting/v1/websites/{website_uid}/domains/{domain}/ssl/setup | Install website SSL
 *AgencyHostingSSLApi* | [**reinstall_website_sslv1**](docs/AgencyHostingSSLApi.md#reinstall_website_sslv1) | **POST** /api/agency-hosting/v1/websites/{website_uid}/domains/{domain}/ssl/reinstall | Reinstall website SSL
@@ -717,6 +723,7 @@ Class | Method | HTTP request | Description
  - [AgencyHostingListOrdersV1200Response](docs/AgencyHostingListOrdersV1200Response.md)
  - [AgencyHostingListWebsiteCronJobsV1200Response](docs/AgencyHostingListWebsiteCronJobsV1200Response.md)
  - [AgencyHostingListWebsiteDatabasesV1200Response](docs/AgencyHostingListWebsiteDatabasesV1200Response.md)
+ - [AgencyHostingListWebsiteSSHKeysV1200Response](docs/AgencyHostingListWebsiteSSHKeysV1200Response.md)
  - [AgencyHostingV1DatacentersCoordinatesResource](docs/AgencyHostingV1DatacentersCoordinatesResource.md)
  - [AgencyHostingV1DatacentersDatacenterResource](docs/AgencyHostingV1DatacentersDatacenterResource.md)
  - [AgencyHostingV1DomainsChangeDomainRequest](docs/AgencyHostingV1DomainsChangeDomainRequest.md)
@@ -760,6 +767,10 @@ Class | Method | HTTP request | Description
  - [AgencyHostingV1WebsitesDatabasesUsersCreateDatabaseUserRequest](docs/AgencyHostingV1WebsitesDatabasesUsersCreateDatabaseUserRequest.md)
  - [AgencyHostingV1WebsitesH5gWebsiteDetailsResource](docs/AgencyHostingV1WebsitesH5gWebsiteDetailsResource.md)
  - [AgencyHostingV1WebsitesPlanResource](docs/AgencyHostingV1WebsitesPlanResource.md)
+ - [AgencyHostingV1WebsitesRemoteAccessAddSshKeyRequest](docs/AgencyHostingV1WebsitesRemoteAccessAddSshKeyRequest.md)
+ - [AgencyHostingV1WebsitesRemoteAccessEnableSshPasswordRequest](docs/AgencyHostingV1WebsitesRemoteAccessEnableSshPasswordRequest.md)
+ - [AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequest](docs/AgencyHostingV1WebsitesRemoteAccessSetRemoteAccessModeRequest.md)
+ - [AgencyHostingV1WebsitesRemoteAccessSshKeyResource](docs/AgencyHostingV1WebsitesRemoteAccessSshKeyResource.md)
  - [AgencyHostingV1WebsitesSslCertResource](docs/AgencyHostingV1WebsitesSslCertResource.md)
  - [AgencyHostingV1WebsitesU4sWebsiteDetailsResource](docs/AgencyHostingV1WebsitesU4sWebsiteDetailsResource.md)
  - [AgencyHostingV1WebsitesWebsiteDomainDetailsResource](docs/AgencyHostingV1WebsitesWebsiteDomainDetailsResource.md)

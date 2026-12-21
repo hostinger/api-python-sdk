@@ -14,6 +14,7 @@ from hostinger_api.api.agency_hosting_files_api import AgencyHostingFilesApi
 from hostinger_api.api.agency_hosting_metrics_api import AgencyHostingMetricsApi
 from hostinger_api.api.agency_hosting_orders_api import AgencyHostingOrdersApi
 from hostinger_api.api.agency_hosting_php_api import AgencyHostingPHPApi
+from hostinger_api.api.agency_hosting_ssh_api import AgencyHostingSSHApi
 from hostinger_api.api.agency_hosting_ssl_api import AgencyHostingSSLApi
 from hostinger_api.api.agency_hosting_website_setups_api import AgencyHostingWebsiteSetupsApi
 from hostinger_api.api.agency_hosting_websites_api import AgencyHostingWebsitesApi

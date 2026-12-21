@@ -24,7 +24,11 @@ Change database password
 Changes the password for the specified database user.
 
 The database name must be the full name returned by the list databases endpoint.
-The password must also be updated in any website configuration that uses this database.
+WordPress installations that use this database get the new password written to their wp-config.php
+in the background, shortly after this call returns.
+This update is best effort and the response does not report its result,
+so check that each WordPress site still connects to the database.
+Any other website configuration that uses this database must be updated separately.
 
 ### Example
 

@@ -829,6 +829,11 @@ anything. On a Node.js website start the first deploy with
 `Start Node.js build` using `source_type` `git`; pushes then trigger new builds with the build
 settings stored for the website.
 
+WARNING: a PHP or static deploy deletes the files already in the target folder and cannot be
+undone. Ask the user before connecting a repository to a website or folder that has content.
+Such a save is also rejected with 422 until `overwrite` is true: send it only after the user
+agreed.
+
 ### Example
 
 * Bearer Authentication (apiToken):

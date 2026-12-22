@@ -291,6 +291,8 @@ Class | Method | HTTP request | Description
 *EcommerceWebhooksApi* | [**rotate_an_ecommerce_webhook_secret_v1**](docs/EcommerceWebhooksApi.md#rotate_an_ecommerce_webhook_secret_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/rotate-secret | Rotate an ecommerce webhook secret
 *EcommerceWebhooksApi* | [**send_a_test_ecommerce_webhook_event_v1**](docs/EcommerceWebhooksApi.md#send_a_test_ecommerce_webhook_event_v1) | **POST** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id}/test | Send a test ecommerce webhook event
 *EcommerceWebhooksApi* | [**update_an_ecommerce_webhook_v1**](docs/EcommerceWebhooksApi.md#update_an_ecommerce_webhook_v1) | **PATCH** /api/ecommerce/v1/stores/{store_id}/webhooks/{endpoint_id} | Update an ecommerce webhook
+*GPUCatalogApi* | [**get_llm_model_list_v1**](docs/GPUCatalogApi.md#get_llm_model_list_v1) | **GET** /api/gpu/v1/llm-models | Get LLM model list
+*GPUCatalogApi* | [**get_llm_model_variant_list_v1**](docs/GPUCatalogApi.md#get_llm_model_variant_list_v1) | **GET** /api/gpu/v1/llm-models/{llmModelId}/variants | Get LLM model variant list
 *GPUCatalogApi* | [**get_pool_instance_types_v1**](docs/GPUCatalogApi.md#get_pool_instance_types_v1) | **GET** /api/gpu/v1/pools/{poolId}/instances | Get pool instance types
 *GPUCatalogApi* | [**get_pool_list_v1**](docs/GPUCatalogApi.md#get_pool_list_v1) | **GET** /api/gpu/v1/pools | Get pool list
 *GPUCatalogApi* | [**get_pool_os_templates_v1**](docs/GPUCatalogApi.md#get_pool_os_templates_v1) | **GET** /api/gpu/v1/pools/{poolId}/instances/{poolInstanceId}/os-templates | Get pool OS templates
@@ -298,6 +300,7 @@ Class | Method | HTTP request | Description
 *GPUExposedServicesApi* | [**delete_exposed_service_v1**](docs/GPUExposedServicesApi.md#delete_exposed_service_v1) | **DELETE** /api/gpu/v1/instances/{instanceId}/exposed-services/{exposedServiceId} | Delete exposed service
 *GPUExposedServicesApi* | [**get_exposed_services_v1**](docs/GPUExposedServicesApi.md#get_exposed_services_v1) | **GET** /api/gpu/v1/instances/{instanceId}/exposed-services | Get exposed services
 *GPUInstancesApi* | [**create_instance_v1**](docs/GPUInstancesApi.md#create_instance_v1) | **POST** /api/gpu/v1/instances | Create instance
+*GPUInstancesApi* | [**create_llm_instance_v1**](docs/GPUInstancesApi.md#create_llm_instance_v1) | **POST** /api/gpu/v1/llm-instances | Create LLM instance
 *GPUInstancesApi* | [**delete_instance_v1**](docs/GPUInstancesApi.md#delete_instance_v1) | **DELETE** /api/gpu/v1/instances/{instanceId} | Delete instance
 *GPUInstancesApi* | [**get_instance_credentials_v1**](docs/GPUInstancesApi.md#get_instance_credentials_v1) | **GET** /api/gpu/v1/instances/{instanceId}/credentials | Get instance credentials
 *GPUInstancesApi* | [**get_instance_details_v1**](docs/GPUInstancesApi.md#get_instance_details_v1) | **GET** /api/gpu/v1/instances/{instanceId} | Get instance details
@@ -1068,7 +1071,11 @@ Class | Method | HTTP request | Description
  - [GPUV1InstanceInstanceListResource](docs/GPUV1InstanceInstanceListResource.md)
  - [GPUV1InstanceInstanceResource](docs/GPUV1InstanceInstanceResource.md)
  - [GPUV1InstanceStoreRequest](docs/GPUV1InstanceStoreRequest.md)
+ - [GPUV1LlmInstanceStoreRequest](docs/GPUV1LlmInstanceStoreRequest.md)
+ - [GPUV1LlmModelLlmModelResource](docs/GPUV1LlmModelLlmModelResource.md)
  - [GPUV1LlmModelVariantLlmModelVariantResource](docs/GPUV1LlmModelVariantLlmModelVariantResource.md)
+ - [GPUV1LlmModelVariantPoolGroupResource](docs/GPUV1LlmModelVariantPoolGroupResource.md)
+ - [GPUV1LlmModelVariantResource](docs/GPUV1LlmModelVariantResource.md)
  - [GPUV1MetricsMetricsResource](docs/GPUV1MetricsMetricsResource.md)
  - [GPUV1OsTemplateOsTemplateResource](docs/GPUV1OsTemplateOsTemplateResource.md)
  - [GPUV1PoolPoolInstanceResource](docs/GPUV1PoolPoolInstanceResource.md)

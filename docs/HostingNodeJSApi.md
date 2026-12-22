@@ -1195,7 +1195,9 @@ Start Node.js build
 Start a Node.js build process using files already present on the website's file storage.
 
 WARNING: on success this overwrites the website's existing contents and cannot be
-undone — verify this is intended before calling this endpoint.
+undone — verify this is intended before calling this endpoint. A `git` build on a website
+that has files and no completed Node.js build yet is also rejected with 422 until
+`overwrite` is true: send it only after the user agreed.
 
 With `source_type` `archive`, `source_options.archive_path` must point to an existing
 archive file on the server (relative to the website document root). Use the

@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **tax** | **int** | Tax in cents | [optional] 
 **total** | **int** | Amount after all discounts, including tax, before credits, in cents | [optional] 
 **credits_applied** | **int** | Credits deducted from &#x60;total&#x60;, in cents: the credit for the unused time of the current plan on most plans, plus any credit balance on the account | [optional] 
-**amount_due** | **int** | &#x60;total&#x60; minus &#x60;credits_applied&#x60;: the amount charged to the payment method when the upgrade is ordered, in cents | [optional] 
+**amount_due** | **int** | &#x60;total&#x60; minus &#x60;credits_applied&#x60;: the amount to pay for the upgrade, in cents | [optional] 
 
 ## Example
 

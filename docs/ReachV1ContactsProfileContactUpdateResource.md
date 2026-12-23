@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **uuid** | **str** |  | [optional] 
 **name** | **str** |  | [optional] 
 **surname** | **str** |  | [optional] 
-**email** | **str** |  | [optional] 
+**email** | **str** | Empty string when the contact has no email | [optional] 
 **phone** | **str** |  | [optional] 
 **subscription_status** | **str** |  | [optional] 
 **subscribed_at** | **datetime** |  | [optional] 

@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **uuid** | **str** |  | [optional] 
-**email** | **str** |  | [optional] 
+**email** | **str** | Empty string when the contact has no email | [optional] 
 **name** | **str** |  | [optional] 
 **surname** | **str** |  | [optional] 
 **phone** | **str** |  | [optional] 

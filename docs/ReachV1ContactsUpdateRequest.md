@@ -6,10 +6,10 @@ Fields to change on a contact. Omitted properties are left untouched.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**email** | **str** |  | [optional] 
+**email** | **str** | An email cannot be removed: &#x60;null&#x60; keeps the current email. | [optional] 
 **name** | **str** |  | [optional] 
 **surname** | **str** |  | [optional] 
-**phone** | **str** | Phone number in E.164 format (leading \&quot;+\&quot; then 7-15 digits) | [optional] 
+**phone** | **str** | Phone number in E.164 format (leading \&quot;+\&quot; then 7-15 digits). Send &#x60;null&#x60; to remove it. A contact without an email must keep its phone. | [optional] 
 **subscription_status** | **str** |  | [optional] 
 **note** | **str** |  | [optional] 
 **fields** | [**List[ReachV1ContactsBulkStoreRequestContactsInnerFieldsInner]**](ReachV1ContactsBulkStoreRequestContactsInnerFieldsInner.md) | Set custom field values. Omit to leave untouched, send an empty array to clear them all. | [optional] 

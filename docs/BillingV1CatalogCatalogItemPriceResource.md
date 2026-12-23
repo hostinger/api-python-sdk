@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **id** | **str** | Price item ID | [optional] 
 **name** | **str** | Price item name | [optional] 
 **currency** | **str** | Currency code | [optional] 
-**price** | **int** | Price in cents | [optional] 
-**first_period_price** | **int** | First period price in cents | [optional] 
+**price** | **int** | Renewal price of each later period in cents, excluding VAT | [optional] 
+**first_period_price** | **int** | Price of the first period in cents, excluding VAT: what a new order costs before VAT | [optional] 
 **period** | **int** | Period | [optional] 
 **period_unit** | **str** | Period unit | [optional] 
 

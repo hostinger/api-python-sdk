@@ -12,7 +12,7 @@
 """  # noqa: E501
 
 
-__version__ = "13.1.1"
+__version__ = "13.2.0"
 
 # import apis into sdk package
 from hostinger_api.api.ai_router_api_keys_api import AIRouterAPIKeysApi
